@@ -208,18 +208,28 @@ export const useCategoryStore = create<CategoryState>()(
 );
 
 export const syncCategoryUser = (userId: string) => {
-  useCategoryStore.setState({
-    categories: [],
-    transactions: [],
-    searchQuery: '',
-    activeCategoryId: null,
-    isAddModalOpen: false,
-    isDrawerOpen: false,
-  });
-  useCategoryStore.persist.setOptions({
-    name: `expense_tracker_categories_store_${userId}`,
-  });
-  useCategoryStore.persist.rehydrate();
+  const nextName = `expense_tracker_categories_store_${userId}`;
+  if (useCategoryStore.persist.getOptions().name === nextName) {
+    return;
+  }
+
+  useCategoryStore.persist.setOptions({ name: nextName });
+
+  const hasSavedData =
+    typeof window !== 'undefined' && Boolean(localStorage.getItem(nextName));
+
+  if (!hasSavedData) {
+    useCategoryStore.setState({
+      categories: [],
+      transactions: [],
+      searchQuery: '',
+      activeCategoryId: null,
+      isAddModalOpen: false,
+      isDrawerOpen: false,
+    });
+  } else {
+    useCategoryStore.persist.rehydrate();
+  }
 };
 
 export default useCategoryStore;
