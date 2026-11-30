@@ -23,7 +23,7 @@ export const Path: React.FC = () => {
         }
       />
       <Route
-        path="/expenses"
+        path="/transactions"
         element={
           <div className="rounded-2xl border border-border bg-background p-6">
             <h2 className="text-xl font-bold text-font mb-2 mt-0">Transactions</h2>

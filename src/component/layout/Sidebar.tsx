@@ -26,7 +26,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { route: 'dashboard', label: 'Dashboard', path: '/dashboard', icon: RxDashboard },
-  { route: 'expenses', label: 'Transactions', path: '/expenses', icon: LuArrowLeftRight },
+  { route: 'transactions', label: 'Transactions', path: '/transactions', icon: LuArrowLeftRight },
   { route: 'categories', label: 'Categories', path: '/categories', icon: BiCategoryAlt },
   { route: 'profile', label: 'Profile', path: '/profile', icon: CgProfile },
 ];
@@ -77,7 +77,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 type="text"
                 icon={<Icon size={17} className="shrink-0" />}
                 onClick={() => navigate(path)}
-                className={`!w-full !flex !items-center !justify-start !gap-3 !px-4 !py-2.5 !h-auto !rounded-full !text-sm cursor-pointer transition-all ${
+                className={`!w-full !flex !items-center !justify-start !gap-3 !px-4 !py-2.5 !h-auto !rounded-[10px] !text-sm cursor-pointer transition-all ${
                   isActive(route)
                     ? '!bg-primary !text-on-brand !border-none !font-semibold shadow-xs'
                     : '!text-font-secondary !border-none hover:!bg-background-secondary hover:!text-font !font-medium'
