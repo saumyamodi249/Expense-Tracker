@@ -148,6 +148,12 @@ export function getAntdThemeConfig(isDark?: boolean, _accent?: string) {
         borderColor: "var(--theme-color-border)",
         colorText: "var(--theme-color-font)",
       },
+      Pagination: {
+        itemActiveBg: "var(--theme-color-sidebar)",
+        colorPrimary: primaryColor,
+        colorPrimaryHover: primaryColor,
+        borderRadius: 8,
+      },
     },
   };
 }
