@@ -40,20 +40,48 @@ export const useCategoryStore = create<CategoryState>()(
 
       // 1. Add Category
       addCategory: (dto) =>
-        set((state) => ({
-          categories: [
-            ...state.categories,
-            {
-              id: `${dto.isDefault ? 'default' : 'custom'}-${Date.now()}`,
-              name: dto.name.trim(),
-              budget: Number(dto.budget) || 0,
-              spent: Number(dto.initialSpent) || 0,
-              color: dto.color,
-              icon: dto.icon,
-              isDefault: Boolean(dto.isDefault),
-            },
-          ],
-        })),
+        set((state) => {
+          const now = new Date();
+          const categoryId = `${dto.isDefault ? 'default' : 'custom'}-${now.getTime()}`;
+          const initialSpent = Math.max(0, Number(dto.initialSpent) || 0);
+
+          const initialTx: TransactionItem[] =
+            initialSpent > 0
+              ? [
+                  {
+                    id: `tx-init-${now.getTime()}`,
+                    categoryId,
+                    amount: initialSpent,
+                    note: `Initial spent (${dto.name.trim()})`,
+                    date: now.toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: '2-digit',
+                    }),
+                    time: now.toLocaleTimeString('en-US', {
+                      hour: 'numeric',
+                      minute: '2-digit',
+                      hour12: true,
+                    }),
+                  },
+                ]
+              : [];
+
+          return {
+            categories: [
+              ...state.categories,
+              {
+                id: categoryId,
+                name: dto.name.trim(),
+                budget: Number(dto.budget) || 0,
+                spent: initialSpent,
+                color: dto.color,
+                icon: dto.icon,
+                isDefault: Boolean(dto.isDefault),
+              },
+            ],
+            transactions: [...initialTx, ...state.transactions],
+          };
+        }),
 
       // 2. Delete Category
       deleteCategory: (categoryId) =>
