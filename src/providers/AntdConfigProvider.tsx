@@ -54,6 +54,10 @@ export const AntdConfigProvider: React.FC<AntdConfigProviderProps> = ({
   const rawAccent = useProfileStore((state) => state.appearance.accent);
   const accent = rawAccent || DEFAULT_ACCENT;
 
+  if (typeof document !== "undefined") {
+    applyAccentColor(accent);
+  }
+
   // Apply theme accent color dynamically to CSS variables on mount & on change
   useEffect(() => {
     applyAccentColor(accent);

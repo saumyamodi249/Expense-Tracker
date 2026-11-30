@@ -12,7 +12,7 @@ export const TransactionButton: React.FC<TransactionButtonProps> = ({
       shape="round"
       icon={<FiPlus size={16} />}
       onClick={onClick}
-      className="!h-auto !py-2 !px-4 !text-sm !font-semibold !bg-primary hover:!bg-primary-hover !text-on-brand !border-none !flex !items-center !gap-1.5 shadow-xs cursor-pointer"
+      className="!h-10 !px-4 !text-sm !font-semibold !bg-primary hover:!bg-primary-hover !text-on-brand !border-none !flex !items-center !gap-1.5 shadow-xs cursor-pointer"
     >
       Add Transaction
     </Button>
