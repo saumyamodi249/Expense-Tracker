@@ -103,14 +103,22 @@ export const syncProfileUser = (clerkUser: {
   fullName?: string | null;
   email?: string | null;
 }) => {
-  useProfileStore.setState({
-    account: defaultAccount,
-    appearance: defaultAppearance,
-  });
-  useProfileStore.persist.setOptions({
-    name: `expense-tracker-profile-settings-${clerkUser.id}`,
-  });
-  useProfileStore.persist.rehydrate();
+  const nextName = `expense-tracker-profile-settings-${clerkUser.id}`;
+  if (useProfileStore.persist.getOptions().name !== nextName) {
+    useProfileStore.persist.setOptions({ name: nextName });
+
+    const hasSavedData =
+      typeof window !== 'undefined' && Boolean(localStorage.getItem(nextName));
+
+    if (!hasSavedData) {
+      useProfileStore.setState({
+        account: defaultAccount,
+        appearance: defaultAppearance,
+      });
+    } else {
+      useProfileStore.persist.rehydrate();
+    }
+  }
 
   const current = useProfileStore.getState().account;
   const firstName = current.firstName || clerkUser.firstName || (clerkUser.fullName ? clerkUser.fullName.split(" ")[0] : "") || "";
