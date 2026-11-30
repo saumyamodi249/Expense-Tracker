@@ -21,7 +21,7 @@ export const ApperanceHistory = () => {
         <Button
           type="link"
           size="small"
-          onClick={() => navigate('/expenses')}
+          onClick={() => navigate('/transactions')}
           className="!text-xs !text-font-secondary hover:underline cursor-pointer !p-0 !h-auto"
         >
           View all
