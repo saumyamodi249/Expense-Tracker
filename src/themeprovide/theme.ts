@@ -43,7 +43,7 @@ function resolveThemeColor(
   return raw;
 }
 
-export function getAntdThemeConfig(isDark?: boolean, _accent?: string) {
+export function getAntdThemeConfig(isDark?: boolean) {
   const dark = Boolean(isDark);
   const primaryColor = resolveThemeColor(
     "--theme-color-primary",
@@ -178,27 +178,17 @@ export function getThemePreference(): ThemePreference {
   return normalizeThemePreference(document.documentElement.dataset.theme);
 }
 
-/** Applies the accent color as dataset across the entire application */
 export function applyAccentColor(accentId: string): void {
   if (typeof document === "undefined" || !accentId) return;
-  const validAccents = [
-    "charcoal",
-    "blue",
-    "indigo",
-    "purple",
-    "rose",
-    "crimson",
-    "orange",
-    "amber",
-    "teal",
-    "green",
-  ];
-  const id = validAccents.includes(accentId) ? accentId : DEFAULT_ACCENT;
+  const isValid = ACCENT_PALETTE.some((a) => a.id === accentId);
+  const id = isValid ? accentId : DEFAULT_ACCENT;
   document.documentElement.dataset.accent = id;
 
   try {
     localStorage.setItem(ACCENT_STORAGE_KEY, id);
-  } catch {}
+  } catch {
+    // Ignore storage errors when localStorage is unavailable.
+  }
 }
 
 /** Applies the preference, resolving system mode to the current device setting. */
