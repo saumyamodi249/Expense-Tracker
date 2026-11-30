@@ -26,10 +26,34 @@ export const ACCENT_PALETTE: AccentColorOption[] = [
   { name: "Green", id: "green" },
 ];
 
-export function getAntdThemeConfig(_isDark?: boolean, _accent?: string) {
+function resolveThemeColor(
+  varName: string,
+  isDark: boolean,
+  fallback: string,
+): string {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return fallback;
+  }
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue(varName)
+    .trim();
+  if (!raw) return fallback;
+  const match = raw.match(/^light-dark\(\s*([^,]+)\s*,\s*([^)]+)\s*\)$/i);
+  if (match) return (isDark ? match[2] : match[1]).trim();
+  return raw;
+}
+
+export function getAntdThemeConfig(isDark?: boolean, _accent?: string) {
+  const dark = Boolean(isDark);
+  const primaryColor = resolveThemeColor(
+    "--theme-color-primary",
+    dark,
+    dark ? "#525a68" : "#2d3139",
+  );
+
   return {
     token: {
-      colorPrimary: "var(--theme-color-primary)",
+      colorPrimary: primaryColor,
       colorTextBase: "var(--theme-color-font)",
       colorText: "var(--theme-color-font)",
       colorTextSecondary: "var(--theme-color-font-secondary)",
@@ -80,6 +104,8 @@ export function getAntdThemeConfig(_isDark?: boolean, _accent?: string) {
         activeBorderColor: "var(--theme-color-border)",
         hoverBorderColor: "var(--theme-color-border)",
         activeShadow: "none",
+        controlHeight: 42,
+        borderRadius: 12,
       },
       Segmented: {
         itemSelectedBg: "var(--theme-color-primary)",
@@ -97,9 +123,9 @@ export function getAntdThemeConfig(_isDark?: boolean, _accent?: string) {
         hoverBorderColor: "var(--theme-color-border)",
         activeOutlineColor: "transparent",
         colorIcon: "var(--theme-color-font-secondary)",
-        optionSelectedBg: "var(--theme-color-primary)",
-        optionSelectedColor: "var(--theme-color-on-brand)",
-        optionActiveBg: "var(--theme-color-background-secondary)",
+        optionSelectedBg: primaryColor,
+        optionSelectedColor: "#ffffff",
+        optionActiveBg: `${primaryColor}24`,
         colorBgElevated: "var(--theme-color-modal-bg)",
         controlHeight: 42,
         borderRadius: 12,
@@ -111,6 +137,16 @@ export function getAntdThemeConfig(_isDark?: boolean, _accent?: string) {
         itemActiveColor: "var(--theme-color-primary)",
         inkBarColor: "var(--theme-color-primary)",
         titleFontSize: 15,
+      },
+      Table: {
+        colorBgContainer: "var(--theme-color-sidebar)",
+        headerBg: "var(--theme-color-sidebar)",
+        headerColor: "var(--theme-color-font-secondary)",
+        headerSplitColor: "transparent",
+        rowHoverBg:
+          "color-mix(in srgb, var(--theme-color-primary) 8%, var(--theme-color-sidebar))",
+        borderColor: "var(--theme-color-border)",
+        colorText: "var(--theme-color-font)",
       },
     },
   };

@@ -12,33 +12,56 @@ import TransactionSearch from './TransactionSearch';
 const INITIAL_FILTERS: FilterValues = {
   category: 'all',
   method: 'all',
+  dateRange: null,
 };
 
 export const TransactionNavbar: React.FC<TransactionNavbarProps> = ({
+  search: controlledSearch,
+  onSearchChange,
+  filters: controlledFilters,
+  onFiltersChange,
   onRefresh,
   onAddClick,
 }) => {
-  const [search, setSearch] = useState('');
+  const [internalSearch, setInternalSearch] = useState('');
   const [showFilters, setShowFilters] = useState(false);
-  const [filters, setFilters] = useState<FilterValues>(INITIAL_FILTERS);
+  const [internalFilters, setInternalFilters] =
+    useState<FilterValues>(INITIAL_FILTERS);
 
-  const activeFilterCount = useMemo(
-    () => Object.values(filters).filter((v) => v !== 'all').length,
-    [filters]
-  );
+  const search = controlledSearch ?? internalSearch;
+  const filters = controlledFilters ?? internalFilters;
 
-  const handleFilterChange = (key: keyof FilterValues, value: string) => {
-    setFilters((prev) => ({ ...prev, [key]: value }));
+  const activeFilterCount = useMemo(() => {
+    let count = 0;
+    if (filters.category !== 'all') count += 1;
+    if (filters.method !== 'all') count += 1;
+    if (filters.dateRange !== null) count += 1;
+    return count;
+  }, [filters]);
+
+  const handleSearch = (val: string) => {
+    setInternalSearch(val);
+    onSearchChange?.(val);
+  };
+
+  const handleFilterChange = <K extends keyof FilterValues>(
+    key: K,
+    value: FilterValues[K]
+  ) => {
+    const next = { ...filters, [key]: value };
+    setInternalFilters(next);
+    onFiltersChange?.(next);
   };
 
   const handleClearFilters = () => {
-    setFilters(INITIAL_FILTERS);
+    setInternalFilters(INITIAL_FILTERS);
+    onFiltersChange?.(INITIAL_FILTERS);
   };
 
   return (
-    <div className="flex flex-col gap-4 w-full max-w-5xl mx-auto">
+    <div className="flex flex-col gap-3 w-full max-w-6xl mx-auto">
       <div className="flex flex-wrap items-center gap-2.5 w-full">
-        <TransactionSearch value={search} onChange={setSearch} />
+        <TransactionSearch value={search} onChange={handleSearch} />
 
         <div className="flex items-center gap-2">
           <TransactionFilter
@@ -52,13 +75,11 @@ export const TransactionNavbar: React.FC<TransactionNavbarProps> = ({
       </div>
 
       {showFilters && (
-        <div className="w-full max-w-250 mx-auto">
-          <TransactionFilterBar
-            values={filters}
-            onChange={handleFilterChange}
-            onClear={handleClearFilters}
-          />
-        </div>
+        <TransactionFilterBar
+          values={filters}
+          onChange={handleFilterChange}
+          onClear={handleClearFilters}
+        />
       )}
     </div>
   );
