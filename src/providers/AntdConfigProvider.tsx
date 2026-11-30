@@ -1,5 +1,5 @@
 // src/providers/AntdConfigProvider.tsx
-import React, { useEffect, useSyncExternalStore } from "react";
+import React, { useSyncExternalStore } from "react";
 import { ConfigProvider, App as AntdApp, theme as antdTheme } from "antd";
 import { readStoredThemePreference, applyAccentColor, getAntdThemeConfig, DEFAULT_ACCENT } from "../themeprovide/theme";
 import useProfileStore from "../store/profileStore";
@@ -58,12 +58,7 @@ export const AntdConfigProvider: React.FC<AntdConfigProviderProps> = ({
     applyAccentColor(accent);
   }
 
-  // Apply theme accent color dynamically to CSS variables on mount & on change
-  useEffect(() => {
-    applyAccentColor(accent);
-  }, [accent]);
-
-  const themeConfig = getAntdThemeConfig(isDark, accent);
+  const themeConfig = getAntdThemeConfig(isDark);
 
   return (
     <ConfigProvider

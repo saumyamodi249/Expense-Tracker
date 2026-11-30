@@ -3,12 +3,18 @@ export type PaymentMethod = 'Card' | 'Wallet' | 'Bank Transfer' | 'Cash';
 export interface FilterValues {
   category: string;
   method: string;
+  dateRange: [string, string] | null;
 }
 
 export interface TransactionFilterBarProps {
   values: FilterValues;
-  onChange: (key: keyof FilterValues, value: string) => void;
+  onChange: <K extends keyof FilterValues>(key: K, value: FilterValues[K]) => void;
   onClear: () => void;
+}
+
+export interface DateRangeFilterProps {
+  resetKey: number;
+  onChange: (range: [string, string] | null) => void;
 }
 
 export interface CategoryFilterSelectProps {
@@ -49,9 +55,8 @@ export interface TransactionButtonProps {
 export interface TransactionNavbarProps {
   search?: string;
   onSearchChange?: (value: string) => void;
-  showFilters?: boolean;
-  activeFilterCount?: number;
-  onToggleFilters?: () => void;
+  filters?: FilterValues;
+  onFiltersChange?: (filters: FilterValues) => void;
   onRefresh?: () => void;
   onAddClick?: () => void;
 }
@@ -63,7 +68,9 @@ export interface TransactionRow {
   categoryName: string;
   method: PaymentMethod;
   date: string;
+  time?: string;
   amount: number;
+  notes?: string;
 }
 
 export interface TransactionListProps {
@@ -71,4 +78,95 @@ export interface TransactionListProps {
   filters?: FilterValues;
   onView?: (item: TransactionRow) => void;
   onEdit?: (item: TransactionRow) => void;
+  onDelete?: (item: TransactionRow) => void;
+}
+
+export interface TableHeaderOptions {
+  onView?: (item: TransactionRow) => void;
+  onEdit?: (item: TransactionRow) => void;
+  onDelete: (item: TransactionRow) => void;
+}
+
+export interface TitleCellProps {
+  title: string;
+  notes?: string;
+}
+
+export interface CategoryCellProps {
+  categoryId: string;
+}
+
+export interface MethodCellProps {
+  method: PaymentMethod;
+}
+
+export interface DateCellProps {
+  date: string;
+}
+
+export interface TimeCellProps {
+  time?: string;
+}
+
+export interface AmountCellProps {
+  amount: number;
+}
+
+export interface RowActionsCellProps {
+  record: TransactionRow;
+  onView?: (item: TransactionRow) => void;
+  onEdit?: (item: TransactionRow) => void;
+  onDelete: (item: TransactionRow) => void;
+}
+
+export interface PaginationNumberOfPagesProps {
+  currentPage: number;
+  pageSize: number;
+  total: number;
+}
+
+export interface PaginationNextOrPrevProps {
+  currentPage: number;
+  pageSize: number;
+  total: number;
+  onPageChange: (page: number) => void;
+}
+
+export interface TransactionsPaginationProps {
+  currentPage: number;
+  pageSize: number;
+  total: number;
+  onPageChange: (page: number) => void;
+}
+
+export interface TransactionFormValues {
+  title: string;
+  amount: number;
+  categoryId: string;
+  date: string;
+  method: PaymentMethod;
+  notes?: string;
+}
+
+export interface TransactionFormModalProps {
+  open: boolean;
+  editingTransaction: TransactionRow | null;
+  onClose: () => void;
+}
+
+export interface TransactionReceiptModalProps {
+  transaction: TransactionRow | null;
+  onClose: () => void;
+  onEdit?: (item: TransactionRow) => void;
+}
+
+export interface DeleteTransactionModalProps {
+  transaction: TransactionRow | null;
+  onCancel: () => void;
+  onConfirm: () => void;
+}
+
+export interface TransactionFormActionsProps {
+  isEditing: boolean;
+  onCancel: () => void;
 }

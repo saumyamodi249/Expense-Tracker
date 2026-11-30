@@ -1,3 +1,5 @@
+import type { PaymentMethod } from './transactiontypes';
+
 export interface Category {
   id: string;
   name: string;
@@ -15,10 +17,16 @@ export interface TransactionItem {
   note: string;
   date: string;
   time?: string;
+  method?: PaymentMethod;
+  notes?: string;
 }
 
 export type CreateCategoryDTO = Omit<Category, 'id' | 'spent'> & {
   initialSpent?: number;
 };
 
-export type LogTransactionDTO = Pick<TransactionItem, 'categoryId' | 'amount' | 'note'>;
+export type LogTransactionDTO = Pick<
+  TransactionItem,
+  'categoryId' | 'amount' | 'note'
+> &
+  Partial<Pick<TransactionItem, 'date' | 'method' | 'notes'>>;
