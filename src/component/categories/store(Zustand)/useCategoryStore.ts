@@ -20,6 +20,7 @@ interface CategoryState {
   deleteCategory: (categoryId: string) => void;
   updateLimit: (categoryId: string, newLimit: number) => void;
   logTransaction: (dto: LogTransactionDTO) => void;
+  updateTransaction: (transactionId: string, dto: LogTransactionDTO) => void;
   deleteTransaction: (transactionId: string) => void;
   setSearchQuery: (query: string) => void;
   openAddModal: () => void;
@@ -108,15 +109,19 @@ export const useCategoryStore = create<CategoryState>()(
           categoryId: dto.categoryId,
           amount,
           note: dto.note?.trim() || '',
-          date: now.toLocaleDateString('en-US', {
-            month: 'short',
-            day: '2-digit',
-          }),
+          date:
+            dto.date ||
+            now.toLocaleDateString('en-US', {
+              month: 'short',
+              day: '2-digit',
+            }),
           time: now.toLocaleTimeString('en-US', {
             hour: 'numeric',
             minute: '2-digit',
             hour12: true,
           }),
+          method: dto.method || 'Card',
+          notes: dto.notes?.trim() || undefined,
         };
 
         set((state) => ({
@@ -127,7 +132,48 @@ export const useCategoryStore = create<CategoryState>()(
         }));
       },
 
-      // 5. Delete Transaction
+      // 5. Update Transaction
+      updateTransaction: (transactionId, dto) =>
+        set((state) => {
+          const target = state.transactions.find((t) => t.id === transactionId);
+          if (!target) return state;
+
+          const nextAmount = Math.max(0, Number(dto.amount) || 0);
+          const updatedTransactions = state.transactions.map((t) =>
+            t.id === transactionId
+              ? {
+                  ...t,
+                  categoryId: dto.categoryId,
+                  amount: nextAmount,
+                  note: dto.note?.trim() || '',
+                  date: dto.date || t.date,
+                  method: dto.method || t.method || 'Card',
+                  notes:
+                    dto.notes !== undefined
+                      ? dto.notes.trim() || undefined
+                      : t.notes,
+                }
+              : t
+          );
+
+          const updatedCategories = state.categories.map((c) => {
+            let spent = c.spent || 0;
+            if (c.id === target.categoryId) {
+              spent = Math.max(0, spent - target.amount);
+            }
+            if (c.id === dto.categoryId) {
+              spent = spent + nextAmount;
+            }
+            return { ...c, spent };
+          });
+
+          return {
+            categories: updatedCategories,
+            transactions: updatedTransactions,
+          };
+        }),
+
+      // 6. Delete Transaction
       deleteTransaction: (transactionId) =>
         set((state) => {
           const target = state.transactions.find((t) => t.id === transactionId);
