@@ -94,10 +94,11 @@ export const CategorySlider: React.FC = () => {
           />
         </div>
 
-        <Divider className="!my-3 !border-border" />
+        <div className="flex flex-col gap-3">
+          <Divider className="!my-0 !border-border" />
 
-        {/* Footer matching Screenshot 4: Delete Category on left, Edit Budget Limit on right */}
-        <div className="flex items-center justify-between">
+          {/* Footer matching Screenshot 4: Delete Category on left, Edit Budget Limit on right */}
+          <div className="flex items-center justify-between">
           <Popconfirm
             title="Delete this category?"
             description="All category metrics will be permanently removed."
@@ -123,6 +124,7 @@ export const CategorySlider: React.FC = () => {
           >
             {isEditingBudget ? 'Close Edit Limit' : 'Edit Budget Limit'}
           </Button>
+          </div>
         </div>
       </div>
     </Drawer>

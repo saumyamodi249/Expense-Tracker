@@ -9,6 +9,7 @@ interface AmoutNoteProps {
     categoryId: string;
     amount: number;
     note: string;
+    notes?: string;
   }) => void;
 }
 
@@ -17,6 +18,7 @@ export const AmoutNote: React.FC<AmoutNoteProps> = ({
   onLogTransaction,
 }) => {
   const [amount, setAmount] = useState('');
+  const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -31,11 +33,13 @@ export const AmoutNote: React.FC<AmoutNoteProps> = ({
     onLogTransaction({
       categoryId: category.id,
       amount: check.amount,
-      note: note.trim() || 'Expense entry',
+      note: title.trim() || 'Expense entry',
+      notes: note.trim() || undefined,
     });
 
     message.success('Expense logged & progress updated');
     setAmount('');
+    setTitle('');
     setNote('');
   };
 
@@ -46,7 +50,9 @@ export const AmoutNote: React.FC<AmoutNoteProps> = ({
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="text-[13px] font-semibold text-font">Amount ($)</label>
+        <label className="text-[13px] font-semibold text-font">
+          Amount ($)
+        </label>
         <Input
           required
           value={amount}
@@ -56,13 +62,28 @@ export const AmoutNote: React.FC<AmoutNoteProps> = ({
         />
       </div>
 
-      <div className="flex flex-col gap-1">
-        <label className="text-[13px] font-semibold text-font">Note</label>
+      <div className="flex flex-col gap-2">
+        <label className="text-[13px] font-semibold text-font">Title</label>
         <Input
+          required
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="e.g. Grocery run, Coffee..."
+          className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+        />
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <label className="text-[13px] font-semibold text-font">
+          Notes (Optional)
+        </label>
+        <Input.TextArea
+          rows={2}
+          maxLength={120}
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="e.g. Starbuck's Coffee, Grocery run..."
-          className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+          placeholder="Add any extra details..."
+          className="!rounded-xl !bg-modal-input !border-border !text-font !resize-none"
         />
       </div>
 
