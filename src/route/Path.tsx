@@ -3,7 +3,7 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import CategoriesPage from '../component/categories/pages/CategoriesPage';
 import Profile from '../component/profile/Profile';
-import Transaction from '../component/Transactions/Transaction';
+import TransactionsPage from '../component/Transactions/TransactionsPage';
 import SignInPage from '../auth/SignIn';
 import SignUpPage from '../auth/SignUp';
 
@@ -23,7 +23,7 @@ export const Path: React.FC = () => {
           </div>
         }
       />
-      <Route path="/transactions" element={<Transaction />} />
+      <Route path="/transactions" element={<TransactionsPage />} />
       <Route path="/signin" element={<SignInPage />} />
       <Route path="/signup" element={<SignUpPage />} />
       <Route path="*" element={<Navigate to="/categories" replace />} />

@@ -1,12 +1,14 @@
 import React from 'react';
 import TransactionHeader from './header/TransactionHeader';
-import TransactionNavbar from './navbar/TransactionNavbar';
+import TransactionNavbar from './toolbar/TransactionNavbar';
+import TransactionList from './transactionslist/TransactionList';
 
 export const Transaction: React.FC = () => {
   return (
     <div className="flex flex-col gap-4 w-full pb-12 font-sans">
       <TransactionHeader />
       <TransactionNavbar />
+      <TransactionList />
     </div>
   );
 };
