@@ -1,0 +1,87 @@
+import React from 'react';
+import { FiMinus, FiTrendingDown, FiTrendingUp } from 'react-icons/fi';
+import { LuCreditCard, LuPiggyBank, LuWallet } from 'react-icons/lu';
+import type { StateCardGridProps } from '../../types/dashboardtypes';
+import { formatCurrency, formatTrendPercent } from '../utils/formatDashboard';
+
+const CARD_ICONS: Record<
+  string,
+  { icon: React.ReactNode; badgeClass: string }
+> = {
+  budget: {
+    icon: <LuWallet />,
+    badgeClass: 'bg-primary/10 text-primary',
+  },
+  expenses: {
+    icon: <LuCreditCard />,
+    badgeClass: 'bg-error/10 text-error',
+  },
+  savings: {
+    icon: <LuPiggyBank />,
+    badgeClass: 'bg-success/10 text-success',
+  },
+};
+
+export const BudgetExpensesSaving: React.FC<StateCardGridProps> = ({
+  items,
+}) => {
+  return (
+    <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+      {items.map((item) => {
+        const iconConfig = CARD_ICONS[item.id] ?? CARD_ICONS.budget;
+        const trend = item.trend;
+        const trendColorClass =
+          trend !== undefined && trend > 0
+            ? 'bg-success/10 text-success border border-success/20'
+            : trend !== undefined && trend < 0
+              ? 'bg-error/10 text-error border border-error/20'
+              : 'bg-background-secondary text-font-secondary border border-border';
+
+        return (
+          <div
+            key={item.id}
+            className="rounded-2xl border border-border bg-modal-bg p-5 flex flex-col justify-between gap-3 shadow-xs h-full"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className={`w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 ${iconConfig.badgeClass}`}
+                >
+                  {iconConfig.icon}
+                </div>
+                <div className="text-sm font-medium text-font-secondary truncate">
+                  {item.title}
+                </div>
+              </div>
+
+              {trend !== undefined && (
+                <div
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${trendColorClass}`}
+                >
+                  {trend > 0 ? (
+                    <FiTrendingUp className="text-xs" />
+                  ) : trend < 0 ? (
+                    <FiTrendingDown className="text-2xs" />
+                  ) : (
+                    <FiMinus className="text-xs" />
+                  )}
+                  <div>{formatTrendPercent(trend)}</div>
+                </div>
+              )}
+            </div>
+
+            <div className="text-2xl sm:text-3xl font-bold text-font tracking-tight tabular-nums">
+              {formatCurrency(item.value)}
+            </div>
+
+            {item.subtitle && (
+              <div className="text-xs text-font-tertiary">{item.subtitle}</div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export default BudgetExpensesSaving;

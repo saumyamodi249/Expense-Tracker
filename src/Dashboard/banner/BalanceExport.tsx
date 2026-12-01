@@ -1,6 +1,6 @@
 import React from 'react';
+import { Button } from 'antd';
 import { FiDownload, FiPlus } from 'react-icons/fi';
-import QuickActionButton from '../common/QuickActionButton';
 import type { HeroQuickActionsProps } from '../../types/dashboardtypes';
 
 const HeroQuickActions: React.FC<HeroQuickActionsProps> = ({
@@ -8,18 +8,21 @@ const HeroQuickActions: React.FC<HeroQuickActionsProps> = ({
   onExport,
 }) => (
   <div className="flex flex-wrap items-center gap-3">
-    <QuickActionButton
-      label="Add Transaction"
+    <Button
       icon={<FiPlus />}
-      variant="solid"
       onClick={onAddTransaction}
-    />
-    <QuickActionButton
-      label="Export"
+      className="rounded-full h-auto px-4 py-2 text-sm font-medium bg-on-brand text-primary hover:bg-on-brand/90 border-0 shadow-sm"
+    >
+      Add Transaction
+    </Button>
+
+    <Button
       icon={<FiDownload />}
-      variant="glass"
       onClick={onExport}
-    />
+      className="rounded-full h-auto px-4 py-2 text-sm font-medium bg-on-brand/15 text-on-brand border border-on-brand/25 hover:bg-on-brand/25 shadow-none"
+    >
+      Export
+    </Button>
   </div>
 );
 
