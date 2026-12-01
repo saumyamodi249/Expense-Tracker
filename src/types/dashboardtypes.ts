@@ -86,3 +86,14 @@ export interface DonutTooltipProps {
     value?: number;
   }>;
 }
+
+export interface WeeklySpendingPoint {
+  week: string;
+  amount: number;
+}
+
+export interface MonthlyOverviewChartProps {
+  data: WeeklySpendingPoint[];
+}
+
+export type MonthlyOverviewCardProps = MonthlyOverviewChartProps;
