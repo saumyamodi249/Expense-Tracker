@@ -4,7 +4,7 @@ import { useProfileStore } from '../../store/profileStore';
 import type { HeroBalanceInfoProps } from '../../types/dashboardtypes';
 import { formatCurrency } from '../utils/formatDashboard';
 
-const HeroBalanceInfo: React.FC<HeroBalanceInfoProps> = ({ savings }) => {
+const BalanceInfo: React.FC<HeroBalanceInfoProps> = ({ savings }) => {
   const { user } = useUser();
   const { account } = useProfileStore();
 
@@ -32,4 +32,4 @@ const HeroBalanceInfo: React.FC<HeroBalanceInfoProps> = ({ savings }) => {
   );
 };
 
-export default HeroBalanceInfo;
+export default BalanceInfo;

@@ -3,7 +3,7 @@ import { Button } from 'antd';
 import { FiDownload, FiPlus } from 'react-icons/fi';
 import type { HeroQuickActionsProps } from '../../types/dashboardtypes';
 
-const HeroQuickActions: React.FC<HeroQuickActionsProps> = ({
+const BalanceExport: React.FC<HeroQuickActionsProps> = ({
   onAddTransaction,
   onExport,
 }) => (
@@ -26,4 +26,4 @@ const HeroQuickActions: React.FC<HeroQuickActionsProps> = ({
   </div>
 );
 
-export default HeroQuickActions;
+export default BalanceExport;
