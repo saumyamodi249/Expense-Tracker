@@ -3,27 +3,24 @@ import { useCategoryStore } from '../../component/categories/store(Zustand)/useC
 import { calculateCategoryDashboardTotals } from '../utils/BudgetExpensesSaving';
 import { buildExpenseByCategory } from '../utils/ExpenseByCategory';
 import { buildMonthlyCashFlow } from '../utils/IncomeVSExpense';
+import { buildWeeklySpending } from '../utils/MonthlyOverview';
 import ExpenseByCategoryCard from './ExpenseByCategoryCard';
 import IncomeVSExpenseCard from './IncomeVSExpenseCard';
+import MonthlyOverviewCard from './MonthlyOverviewCard';
 
 export const DashboardCharts: React.FC = () => {
   const categories = useCategoryStore((s) => s.categories);
   const transactions = useCategoryStore((s) => s.transactions);
 
-  const totals = useMemo(
-    () => calculateCategoryDashboardTotals(categories),
-    [categories]
-  );
-
-  const monthlyData = useMemo(
-    () => buildMonthlyCashFlow(transactions, totals.totalBudget),
-    [transactions, totals.totalBudget]
-  );
-
-  const categoryData = useMemo(
-    () => buildExpenseByCategory(categories),
-    [categories]
-  );
+  const { totals, monthlyData, categoryData, weeklyData } = useMemo(() => {
+    const totals = calculateCategoryDashboardTotals(categories);
+    return {
+      totals,
+      monthlyData: buildMonthlyCashFlow(transactions, totals.totalBudget),
+      categoryData: buildExpenseByCategory(categories),
+      weeklyData: buildWeeklySpending(transactions),
+    };
+  }, [categories, transactions]);
 
   return (
     <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -35,6 +32,9 @@ export const DashboardCharts: React.FC = () => {
           data={categoryData}
           totalExpenses={totals.totalExpenses}
         />
+      </div>
+      <div className="lg:col-span-5">
+        <MonthlyOverviewCard data={weeklyData} />
       </div>
     </div>
   );
