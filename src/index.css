@@ -223,3 +223,8 @@ textarea::placeholder,
   padding: 8px 20px;
 }
 
+
+.recharts-wrapper svg:focus,
+.recharts-surface:focus {
+  outline: none;
+}
