@@ -1,9 +1,10 @@
 // src/route/Path.tsx
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import CategoriesPage from '../component/categories/pages/CategoriesPage';
-import Profile from '../component/profile/Profile';
-import TransactionsPage from '../component/Transactions/TransactionsPage';
+import CategoriesPage from '../component/categories/page/CategoriesPage';
+import Profile from '../component/profile/page/Profile';
+import TransactionsPage from '../component/Transactions/page/TransactionsPage';
+import DashboardPage from '../Dashboard/page/DashboardPage';
 import SignInPage from '../auth/SignIn';
 import SignUpPage from '../auth/SignUp';
 
@@ -14,15 +15,7 @@ export const Path: React.FC = () => {
       <Route path="/categories" element={<CategoriesPage />} />
       <Route path="/profile" element={<Navigate to="/profile/account" replace />} />
       <Route path="/profile/:tab" element={<Profile />} />
-      <Route
-        path="/dashboard"
-        element={
-          <div className="rounded-2xl border border-border bg-background p-6">
-            <h2 className="text-xl font-bold text-font mb-2 mt-0">Dashboard</h2>
-            <p className="text-sm text-font-secondary m-0">Dashboard view</p>
-          </div>
-        }
-      />
+      <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="/transactions" element={<TransactionsPage />} />
       <Route path="/signin" element={<SignInPage />} />
       <Route path="/signup" element={<SignUpPage />} />

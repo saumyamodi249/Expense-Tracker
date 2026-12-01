@@ -1,6 +1,6 @@
-import HeaderDetails from './common/HeaderDetails';
-import ProfileCard from './common/Profile';
-import ProfileTabs from './common/ProfileTabs';
+import HeaderDetails from '../common/HeaderDetails';
+import ProfileCard from '../common/Profile';
+import ProfileTabs from '../common/ProfileTabs';
 
 const Profile = () => {
   return (

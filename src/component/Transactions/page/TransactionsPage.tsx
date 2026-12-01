@@ -3,14 +3,14 @@ import { message } from 'antd';
 import type {
   FilterValues,
   TransactionRow,
-} from '../../types/transactiontypes';
-import { useCategoryStore } from '../categories/store(Zustand)/useCategoryStore';
-import TransactionHeader from './header/TransactionHeader';
-import DeleteTransactionModal from './modals/DeleteTransactionModal';
-import TransactionFormModal from './modals/TransactionFormModal';
-import TransactionReceiptModal from './modals/TransactionReceiptModal';
-import TransactionsTable from './table/TransactionsTable';
-import TransactionNavbar from './toolbar/TransactionNavbar';
+} from '../../../types/transactiontypes';
+import { useCategoryStore } from '../../categories/store(Zustand)/useCategoryStore';
+import TransactionHeader from '../header/TransactionHeader';
+import DeleteTransactionModal from '../modals/DeleteTransactionModal';
+import TransactionFormModal from '../modals/TransactionFormModal';
+import TransactionReceiptModal from '../modals/TransactionReceiptModal';
+import TransactionsTable from '../table/TransactionsTable';
+import TransactionNavbar from '../toolbar/TransactionNavbar';
 
 const INITIAL_FILTERS: FilterValues = {
   category: 'all',
