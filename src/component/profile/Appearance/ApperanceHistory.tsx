@@ -22,7 +22,7 @@ export const ApperanceHistory = () => {
           type="link"
           size="small"
           onClick={() => navigate('/transactions')}
-          className="!text-xs !text-font-secondary hover:underline cursor-pointer !p-0 !h-auto"
+          className="text-xs text-font-secondary hover:underline cursor-pointer p-0 h-auto"
         >
           View all
         </Button>

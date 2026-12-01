@@ -21,7 +21,7 @@ export const ApperanceThemePreferences = () => {
 
   return (
     <Card
-      className="!rounded-2xl !border !border-border !bg-modal-bg shadow-xs"
+      className="rounded-2xl border border-border bg-modal-bg shadow-xs"
     >
       <div className="flex items-center gap-2 mb-1">
         <ActiveIcon className="text-font text-2xl" />
@@ -39,10 +39,10 @@ export const ApperanceThemePreferences = () => {
               key={id}
               type="text"
               onClick={() => handleThemeChange(id)}
-              className={`!p-3 !rounded-xl !h-auto border text-left !flex !flex-col !justify-between min-h-[82px] cursor-pointer transition-all !w-full ${
+              className={`p-3 rounded-xl h-auto border text-left flex flex-col justify-between min-h-[82px] cursor-pointer transition-all w-full ${
                 isSelected
-                  ? '!border-font bg-modal-input shadow-xs ring-1 ring-font/20'
-                  : '!border-border bg-transparent hover:!border-font-secondary/50'
+                  ? 'border-font bg-modal-input shadow-xs ring-1 ring-font/20'
+                  : 'border-border bg-transparent hover:border-font-secondary/50'
               }`}
             >
               <div className="w-full flex items-center justify-center py-1">

@@ -17,7 +17,7 @@ export const CategoryDateRow: React.FC = () => {
             </div>
           }
           rules={[{ required: true, message: 'Select a category' }]}
-          className="!mb-3"
+          className="mb-3"
         >
           <Select
             placeholder="Select category"
@@ -34,11 +34,11 @@ export const CategoryDateRow: React.FC = () => {
           <div className="text-xs font-semibold text-font-secondary">Date</div>
         }
         rules={[{ required: true, message: 'Select a date' }]}
-        className="!mb-3"
+        className="mb-3"
       >
         <Input
           type="date"
-          className="!rounded-xl !bg-modal-input !border-border !text-font"
+          className="rounded-xl bg-modal-input border-border text-font"
         />
       </Form.Item>
     </div>

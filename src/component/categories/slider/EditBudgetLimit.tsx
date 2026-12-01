@@ -41,18 +41,18 @@ export const EditBudgetLimit: React.FC<EditBudgetLimitProps> = ({
           value={limit}
           onChange={(e) => setLimit(e.target.value)}
           placeholder="500.00"
-          className="!rounded-xl !bg-modal-bg !border-border !text-font flex-1"
+          className="rounded-xl bg-modal-bg border-border text-font flex-1"
         />
         <Button
           onClick={onClose}
-          className="!rounded-xl !bg-background-secondary hover:!bg-background-tertiary !text-font-secondary hover:!text-font !border !border-border font-semibold shrink-0"
+          className="rounded-xl bg-background-secondary hover:bg-background-tertiary text-font-secondary hover:text-font border border-border font-semibold shrink-0"
         >
           Cancel
         </Button>
         <Button
           type="primary"
           onClick={handleSave}
-          className="!rounded-xl !bg-primary hover:!bg-primary-hover !text-white !border-none font-semibold shrink-0"
+          className="rounded-xl bg-primary hover:bg-primary-hover text-white border-none font-semibold shrink-0"
         >
           Save
         </Button>

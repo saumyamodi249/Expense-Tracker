@@ -48,7 +48,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <Sider
       width={230}
-      className={`!bg-sidebar border-r border-border !h-screen shrink-0 sticky top-0 left-0 ${className}`}
+      className={`bg-sidebar border-r border-border h-screen shrink-0 sticky top-0 left-0 ${className}`}
     >
       <div className="h-full flex flex-col justify-between p-5">
         <div className="flex flex-col gap-6">
@@ -77,10 +77,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 type="text"
                 icon={<Icon size={17} className="shrink-0" />}
                 onClick={() => navigate(path)}
-                className={`!w-full !flex !items-center !justify-start !gap-3 !px-4 !py-2.5 !h-auto !rounded-[10px] !text-sm cursor-pointer transition-all ${
+                className={`w-full flex items-center justify-start gap-3 px-4 py-2.5 h-auto rounded-[10px] text-sm cursor-pointer transition-all ${
                   isActive(route)
-                    ? '!bg-primary !text-on-brand !border-none !font-semibold shadow-xs'
-                    : '!text-font-secondary !border-none hover:!bg-background-secondary hover:!text-font !font-medium'
+                    ? 'bg-primary text-on-brand border-none font-semibold shadow-xs'
+                    : 'text-font-secondary border-none hover:bg-background-secondary hover:text-font font-medium'
                 }`}
               >
                 {label}
@@ -90,7 +90,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         <div className="flex flex-col gap-2">
-          <Divider className="!my-2 !border-border" />
+          <Divider className="my-2 border-border" />
           <Logout />
         </div>
       </div>

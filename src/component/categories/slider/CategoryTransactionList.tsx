@@ -51,7 +51,7 @@ export const CategoryTransactionList: React.FC<CategoryTransactionListProps> = (
                     danger
                     icon={<FiTrash2 size={12} />}
                     onClick={() => onDeleteTransaction(tx.id)}
-                    className="!w-6 !h-6 !p-0 !min-w-0 !border-none text-font-tertiary hover:!text-error cursor-pointer"
+                    className="w-6 h-6 p-0 min-w-0 border-none text-font-tertiary hover:text-error cursor-pointer"
                     aria-label="Delete transaction"
                   />
                 )}

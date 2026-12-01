@@ -43,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({ onSearch, onNavigate }) => {
           value={searchValue}
           onChange={(e) => handleSearchChange(e.target.value)}
           allowClear
-          className="chat-search-input !rounded-full !bg-background-secondary !border-border hover:!border-border focus:!border-border !text-font !text-xs !py-1.5 !px-3 shadow-none"
+          className="chat-search-input rounded-full bg-background-secondary border-border hover:border-border focus:border-border text-font text-xs py-1.5 px-3 shadow-none"
         />
       </div>
 
@@ -62,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({ onSearch, onNavigate }) => {
               onNavigate?.('profile');
               navigate('/profile/notifications');
             }}
-            className="!w-9 !h-9 !p-0 !flex !items-center !justify-center text-font-secondary hover:text-font hover:bg-background-tertiary transition-colors cursor-pointer relative border !border-border"
+            className="w-9 h-9 p-0 flex items-center justify-center text-font-secondary hover:text-font hover:bg-background-tertiary transition-colors cursor-pointer relative border border-border"
           >
             <Badge dot className="notification-badge" offset={[-2, 2]}>
               <FiBell size={18} className="text-font-secondary hover:text-font" />

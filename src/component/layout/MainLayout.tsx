@@ -21,12 +21,12 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
   children,
 }) => {
   return (
-    <Layout className="!min-h-screen !h-screen !w-full !bg-background text-font flex flex-row overflow-hidden">
+    <Layout className="min-h-screen h-screen w-full bg-background text-font flex flex-row overflow-hidden">
       {/* 1. Left Sidebar Navigation */}
       <Sidebar currentRoute={currentRoute} onNavigate={onNavigate} />
 
       {/* 2. Main Viewport Area */}
-      <Content className="!bg-background flex-1 !h-screen flex flex-col overflow-hidden">
+      <Content className="bg-background flex-1 h-screen flex flex-col overflow-hidden">
         {/* Top Navigation Header */}
         <Header onSearch={onSearch} onNavigate={onNavigate} />
 

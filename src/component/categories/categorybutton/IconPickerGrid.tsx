@@ -24,10 +24,10 @@ export const IconPickerGrid: React.FC<IconPickerGridProps> = ({
               type="text"
               onClick={() => onSelect(item.key)}
               title={item.label}
-              className={`!w-9 !h-9 !rounded-xl !p-0 !flex !items-center !justify-center shrink-0 cursor-pointer transition-all duration-150 !border ${
+              className={`w-9 h-9 rounded-xl p-0 flex items-center justify-center shrink-0 cursor-pointer transition-all duration-150 border ${
                 isSelected
-                  ? '!border-primary !border-2 !text-primary !bg-primary/10 shadow-xs scale-105'
-                  : '!border-border bg-modal-input !text-font-secondary hover:!text-font hover:!border-font-secondary'
+                  ? 'border-primary border-2 text-primary bg-primary/10 shadow-xs scale-105'
+                  : 'border-border bg-modal-input text-font-secondary hover:text-font hover:border-font-secondary'
               }`}
             >
               {item.icon}

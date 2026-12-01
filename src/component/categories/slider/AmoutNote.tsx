@@ -58,7 +58,7 @@ export const AmoutNote: React.FC<AmoutNoteProps> = ({
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           placeholder="0.00"
-          className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+          className="rounded-xl bg-modal-input border-border text-font py-2"
         />
       </div>
 
@@ -69,7 +69,7 @@ export const AmoutNote: React.FC<AmoutNoteProps> = ({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="e.g. Grocery run, Coffee..."
-          className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+          className="rounded-xl bg-modal-input border-border text-font py-2"
         />
       </div>
 
@@ -83,14 +83,14 @@ export const AmoutNote: React.FC<AmoutNoteProps> = ({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Add any extra details..."
-          className="!rounded-xl !bg-modal-input !border-border !text-font !resize-none"
+          className="rounded-xl bg-modal-input border-border text-font resize-none"
         />
       </div>
 
       <Button
         type="primary"
         htmlType="submit"
-        className="!w-full !rounded-xl !bg-primary hover:!bg-primary-hover !text-on-brand !border-none font-semibold !py-2.5 !h-auto shadow-xs mt-1"
+        className="w-full rounded-xl bg-primary hover:bg-primary-hover text-on-brand border-none font-semibold py-2.5 h-auto shadow-xs mt-1"
       >
         Save Expense & Update Progress
       </Button>

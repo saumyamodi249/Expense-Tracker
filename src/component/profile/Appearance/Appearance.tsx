@@ -14,7 +14,7 @@ export const Appearance = () => {
       <ApperanceThemePreferences />
       <ApperanceColor />
       <Card
-        className="!rounded-2xl !border !border-border !bg-modal-bg shadow-xs"
+        className="rounded-2xl border border-border bg-modal-bg shadow-xs"
       >
         <h3 className="text-2xl font-bold text-font m-0 mb-4 tracking-tight">Dashboard preview</h3>
         <ApperanceDashboard />
@@ -25,7 +25,7 @@ export const Appearance = () => {
         <Button
           type="primary"
           onClick={handleSave}
-          className="!rounded-xl !bg-primary hover:!bg-primary-hover !text-white font-medium cursor-pointer"
+          className="rounded-xl bg-primary hover:bg-primary-hover text-white font-medium cursor-pointer"
         >
           Save changes
         </Button>

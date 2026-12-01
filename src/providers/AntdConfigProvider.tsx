@@ -1,5 +1,6 @@
 // src/providers/AntdConfigProvider.tsx
 import React, { useSyncExternalStore } from "react";
+import { StyleProvider } from "@ant-design/cssinjs";
 import { ConfigProvider, App as AntdApp, theme as antdTheme } from "antd";
 import { readStoredThemePreference, applyAccentColor, getAntdThemeConfig, DEFAULT_ACCENT } from "../themeprovide/theme";
 import useProfileStore from "../store/profileStore";
@@ -61,18 +62,20 @@ export const AntdConfigProvider: React.FC<AntdConfigProviderProps> = ({
   const themeConfig = getAntdThemeConfig(isDark);
 
   return (
-    <ConfigProvider
-      theme={{
-        algorithm: isDark
-          ? antdTheme.darkAlgorithm
-          : antdTheme.defaultAlgorithm,
-        ...themeConfig,
-      }}
-    >
-      <AntdApp>
-        {children}
-      </AntdApp>
-    </ConfigProvider>
+    <StyleProvider layer>
+      <ConfigProvider
+        theme={{
+          algorithm: isDark
+            ? antdTheme.darkAlgorithm
+            : antdTheme.defaultAlgorithm,
+          ...themeConfig,
+        }}
+      >
+        <AntdApp>
+          {children}
+        </AntdApp>
+      </ConfigProvider>
+    </StyleProvider>
   );
 };
 

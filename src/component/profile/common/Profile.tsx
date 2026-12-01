@@ -41,7 +41,7 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({ className = '' }) => {
 
   return (
     <Card
-      className={`!rounded-2xl !border !border-border !bg-modal-bg shadow-xs ${className}`}
+      className={`rounded-2xl border border-border bg-modal-bg shadow-xs ${className}`}
     >
       <div className="flex flex-col items-center text-center">
         <Avatar

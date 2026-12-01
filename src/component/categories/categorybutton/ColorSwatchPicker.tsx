@@ -30,7 +30,7 @@ export const ColorSwatchPicker: React.FC<ColorSwatchPickerProps> = ({
               type="text"
               shape="circle"
               onClick={() => onSelect(c)}
-              className={`!w-7 !h-7 !p-0 !border-0 transition-all cursor-pointer relative !flex !items-center !justify-center shrink-0 cat-swatch-${c} ${
+              className={`w-7 h-7 p-0 border-0 transition-all cursor-pointer relative flex items-center justify-center shrink-0 cat-swatch-${c} ${
                 isSelected
                   ? `cat-swatch-selected-${c}`
                   : 'hover:scale-105 opacity-85 hover:opacity-100'

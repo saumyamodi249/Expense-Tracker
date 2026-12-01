@@ -12,7 +12,7 @@ export const TransactionFormActions: React.FC<TransactionFormActionsProps> = ({
         type="default"
         shape="round"
         onClick={onCancel}
-        className="!border-border !text-font-secondary cursor-pointer"
+        className="border-border text-font-secondary cursor-pointer"
       >
         Cancel
       </Button>
@@ -20,7 +20,7 @@ export const TransactionFormActions: React.FC<TransactionFormActionsProps> = ({
         type="primary"
         shape="round"
         htmlType="submit"
-        className="!bg-primary hover:!bg-primary-hover !text-on-brand !border-none font-semibold cursor-pointer"
+        className="bg-primary hover:bg-primary-hover text-on-brand border-none font-semibold cursor-pointer"
       >
         {isEditing ? 'Save changes' : 'Add transaction'}
       </Button>

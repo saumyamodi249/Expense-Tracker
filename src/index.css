@@ -1,3 +1,4 @@
+@layer theme, base, antd, components, utilities;
 @import "tailwindcss" source(none);
 @source "../index.html";
 @source "./**/*.{ts,tsx}";
@@ -113,26 +114,26 @@
 /* Ant Design Modal */
 .ant-modal .ant-modal-content,
 .ant-modal .ant-modal-container {
-  border: 1px solid var(--theme-color-border) !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid var(--theme-color-border);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
 }
 
 .ant-modal .ant-modal-close {
-  color: var(--theme-color-font-secondary) !important;
+  color: var(--theme-color-font-secondary);
 }
 
 /* Ant Design Inputs & Icons Theme Integration */
 .chat-search-input.ant-input-affix-wrapper {
-  box-shadow: none !important;
-  outline: none !important;
+  box-shadow: none;
+  outline: none;
 }
 
 input::placeholder,
 textarea::placeholder,
 .ant-input::placeholder,
 .ant-picker-input > input::placeholder {
-  color: var(--theme-color-font-secondary) !important;
-  opacity: 0.85 !important;
+  color: var(--theme-color-font-secondary);
+  opacity: 0.85;
 }
 
 .ant-input-prefix,
@@ -140,36 +141,36 @@ textarea::placeholder,
 .ant-input-clear-icon,
 .ant-select-suffix,
 .ant-select-arrow {
-  color: var(--theme-color-font-secondary) !important;
+  color: var(--theme-color-font-secondary);
 }
 
 /* Avatar Theme */
 .theme-avatar {
-  background-color: var(--theme-color-primary) !important;
-  color: var(--theme-color-on-brand) !important;
-  font-weight: 700 !important;
-  border: none !important;
-  vertical-align: middle !important;
+  background-color: var(--theme-color-primary);
+  color: var(--theme-color-on-brand);
+  font-weight: 700;
+  border: none;
+  vertical-align: middle;
 }
 
 /* Notification Badge */
 .notification-badge .ant-badge-dot {
-  background-color: var(--theme-color-primary) !important;
+  background-color: var(--theme-color-primary);
 }
 
 /* Drawer Theme Integration */
 .theme-drawer .ant-drawer-body {
-  padding: 20px 24px !important;
-  background-color: var(--theme-color-modal-bg) !important;
-  color: var(--theme-color-font) !important;
+  padding: 20px 24px;
+  background-color: var(--theme-color-modal-bg);
+  color: var(--theme-color-font);
 }
 
 /* Budget Progress Bar */
 .budget-progress .ant-progress-inner {
-  background-color: var(--theme-color-background-secondary) !important;
+  background-color: var(--theme-color-background-secondary);
 }
 .budget-progress .ant-progress-bg {
-  background-color: var(--theme-color-primary) !important;
+  background-color: var(--theme-color-primary);
 }
 
 /* Dynamic Accent Variables */
@@ -185,40 +186,40 @@ textarea::placeholder,
 :root[data-accent="green"]    { --theme-color-primary: light-dark(#15803d, #22c55e); --theme-color-primary-hover: light-dark(#166534, #16a34a); }
 
 /* Unified Color Palette */
-[class*="-charcoal"], [class*="-brown"] { color: light-dark(#2d3139, #525a68) !important; }
-[class*="-blue"], [class*="-cobalt"]   { color: light-dark(#3b6fd8, #647FCE) !important; }
-[class*="-indigo"]                     { color: light-dark(#4f46e5, #7c77f7) !important; }
-[class*="-purple"], [class*="-violet"] { color: light-dark(#794fbd, #9875C5) !important; }
-[class*="-rose"]                       { color: light-dark(#c44059, #D45D70) !important; }
-[class*="-crimson"], [class*="-rust"]  { color: light-dark(#b91c1c, #f87171) !important; }
-[class*="-orange"], [class*="-terracotta"] { color: light-dark(#c85628, #E47742) !important; }
-[class*="-amber"]                      { color: light-dark(#b45309, #f59e0b) !important; }
-[class*="-teal"]                       { color: light-dark(#0f766e, #14b8a6) !important; }
-[class*="-green"], [class*="-forest"]  { color: light-dark(#15803d, #22c55e) !important; }
+[class*="-charcoal"], [class*="-brown"] { color: light-dark(#2d3139, #525a68); }
+[class*="-blue"], [class*="-cobalt"]   { color: light-dark(#3b6fd8, #647FCE); }
+[class*="-indigo"]                     { color: light-dark(#4f46e5, #7c77f7); }
+[class*="-purple"], [class*="-violet"] { color: light-dark(#794fbd, #9875C5); }
+[class*="-rose"]                       { color: light-dark(#c44059, #D45D70); }
+[class*="-crimson"], [class*="-rust"]  { color: light-dark(#b91c1c, #f87171); }
+[class*="-orange"], [class*="-terracotta"] { color: light-dark(#c85628, #E47742); }
+[class*="-amber"]                      { color: light-dark(#b45309, #f59e0b); }
+[class*="-teal"]                       { color: light-dark(#0f766e, #14b8a6); }
+[class*="-green"], [class*="-forest"]  { color: light-dark(#15803d, #22c55e); }
 
 /* Swatches & Dots background */
 [class*="swatch-"], [class*="cat-dot-"] {
-  background-color: currentColor !important;
+  background-color: currentColor;
 }
 
 /* Category Badges tinted background */
 [class*="cat-badge-"] {
-  background-color: color-mix(in srgb, currentColor 14%, transparent) !important;
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 /* Category Swatch Selection Double Rings */
 [class*="cat-swatch-selected-"] {
-  box-shadow: 0 0 0 2.5px var(--theme-color-modal-bg), 0 0 0 4.5px currentColor !important;
+  box-shadow: 0 0 0 2.5px var(--theme-color-modal-bg), 0 0 0 4.5px currentColor;
 }
 
 /* Category Modal Tabs */
 .category-modal-tabs .ant-tabs-nav {
-  margin-bottom: 0.75rem !important;
+  margin-bottom: 0.75rem;
 }
 
 .category-modal-tabs .ant-tabs-tab {
-  font-size: 1rem !important;
-  font-weight: 600 !important;
-  padding: 8px 20px !important;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 8px 20px;
 }
 

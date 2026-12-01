@@ -63,12 +63,12 @@ export const CategorySlider: React.FC = () => {
               shape="circle"
               icon={<RxCross2 size={18} />}
               onClick={closeDrawer}
-              className="!text-font-tertiary hover:!text-font hover:!bg-background-secondary !border-none"
+              className="text-font-tertiary hover:text-font hover:bg-background-secondary border-none"
               aria-label="Close drawer"
             />
           </div>
 
-          <Divider className="!my-1 !border-border" />
+          <Divider className="my-1 border-border" />
 
           {/* Big Figure Summary Banner */}
           <CategoriesSliderCard category={activeCategory} />
@@ -95,7 +95,7 @@ export const CategorySlider: React.FC = () => {
         </div>
 
         <div className="flex flex-col gap-3">
-          <Divider className="!my-0 !border-border" />
+          <Divider className="my-0 border-border" />
 
           {/* Footer matching Screenshot 4: Delete Category on left, Edit Budget Limit on right */}
           <div className="flex items-center justify-between">
@@ -111,7 +111,7 @@ export const CategorySlider: React.FC = () => {
               type="text"
               danger
               icon={<FiTrash2 size={14} />}
-              className="!flex !items-center !gap-1.5 !text-xs !font-semibold !p-0 !h-auto !border-none"
+              className="flex items-center gap-1.5 text-xs font-semibold p-0 h-auto border-none"
             >
               Delete Category
             </Button>
@@ -120,7 +120,7 @@ export const CategorySlider: React.FC = () => {
           <Button
             type="text"
             onClick={() => setIsEditingBudget((prev) => !prev)}
-            className="!text-xs !font-semibold !text-font-secondary hover:!text-font !p-0 !h-auto !border-none"
+            className="text-xs font-semibold text-font-secondary hover:text-font p-0 h-auto border-none"
           >
             {isEditingBudget ? 'Close Edit Limit' : 'Edit Budget Limit'}
           </Button>

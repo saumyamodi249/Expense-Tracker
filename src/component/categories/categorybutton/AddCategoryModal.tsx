@@ -92,11 +92,11 @@ export const AddCategoryModal: React.FC = () => {
             shape="circle"
             icon={<RxCross2 size={18} />}
             onClick={handleClose}
-            className="!text-font-tertiary hover:!text-font hover:!bg-background-secondary !border-none"
+            className="text-font-tertiary hover:text-font hover:bg-background-secondary border-none"
           />
         </div>
 
-        <Divider className="!my-2 !border-border" />
+        <Divider className="my-2 border-border" />
 
         {/* Ant Design Tabs centered */}
         <Tabs
@@ -123,7 +123,7 @@ export const AddCategoryModal: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={activeTab === 'default' ? 'e.g. Food & Drink, Transport...' : 'e.g. Subscriptions, Gaming...'}
-              className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+              className="rounded-xl bg-modal-input border-border text-font py-2"
               required
             />
           </div>
@@ -135,7 +135,7 @@ export const AddCategoryModal: React.FC = () => {
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
                 placeholder="500.00"
-                className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+                className="rounded-xl bg-modal-input border-border text-font py-2"
                 required
               />
             </div>
@@ -146,7 +146,7 @@ export const AddCategoryModal: React.FC = () => {
                 value={initialSpent}
                 onChange={(e) => setInitialSpent(e.target.value)}
                 placeholder="0.00"
-                className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+                className="rounded-xl bg-modal-input border-border text-font py-2"
               />
             </div>
           </div>
@@ -162,20 +162,20 @@ export const AddCategoryModal: React.FC = () => {
           />
 
 
-          <Divider className="!my-4 !border-border" />
+          <Divider className="my-4 border-border" />
 
           <div className="flex items-center justify-end gap-3">
             <Button
               type="text"
               onClick={handleClose}
-              className="!rounded-full !text-font-secondary hover:!text-font font-medium"
+              className="rounded-full text-font-secondary hover:text-font font-medium"
             >
               Cancel
             </Button>
             <Button
               type="primary"
               htmlType="submit"
-              className="!rounded-full !bg-primary hover:!bg-primary-hover !text-on-brand !border-none font-semibold !px-6 !py-2.5 !h-auto shadow-xs"
+              className="rounded-full bg-primary hover:bg-primary-hover text-on-brand border-none font-semibold px-6 py-2.5 h-auto shadow-xs"
             >
               Create Category
             </Button>
