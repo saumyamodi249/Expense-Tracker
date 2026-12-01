@@ -40,12 +40,12 @@ export const BudgetExpensesSaving: React.FC<StateCardGridProps> = ({
         return (
           <div
             key={item.id}
-            className="rounded-2xl border border-border bg-modal-bg p-5 flex flex-col justify-between gap-3 shadow-xs h-full"
+            className="rounded-2xl border border-border bg-modal-bg p-4 flex flex-col justify-between gap-3 shadow-xs h-full"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-3 min-w-0">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 ${iconConfig.badgeClass}`}
+                  className={`w-9 h-9 rounded-full flex items-center justify-center text-base shrink-0 ${iconConfig.badgeClass}`}
                 >
                   {iconConfig.icon}
                 </div>
@@ -56,12 +56,12 @@ export const BudgetExpensesSaving: React.FC<StateCardGridProps> = ({
 
               {trend !== undefined && (
                 <div
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${trendColorClass}`}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${trendColorClass}`}
                 >
                   {trend > 0 ? (
                     <FiTrendingUp className="text-xs" />
                   ) : trend < 0 ? (
-                    <FiTrendingDown className="text-2xs" />
+                    <FiTrendingDown className="text-xs" />
                   ) : (
                     <FiMinus className="text-xs" />
                   )}
