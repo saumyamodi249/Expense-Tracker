@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { FiMinus, FiTrendingDown, FiTrendingUp } from 'react-icons/fi';
 import { LuCreditCard, LuPiggyBank, LuWallet } from 'react-icons/lu';
-import type { StateCardGridProps } from '../../types/dashboardtypes';
+import { useCategoryStore } from '../../component/categories/store(Zustand)/useCategoryStore';
+import {
+  buildStateCards,
+  calculateCategoryDashboardTotals,
+} from '../utils/BudgetExpensesSaving';
 import { formatCurrency, formatTrendPercent } from '../utils/CurrencyTreading';
 
 const CARD_ICONS: Record<
@@ -22,9 +26,14 @@ const CARD_ICONS: Record<
   },
 };
 
-export const BudgetExpensesSaving: React.FC<StateCardGridProps> = ({
-  items,
-}) => {
+export const BudgetExpensesSaving: React.FC = () => {
+  const categories = useCategoryStore((s) => s.categories);
+
+  const items = useMemo(
+    () => buildStateCards(calculateCategoryDashboardTotals(categories)),
+    [categories]
+  );
+
   return (
     <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
       {items.map((item) => {
