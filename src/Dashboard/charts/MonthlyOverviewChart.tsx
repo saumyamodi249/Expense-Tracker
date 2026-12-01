@@ -34,7 +34,7 @@ const WeeklyTooltip: React.FC<ChartTooltipProps> = ({
 export const MonthlyOverviewChart: React.FC<MonthlyOverviewChartProps> = ({
   data,
 }) => (
-  <div className="w-full h-64">
+  <div className="w-full h-72">
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
         <CartesianGrid

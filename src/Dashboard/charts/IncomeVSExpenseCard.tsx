@@ -16,7 +16,7 @@ export const IncomeVSExpenseCard: React.FC<IncomeExpenseCardProps> = ({
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="text-base font-semibold text-font">
+            <div className="text-xl font-semibold text-font">
               Income vs Expense
             </div>
             <div className="text-xs text-font-tertiary mt-0.5">

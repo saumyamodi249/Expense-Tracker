@@ -7,6 +7,7 @@ import { buildWeeklySpending } from '../utils/MonthlyOverview';
 import ExpenseByCategoryCard from './ExpenseByCategoryCard';
 import IncomeVSExpenseCard from './IncomeVSExpenseCard';
 import MonthlyOverviewCard from './MonthlyOverviewCard';
+import RecentTransactionsCard from './RecentTransactionsCard';
 
 export const DashboardCharts: React.FC = () => {
   const categories = useCategoryStore((s) => s.categories);
@@ -35,6 +36,9 @@ export const DashboardCharts: React.FC = () => {
       </div>
       <div className="lg:col-span-5">
         <MonthlyOverviewCard data={weeklyData} />
+      </div>
+      <div className="lg:col-span-7">
+        <RecentTransactionsCard />
       </div>
     </div>
   );

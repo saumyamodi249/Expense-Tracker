@@ -10,7 +10,7 @@ export const ExpenseByCategoryCard: React.FC<ExpenseCategoryCardProps> = ({
   <Card className="rounded-2xl border border-border bg-modal-bg shadow-xs h-full">
     <div className="flex flex-col justify-between gap-4">
       <div>
-        <div className="text-base font-semibold text-font">
+        <div className="text-xl font-semibold text-font">
           Expense by Category
         </div>
         <div className="text-xs text-font-tertiary mt-0.5">

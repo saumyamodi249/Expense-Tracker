@@ -83,8 +83,8 @@ export const IncomeVSExpenseChart: React.FC<IncomeExpenseChartProps> = ({
                 content={<CashFlowTooltip />}
                 cursor={{ fill: 'var(--theme-color-background-secondary)', opacity: 0.5 }}
               />
-              <Bar dataKey="income" name="Budget" fill="var(--theme-color-success)" radius={[6, 6, 0, 0]} barSize={18} />
-              <Bar dataKey="expense" name="Expense" fill="var(--theme-color-error)" radius={[6, 6, 0, 0]} barSize={18} />
+              <Bar dataKey="income" name="Budget" fill="var(--theme-color-success)" radius={[6, 6, 0, 0]} barSize={28} />
+              <Bar dataKey="expense" name="Expense" fill="var(--theme-color-error)" radius={[6, 6, 0, 0]} barSize={28} />
             </BarChart>
           ) : (
             <LineChart data={data} margin={PLOT_MARGIN}>
