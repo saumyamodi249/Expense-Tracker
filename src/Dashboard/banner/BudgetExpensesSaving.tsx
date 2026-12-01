@@ -2,7 +2,7 @@ import React from 'react';
 import { FiMinus, FiTrendingDown, FiTrendingUp } from 'react-icons/fi';
 import { LuCreditCard, LuPiggyBank, LuWallet } from 'react-icons/lu';
 import type { StateCardGridProps } from '../../types/dashboardtypes';
-import { formatCurrency, formatTrendPercent } from '../utils/dashboardCalculations';
+import { formatCurrency, formatTrendPercent } from '../utils/CurrencyTreading';
 
 const CARD_ICONS: Record<
   string,
