@@ -66,7 +66,7 @@ export const LogoutModal: React.FC<LogoutModalProps> = ({
             danger
             loading={loading}
             onClick={handleConfirm}
-            className="flex-1 !h-auto !py-2.5 !px-4 !rounded-xl text-xs sm:text-sm font-semibold !text-on-brand !bg-error hover:!bg-error/90 active:scale-98 transition-all !border-none shadow-sm"
+            className="flex-1 h-auto py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-on-brand bg-error hover:bg-error/90 active:scale-98 transition-all border-none shadow-sm"
           >
             Yes, I want to log out
           </Button>
@@ -75,7 +75,7 @@ export const LogoutModal: React.FC<LogoutModalProps> = ({
             type="default"
             disabled={loading}
             onClick={onClose}
-            className="flex-1 !h-auto !py-2.5 !px-4 !rounded-xl text-xs sm:text-sm font-semibold !text-font !bg-background-tertiary hover:!bg-border active:scale-98 transition-all border !border-border shadow-sm"
+            className="flex-1 h-auto py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-font bg-background-tertiary hover:bg-border active:scale-98 transition-all border border-border shadow-sm"
           >
             No, I'm staying
           </Button>

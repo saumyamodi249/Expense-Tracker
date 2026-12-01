@@ -43,7 +43,7 @@ export const DeleteTransactionModal: React.FC<DeleteTransactionModalProps> = ({
               type="default"
               shape="round"
               onClick={onCancel}
-              className="!border-border !text-font-secondary cursor-pointer"
+              className="border-border text-font-secondary cursor-pointer"
             >
               Cancel
             </Button>
@@ -52,7 +52,7 @@ export const DeleteTransactionModal: React.FC<DeleteTransactionModalProps> = ({
               danger
               shape="round"
               onClick={onConfirm}
-              className="!bg-red-600 hover:!bg-red-700 !text-white !border-none font-semibold cursor-pointer"
+              className="bg-red-600 hover:bg-red-700 text-white border-none font-semibold cursor-pointer"
             >
               Delete
             </Button>

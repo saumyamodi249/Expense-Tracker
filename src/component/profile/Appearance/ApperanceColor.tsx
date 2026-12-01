@@ -15,7 +15,7 @@ export const ApperanceColor = () => {
   const currentAccent = appearance.accent || 'charcoal';
 
   return (
-    <Card className="!rounded-2xl !border !border-border !bg-modal-bg shadow-xs">
+    <Card className="rounded-2xl border border-border bg-modal-bg shadow-xs">
       <div className="flex items-center gap-2 mb-1">
         <IoColorPaletteOutline className="text-font text-2xl" />
         <h3 className="text-2xl font-bold text-font m-0 tracking-tight">Accent color</h3>
@@ -33,7 +33,7 @@ export const ApperanceColor = () => {
                 type="text"
                 shape="circle"
                 onClick={() => handleAccentChange(id)}
-                className={`!w-10 !h-10 !p-0 !flex !items-center !justify-center transition-transform cursor-pointer !border-0 swatch-${id} ${
+                className={`w-10 h-10 p-0 flex items-center justify-center transition-transform cursor-pointer border-0 swatch-${id} ${
                   isSelected ? 'scale-110 shadow-md' : 'hover:scale-105'
                 }`}
               >

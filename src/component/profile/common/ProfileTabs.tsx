@@ -29,10 +29,10 @@ export const ProfileTabs = () => {
               type="text"
               shape="round"
               onClick={() => navigate(`/profile/${t.value}`)}
-              className={`!px-5 !py-1.5 !h-auto !text-sm font-medium transition-all cursor-pointer ${
+              className={`px-5 py-1.5 h-auto text-sm font-medium transition-all cursor-pointer ${
                 isActive
-                  ? '!bg-primary !text-on-brand shadow-xs !border-transparent'
-                  : 'bg-background-secondary !text-font-secondary border !border-border hover:!text-font hover:bg-background-tertiary'
+                  ? 'bg-primary text-on-brand shadow-xs border-transparent'
+                  : 'bg-background-secondary text-font-secondary border border-border hover:text-font hover:bg-background-tertiary'
               }`}
             >
               {t.label}

@@ -86,7 +86,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
         </div>
       }
     >
-      <Divider className="!mt-3 !mb-4 !border-border" />
+      <Divider className="mt-3 mb-4 border-border" />
 
       <Form<TransactionFormValues>
         form={form}

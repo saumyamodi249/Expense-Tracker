@@ -24,7 +24,7 @@ export const TransactionFilterBar: React.FC<TransactionFilterBarProps> = ({
   };
 
   return (
-    <Card size="small" className="!rounded-2xl !bg-sidebar !border-border w-full">
+    <Card size="small" className="rounded-2xl bg-sidebar border-border w-full">
       <div className="flex flex-wrap items-end gap-4">
         <CategoryFilterSelect
           value={values.category}

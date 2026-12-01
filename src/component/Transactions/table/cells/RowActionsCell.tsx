@@ -17,7 +17,7 @@ export const RowActionsCell: React.FC<RowActionsCellProps> = ({
           size="small"
           icon={<FiEye size={15} />}
           onClick={() => onView?.(record)}
-          className="!text-font-secondary hover:!text-font"
+          className="text-font-secondary hover:text-font"
         />
       </Tooltip>
 
@@ -27,7 +27,7 @@ export const RowActionsCell: React.FC<RowActionsCellProps> = ({
           size="small"
           icon={<FiEdit2 size={14} />}
           onClick={() => onEdit?.(record)}
-          className="!text-font-secondary hover:!text-font"
+          className="text-font-secondary hover:text-font"
         />
       </Tooltip>
 

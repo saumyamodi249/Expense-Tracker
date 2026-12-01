@@ -13,7 +13,7 @@ export const ClearFiltersButton: React.FC<ClearFiltersButtonProps> = ({
       shape="round"
       disabled={disabled}
       onClick={onClear}
-      className="!h-[42px] !px-5 !text-xs !font-semibold !bg-red-600 hover:!bg-red-700 !text-white !border-none disabled:!bg-background-secondary disabled:!text-font-tertiary cursor-pointer"
+      className="h-[42px] px-5 text-xs font-semibold bg-red-600 hover:bg-red-700 text-white border-none disabled:bg-background-secondary disabled:text-font-tertiary cursor-pointer"
     >
       Clear filters
     </Button>

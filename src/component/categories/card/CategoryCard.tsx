@@ -18,9 +18,9 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category, onClick })
   return (
     <Card
       onClick={onClick}
-      className="!rounded-3xl !border !border-border !bg-modal-bg hover:!border-primary/50 hover:!shadow-md cursor-pointer select-none active:scale-[0.985] transition-all duration-200"
+      className="rounded-3xl border border-border bg-modal-bg hover:border-primary/50 hover:shadow-md cursor-pointer select-none active:scale-[0.985] transition-all duration-200"
       classNames={{
-        body: '!p-5 sm:!p-5.5 !flex !flex-col !justify-between !gap-4 !h-full',
+        body: 'p-5 sm:p-5.5 flex flex-col justify-between gap-4 h-full',
       }}
     >
       <CategoryCardHeader

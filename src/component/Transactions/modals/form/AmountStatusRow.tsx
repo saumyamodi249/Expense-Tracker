@@ -17,7 +17,7 @@ export const AmountStatusRow: React.FC = () => {
         { required: true, message: 'Enter an amount' },
         { type: 'number', min: 0.01, message: 'Must be greater than 0' },
       ]}
-      className="!mb-3"
+      className="mb-3"
     >
       <InputNumber
         min={0.01}
@@ -25,7 +25,7 @@ export const AmountStatusRow: React.FC = () => {
         precision={2}
         prefix={symbol}
         placeholder="0.00"
-        className="!w-full !rounded-xl !bg-modal-input !border-border !text-font"
+        className="w-full rounded-xl bg-modal-input border-border text-font"
       />
     </Form.Item>
   );

@@ -28,7 +28,7 @@ const Account = () => {
             onChange={(e) => updateAccount({ firstName: e.target.value })}
             prefix={<FiUser className="text-font-tertiary mr-1.5" />}
             placeholder="e.g. Saumya"
-            className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+            className="rounded-xl bg-modal-input border-border text-font py-2"
           />
         </div>
 
@@ -40,7 +40,7 @@ const Account = () => {
             onChange={(e) => updateAccount({ lastName: e.target.value })}
             prefix={<FiUser className="text-font-tertiary mr-1.5" />}
             placeholder="e.g. Modi"
-            className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+            className="rounded-xl bg-modal-input border-border text-font py-2"
           />
         </div>
 
@@ -53,7 +53,7 @@ const Account = () => {
             onChange={(e) => updateAccount({ email: e.target.value })}
             prefix={<FiMail className="text-font-tertiary mr-1.5" />}
             placeholder="e.g. saumyamodi2007@gmail.com"
-            className="!rounded-xl !bg-modal-input !border-border !text-font !py-2"
+            className="rounded-xl bg-modal-input border-border text-font py-2"
           />
         </div>
 
@@ -67,7 +67,7 @@ const Account = () => {
             value={account.age ?? undefined}
             onChange={(val) => updateAccount({ age: val })}
             placeholder="e.g. 21"
-            className="!w-full !rounded-xl !bg-modal-input !border-border !text-font [&_.ant-input-number-input]:!min-h-[40px] [&_.ant-input-number-input]:!text-font [&_.ant-input-number-handler-wrap]:!hidden"
+            className="w-full rounded-xl bg-modal-input border-border text-font [&_.ant-input-number-input]:min-h-[40px] [&_.ant-input-number-input]:text-font [&_.ant-input-number-handler-wrap]:hidden"
           />
         </div>
 
@@ -81,7 +81,7 @@ const Account = () => {
               updateAccount({ dateOfBirth: dobStr || null });
             }}
             placeholder="Select date of birth"
-            className="!w-full !rounded-xl !bg-modal-input !border-border !text-font !min-h-[42px] [&_.ant-picker-input>input]:!text-font"
+            className="w-full rounded-xl bg-modal-input border-border text-font min-h-[42px] [&_.ant-picker-input>input]:text-font"
             format="YYYY-MM-DD"
           />
         </div>
@@ -92,7 +92,7 @@ const Account = () => {
           <Select
             value={account.currency}
             onChange={(val) => updateAccount({ currency: val })}
-            className="w-full !rounded-xl [&>.ant-select-selector]:!min-h-[42px] [&>.ant-select-selector]:!bg-modal-input [&>.ant-select-selector]:!border-border [&>.ant-select-selector]:!rounded-xl [&_.ant-select-selection-item]:!text-font [&_.ant-select-selection-item]:!leading-[40px]"
+            className="w-full rounded-xl [&>.ant-select-selector]:min-h-[42px] [&>.ant-select-selector]:bg-modal-input [&>.ant-select-selector]:border-border [&>.ant-select-selector]:rounded-xl [&_.ant-select-selection-item]:text-font [&_.ant-select-selection-item]:leading-[40px]"
             options={[
               { value: 'USD ($)', label: 'USD ($)' },
               { value: 'INR (₹)', label: 'INR (₹)' },
@@ -108,7 +108,7 @@ const Account = () => {
           <Select
             value={account.timezone}
             onChange={(val) => updateAccount({ timezone: val })}
-            className="w-full !rounded-xl [&>.ant-select-selector]:!min-h-[42px] [&>.ant-select-selector]:!bg-modal-input [&>.ant-select-selector]:!border-border [&>.ant-select-selector]:!rounded-xl [&_.ant-select-selection-item]:!text-font [&_.ant-select-selection-item]:!leading-[40px]"
+            className="w-full rounded-xl [&>.ant-select-selector]:min-h-[42px] [&>.ant-select-selector]:bg-modal-input [&>.ant-select-selector]:border-border [&>.ant-select-selector]:rounded-xl [&_.ant-select-selection-item]:text-font [&_.ant-select-selection-item]:leading-[40px]"
             options={[
               { value: 'GMT+05:30', label: 'GMT+05:30 (India Standard Time)' },
               { value: 'GMT+00:00', label: 'GMT+00:00 (UTC)' },
@@ -119,13 +119,13 @@ const Account = () => {
         </div>
       </div>
 
-      <Divider className="!my-5 !border-border" />
+      <Divider className="my-5 border-border" />
 
       <div className="flex justify-end">
         <Button
           type="primary"
           onClick={handleSave}
-          className="!rounded-xl !bg-primary hover:!bg-primary-hover !text-white font-medium cursor-pointer"
+          className="rounded-xl bg-primary hover:bg-primary-hover text-white font-medium cursor-pointer"
         >
           Save changes
         </Button>

@@ -32,7 +32,7 @@ export const TransactionReceiptModal: React.FC<
             </div>
           </div>
 
-          <Divider className="!my-0 !border-border" />
+          <Divider className="my-0 border-border" />
 
           <div className="flex flex-col gap-3 text-sm">
             <div className="flex items-center justify-between gap-4">
@@ -64,7 +64,7 @@ export const TransactionReceiptModal: React.FC<
                 type="default"
                 shape="round"
                 onClick={() => onEdit(transaction)}
-                className="!border-border !text-font cursor-pointer"
+                className="border-border text-font cursor-pointer"
               >
                 Edit Entry
               </Button>
@@ -73,7 +73,7 @@ export const TransactionReceiptModal: React.FC<
               type="primary"
               shape="round"
               onClick={onClose}
-              className="!bg-primary hover:!bg-primary-hover !text-on-brand !border-none font-semibold cursor-pointer"
+              className="bg-primary hover:bg-primary-hover text-on-brand border-none font-semibold cursor-pointer"
             >
               Done
             </Button>

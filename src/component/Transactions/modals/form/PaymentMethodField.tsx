@@ -18,7 +18,7 @@ export const PaymentMethodField: React.FC = () => {
         </div>
       }
       rules={[{ required: true, message: 'Select a payment method' }]}
-      className="!mb-3"
+      className="mb-3"
     >
       <Select options={METHOD_OPTIONS} />
     </Form.Item>

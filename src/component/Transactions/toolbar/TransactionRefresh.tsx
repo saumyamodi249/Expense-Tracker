@@ -20,7 +20,7 @@ const TransactionRefresh: React.FC<TransactionRefreshProps> = ({ onRefresh }) =>
       shape="round"
       icon={<FiRefreshCw className={spinning ? 'animate-spin' : ''} />}
       onClick={handleRefresh}
-      className="!h-10 !px-4 !text-sm !font-medium !bg-sidebar !text-font hover:!bg-background-secondary !border-none !shadow-none focus-visible:!outline-none"
+      className="h-10 px-4 text-sm font-medium bg-sidebar text-font hover:bg-background-secondary border-none shadow-none focus-visible:outline-none"
     >
       Refresh
     </Button>

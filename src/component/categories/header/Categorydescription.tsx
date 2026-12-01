@@ -26,7 +26,7 @@ export const Categorydescription: React.FC<CategorydescriptionProps> = ({ onAddC
           type="primary"
           icon={<RxPlus size={16} />}
           onClick={onAddClick}
-          className="!bg-primary hover:!bg-primary-hover !text-white !text-xs sm:text-sm !font-semibold !px-5 !py-2.5 !h-auto !rounded-full !flex !items-center !gap-1.5 cursor-pointer shadow-xs !border-none"
+          className="bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-semibold px-5 py-2.5 h-auto rounded-full flex items-center gap-1.5 cursor-pointer shadow-xs border-none"
         >
           Add Category
         </Button>
