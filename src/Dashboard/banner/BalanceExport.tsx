@@ -1,11 +1,12 @@
+import React from 'react';
 import { FiDownload, FiPlus } from 'react-icons/fi';
 import QuickActionButton from '../common/QuickActionButton';
 import type { HeroQuickActionsProps } from '../../types/dashboardtypes';
 
-const HeroQuickActions = ({
+const HeroQuickActions: React.FC<HeroQuickActionsProps> = ({
   onAddTransaction,
   onExport,
-}: HeroQuickActionsProps) => (
+}) => (
   <div className="flex flex-wrap items-center gap-3">
     <QuickActionButton
       label="Add Transaction"
