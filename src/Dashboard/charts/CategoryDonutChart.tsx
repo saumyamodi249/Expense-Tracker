@@ -5,7 +5,7 @@ import type {
   CategoryDonutChartProps,
   DonutTooltipProps,
 } from '../../types/dashboardtypes';
-import { formatCurrency } from '../utils/formatDashboard';
+import { formatCurrency } from '../utils/dashboardCalculations';
 
 const DonutTooltip: React.FC<DonutTooltipProps> = ({ active, payload }) => {
   if (!active || !payload || payload.length === 0) return null;
