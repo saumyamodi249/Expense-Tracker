@@ -1,0 +1,41 @@
+import React, { useMemo } from 'react';
+import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
+import { useDashboardStore } from '../../../store(Zustand)/useDashboardStore';
+import TransactionFormModal from '../../Transactions/modals/TransactionFormModal';
+import { useDashboardExport } from '../hooks/useDashboardExport';
+import { calculateCategoryDashboardTotals } from '../utils/BudgetExpensesSaving';
+import BalanceExport from './BalanceExport';
+import BalanceInfo from './BalanceInfo';
+
+const BalanceCard: React.FC = () => {
+  const categories = useCategoryStore((s) => s.categories);
+  const formOpen = useDashboardStore((s) => s.isTransactionModalOpen);
+  const openTransactionModal = useDashboardStore((s) => s.openTransactionModal);
+  const closeTransactionModal = useDashboardStore((s) => s.closeTransactionModal);
+  const handleExport = useDashboardExport();
+
+  const savings = useMemo(
+    () => calculateCategoryDashboardTotals(categories).savings,
+    [categories]
+  );
+
+  return (
+    <>
+      <div className="w-full rounded-2xl bg-gradient-to-br from-primary via-slate-700 to-primary px-6 py-5 sm:px-8 sm:py-6 text-on-brand shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <BalanceInfo savings={savings} />
+        <BalanceExport
+          onAddTransaction={openTransactionModal}
+          onExport={handleExport}
+        />
+      </div>
+
+      <TransactionFormModal
+        open={formOpen}
+        editingTransaction={null}
+        onClose={closeTransactionModal}
+      />
+    </>
+  );
+};
+
+export default BalanceCard;
