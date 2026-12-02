@@ -2,9 +2,9 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import CategoriesPage from '../component/categories/page/CategoriesPage';
-import Profile from '../component/profile/page/Profile';
+import ProfilePage from '../component/profile/page/ProfilePage';
 import TransactionsPage from '../component/Transactions/page/TransactionsPage';
-import DashboardPage from '../Dashboard/page/DashboardPage';
+import DashboardPage from '../component/Dashboard/page/DashboardPage';
 import SignInPage from '../auth/SignIn';
 import SignUpPage from '../auth/SignUp';
 
@@ -14,7 +14,7 @@ export const Path: React.FC = () => {
       <Route path="/" element={<Navigate to="/categories" replace />} />
       <Route path="/categories" element={<CategoriesPage />} />
       <Route path="/profile" element={<Navigate to="/profile/account" replace />} />
-      <Route path="/profile/:tab" element={<Profile />} />
+      <Route path="/profile/:tab" element={<ProfilePage />} />
       <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="/transactions" element={<TransactionsPage />} />
       <Route path="/signin" element={<SignInPage />} />

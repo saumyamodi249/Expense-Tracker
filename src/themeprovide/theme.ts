@@ -180,9 +180,27 @@ export function getThemePreference(): ThemePreference {
 
 export function applyAccentColor(accentId: string): void {
   if (typeof document === "undefined" || !accentId) return;
+  const root = document.documentElement;
+  const isHex = /^#[0-9a-f]{6}$/i.test(accentId.trim());
+
+  if (isHex) {
+    const hex = accentId.trim().toLowerCase();
+    root.dataset.accent = "custom";
+    root.style.setProperty("--theme-color-primary", hex);
+    root.style.setProperty("--theme-color-primary-hover", hex);
+    try {
+      localStorage.setItem(ACCENT_STORAGE_KEY, hex);
+    } catch {
+      // Ignore storage errors when localStorage is unavailable.
+    }
+    return;
+  }
+
   const isValid = ACCENT_PALETTE.some((a) => a.id === accentId);
   const id = isValid ? accentId : DEFAULT_ACCENT;
-  document.documentElement.dataset.accent = id;
+  root.style.removeProperty("--theme-color-primary");
+  root.style.removeProperty("--theme-color-primary-hover");
+  root.dataset.accent = id;
 
   try {
     localStorage.setItem(ACCENT_STORAGE_KEY, id);
