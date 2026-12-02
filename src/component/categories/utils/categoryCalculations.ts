@@ -1,13 +1,10 @@
 // src/component/categories/utils/categoryCalculations.ts
-import useProfileStore from '../../../store/profileStore';
+import useProfileStore from '../../../store(Zustand)/useProfileStore';
+import Currency from '../../profile/utils/Currency';
 
 export function getCurrencySymbol(): string {
   try {
-    const currency = useProfileStore.getState().account?.currency;
-    if (currency?.includes('INR') || currency?.includes('₹')) return '₹';
-    if (currency?.includes('EUR') || currency?.includes('€')) return '€';
-    if (currency?.includes('GBP') || currency?.includes('£')) return '£';
-    return '$';
+    return Currency.getCurrencySymbol(useProfileStore.getState().account?.currency);
   } catch {
     return '$';
   }

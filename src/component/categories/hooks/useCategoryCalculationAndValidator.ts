@@ -1,4 +1,4 @@
-import { useCategoryStore } from '../store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
 import type { Category } from '../../../types/categorytypes';
 import {
   calcProgressPercent,
@@ -18,10 +18,10 @@ export function useCategoryStats(category?: Category) {
       isOver: false,
       isFullyUsed: false,
       statusText: '',
-      formattedSpent: '$0.00',
-      formattedBudget: '$0.00',
-      formattedRemaining: '$0.00',
-      formattedOverspent: '$0.00',
+      formattedSpent: formatCurrency(0),
+      formattedBudget: formatCurrency(0),
+      formattedRemaining: formatCurrency(0),
+      formattedOverspent: formatCurrency(0),
     };
   }
 
