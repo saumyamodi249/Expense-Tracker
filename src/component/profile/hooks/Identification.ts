@@ -1,4 +1,4 @@
-import useProfileStore from '../store(Zustand)/useProfileStore';
+import useProfileStore from '../../../store(Zustand)/useProfileStore';
 
 export function useIdentification() {
   const { firstName, lastName, email } = useProfileStore((s) => s.account);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Select } from 'antd';
 import type { AccountProps } from '../../../../types/profiletypes';
-import { CURRENCY_OPTIONS, TIMEZONE_OPTIONS } from '../../common/profileOptions';
+import { CURRENCY_OPTIONS, TIMEZONE_OPTIONS } from '../../utils/profileCalculations';
 
 const CurrencyTimezoneSelect: React.FC<AccountProps> = ({
   values,
