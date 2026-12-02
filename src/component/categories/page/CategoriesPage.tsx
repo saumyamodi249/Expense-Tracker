@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCategoryFilterSearch } from '../hooks/useCategoryFilterSearch';
-import { useCategoryStore } from '../store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
 import { Categorydescription } from '../header/Categorydescription';
 import { CategorySection } from '../card/CategorySection';
 import { CategoryCard } from '../card/CategoryCard';
