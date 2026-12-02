@@ -1,0 +1,205 @@
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+import type {
+  AccountSettings,
+  AppearanceSettings,
+} from "../types/profiletypes";
+import { formatNameCase } from "../component/profile/utils/profileCalculations";
+
+interface ProfileStore {
+  account: AccountSettings;
+  appearance: AppearanceSettings;
+  removeModalOpen: boolean;
+
+  updateAccount: (data: Partial<AccountSettings>) => void;
+  updateAppearance: (data: Partial<AppearanceSettings>) => void;
+  openRemoveModal: () => void;
+  closeRemoveModal: () => void;
+}
+
+const VALID_ACCENTS = [
+  "charcoal",
+  "blue",
+  "indigo",
+  "purple",
+  "rose",
+  "crimson",
+  "orange",
+  "amber",
+  "teal",
+  "green",
+];
+
+const LEGACY_CURRENCY_MAP: Record<string, string> = {
+  "USD ($)": "USD",
+  "INR (₹)": "INR",
+  "EUR (€)": "EUR",
+  "GBP (£)": "GBP",
+};
+
+const normalizeCurrency = (value: unknown): string => {
+  const str = typeof value === "string" ? value.trim() : "";
+  if (LEGACY_CURRENCY_MAP[str]) return LEGACY_CURRENCY_MAP[str];
+  if (str === "USD" || str === "INR" || str === "EUR" || str === "GBP") {
+    return str;
+  }
+  return "USD";
+};
+
+const normalizeAccent = (value: unknown): string => {
+  const raw = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (/^#[0-9a-f]{6}$/i.test(raw)) return raw;
+  if (VALID_ACCENTS.includes(raw)) return raw;
+  return "charcoal";
+};
+
+const defaultAccount: AccountSettings = {
+  firstName: "",
+  lastName: "",
+  fullName: "",
+  email: "",
+  age: null,
+  dateOfBirth: null,
+  currency: "USD",
+  timezone: "GMT+05:30",
+  avatarUrl: null,
+};
+
+const defaultAppearance: AppearanceSettings = {
+  theme: "dark",
+  accent: "charcoal",
+};
+
+export const useProfileStore = create<ProfileStore>()(
+  persist(
+    (set) => ({
+      account: defaultAccount,
+      appearance: defaultAppearance,
+      removeModalOpen: false,
+
+      updateAccount: (data) =>
+        set((state) => {
+          const updated = { ...state.account, ...data };
+          if (data.firstName !== undefined) {
+            updated.firstName = formatNameCase(updated.firstName);
+          }
+          if (data.lastName !== undefined) {
+            updated.lastName = formatNameCase(updated.lastName);
+          }
+          if (data.firstName !== undefined || data.lastName !== undefined) {
+            updated.fullName = `${updated.firstName || ""} ${updated.lastName || ""}`.trim();
+          }
+          return { account: updated };
+        }),
+
+      updateAppearance: (data) =>
+        set((state) => ({
+          appearance: { ...state.appearance, ...data },
+        })),
+
+      openRemoveModal: () => set({ removeModalOpen: true }),
+      closeRemoveModal: () => set({ removeModalOpen: false }),
+    }),
+    {
+      name: "expense-tracker-profile-settings",
+      version: 2,
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        account: state.account,
+        appearance: state.appearance,
+      }),
+      migrate: (persistedState: unknown) => {
+        const state = (persistedState || {}) as {
+          account?: Record<string, unknown>;
+          appearance?: Record<string, unknown>;
+        };
+        const acc = state.account || {};
+        const app = state.appearance || {};
+
+        return {
+          account: {
+            firstName: String(acc.firstName || ""),
+            lastName: String(acc.lastName || ""),
+            fullName: String(acc.fullName || ""),
+            email: String(acc.email || ""),
+            age: typeof acc.age === "number" ? acc.age : null,
+            dateOfBirth:
+              typeof acc.dateOfBirth === "string" ? acc.dateOfBirth : null,
+            currency: normalizeCurrency(acc.currency),
+            timezone:
+              typeof acc.timezone === "string" && acc.timezone
+                ? acc.timezone
+                : "GMT+05:30",
+            avatarUrl:
+              typeof acc.avatarUrl === "string" ? acc.avatarUrl : null,
+          },
+          appearance: {
+            theme:
+              app.theme === "light" ||
+              app.theme === "dark" ||
+              app.theme === "system"
+                ? app.theme
+                : "dark",
+            accent: normalizeAccent(app.accent),
+          },
+        };
+      },
+      onRehydrateStorage: () => (state) => {
+        if (state?.account) {
+          const rawAcc = state.account as unknown as Record<string, unknown>;
+          if (rawAcc.fullName && !state.account.firstName) {
+            const parts = String(rawAcc.fullName).trim().split(/\s+/);
+            state.account.firstName = parts[0] || "";
+            state.account.lastName = parts.slice(1).join(" ") || "";
+          }
+          state.account.currency = normalizeCurrency(state.account.currency);
+        }
+        if (state?.appearance) {
+          state.appearance.accent = normalizeAccent(state.appearance.accent);
+        }
+      },
+    }
+  )
+);
+
+export const syncProfileUser = (clerkUser: {
+  id: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  fullName?: string | null;
+  email?: string | null;
+}) => {
+  const nextName = `expense-tracker-profile-settings-${clerkUser.id}`;
+  if (useProfileStore.persist.getOptions().name !== nextName) {
+    useProfileStore.persist.setOptions({ name: nextName });
+
+    const hasSavedData =
+      typeof window !== "undefined" && Boolean(localStorage.getItem(nextName));
+
+    if (!hasSavedData) {
+      useProfileStore.setState({
+        account: defaultAccount,
+        appearance: defaultAppearance,
+      });
+    } else {
+      useProfileStore.persist.rehydrate();
+    }
+  }
+
+  const current = useProfileStore.getState().account;
+  const firstName =
+    current.firstName ||
+    clerkUser.firstName ||
+    (clerkUser.fullName ? clerkUser.fullName.split(" ")[0] : "") ||
+    "";
+  const lastName =
+    current.lastName ||
+    clerkUser.lastName ||
+    (clerkUser.fullName ? clerkUser.fullName.split(" ").slice(1).join(" ") : "") ||
+    "";
+  const email = current.email || clerkUser.email || "";
+
+  useProfileStore.getState().updateAccount({ firstName, lastName, email });
+};
+
+export default useProfileStore;
