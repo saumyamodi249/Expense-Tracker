@@ -35,7 +35,7 @@ export const BudgetExpensesSaving: React.FC = () => {
   );
 
   return (
-    <div className="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4">
       {items.map((item) => {
         const iconConfig = CARD_ICONS[item.id] ?? CARD_ICONS.budget;
         const trend = item.trend;

@@ -59,7 +59,7 @@ export const TransactionNavbar: React.FC<TransactionNavbarProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-3 w-full max-w-6xl mx-auto">
+    <div className="flex flex-col gap-3 w-full">
       <div className="flex flex-wrap items-center gap-2.5 w-full">
         <TransactionSearch value={search} onChange={handleSearch} />
 

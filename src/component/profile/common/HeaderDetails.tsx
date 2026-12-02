@@ -25,16 +25,23 @@ export const HeaderDetails = () => {
   const currentInfo = tabTitles[activeTab] || tabTitles.account;
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Breadcrumb: Profile › [activeTab] */}
-      <div className="flex items-center gap-2 text-xs text-font-tertiary">
+    <div className="flex flex-col gap-1.5 w-full">
+      {/* Breadcrumb: Home › Profile › [activeTab] */}
+      <div className="flex items-center gap-1.5 text-xs text-font-tertiary">
+        <div
+          onClick={() => navigate('/dashboard')}
+          className="cursor-pointer hover:text-font transition-colors"
+        >
+          Home
+        </div>
+        <div>›</div>
         <div
           onClick={() => navigate('/profile/account')}
-          className="cursor-pointer"
+          className="cursor-pointer hover:text-font transition-colors"
         >
           Profile
         </div>
-        <div className="text-font-tertiary">›</div>
+        <div>›</div>
         <div className="text-font font-medium capitalize">{activeTab}</div>
       </div>
 

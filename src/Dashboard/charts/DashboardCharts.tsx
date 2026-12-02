@@ -17,14 +17,18 @@ export const DashboardCharts: React.FC = () => {
     const totals = calculateCategoryDashboardTotals(categories);
     return {
       totals,
-      monthlyData: buildMonthlyCashFlow(transactions, totals.totalBudget),
+      monthlyData: buildMonthlyCashFlow(
+        transactions,
+        totals.totalBudget,
+        categories
+      ),
       categoryData: buildExpenseByCategory(categories),
-      weeklyData: buildWeeklySpending(transactions),
+      weeklyData: buildWeeklySpending(transactions, categories),
     };
   }, [categories, transactions]);
 
   return (
-    <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div className="lg:col-span-7">
         <IncomeVSExpenseCard data={monthlyData} />
       </div>

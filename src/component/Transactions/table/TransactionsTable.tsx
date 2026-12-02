@@ -87,7 +87,7 @@ export const TransactionsTable: React.FC<TransactionListProps> = ({
   );
 
   return (
-    <div className="flex flex-col gap-4 w-full max-w-6xl mx-auto">
+    <div className="flex flex-col gap-4 w-full">
       <div className="rounded-2xl border border-border bg-sidebar overflow-hidden shadow-2xs">
         <Table<TransactionRow>
           rowKey="id"
