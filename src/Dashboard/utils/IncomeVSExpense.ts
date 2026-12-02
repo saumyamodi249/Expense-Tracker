@@ -1,4 +1,4 @@
-import type { TransactionItem } from '../../types/categorytypes';
+import type { Category, TransactionItem } from '../../types/categorytypes';
 import type { MonthlyCashFlowPoint } from '../../types/dashboardtypes';
 
 const MONTH_LABELS = [
@@ -8,12 +8,16 @@ const MONTH_LABELS = [
 
 export function buildMonthlyCashFlow(
   transactions: TransactionItem[],
-  totalBudget: number
+  totalBudget: number,
+  categories: Category[]
 ): MonthlyCashFlowPoint[] {
   const currentMonth = new Date().getMonth();
+  const activeIds = new Set(categories.map((c) => c.id));
   const monthlyExpenses = new Array<number>(12).fill(0);
 
   for (const tx of transactions) {
+    if (!activeIds.has(tx.categoryId)) continue;
+
     const parsed = new Date(tx.date);
     const monthIndex = Number.isNaN(parsed.getTime())
       ? currentMonth
