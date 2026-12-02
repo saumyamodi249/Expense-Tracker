@@ -196,6 +196,11 @@ textarea::placeholder,
   color: var(--theme-color-font);
 }
 
+.sidebar-drawer .ant-drawer-body {
+  padding: 0;
+  background-color: var(--theme-color-sidebar);
+}
+
 /* Budget Progress Bar */
 .budget-progress .ant-progress-inner {
   background-color: var(--theme-color-background-secondary);

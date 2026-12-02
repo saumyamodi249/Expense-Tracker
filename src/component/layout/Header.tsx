@@ -1,7 +1,7 @@
 // src/component/layout/Header.tsx
 import React, { useMemo, useState } from 'react';
 import { Avatar, Badge, Button, Input, Space, Tooltip } from 'antd';
-import { FiBell, FiSearch } from 'react-icons/fi';
+import { FiBell, FiMenu, FiSearch } from 'react-icons/fi';
 import { useUser } from '@clerk/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeSwitcher from '../../themeprovide/ThemeSwitcher';
@@ -14,9 +14,14 @@ import { getInitials } from '../profile/utils/profileCalculations';
 export interface HeaderProps {
   onSearch?: (query: string) => void;
   onNavigate?: (route: RouteOption) => void;
+  onOpenMobileMenu?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onSearch, onNavigate }) => {
+export const Header: React.FC<HeaderProps> = ({
+  onSearch,
+  onNavigate,
+  onOpenMobileMenu,
+}) => {
   const [searchValue, setSearchValue] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const categories = useCategoryStore((state) => state.categories);
@@ -137,9 +142,20 @@ export const Header: React.FC<HeaderProps> = ({ onSearch, onNavigate }) => {
   };
 
   return (
-    <header className="h-16 px-6 sm:px-8 border-b border-border bg-sidebar flex items-center justify-between gap-4 sticky top-0 z-40 shrink-0">
-      {/* Search Bar */}
-      <div className="relative w-72 sm:w-96">
+    <header className="h-16 px-4 sm:px-6 md:px-8 border-b border-border bg-sidebar flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-40 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+        {onOpenMobileMenu && (
+          <Button
+            type="text"
+            aria-label="Open menu"
+            icon={<FiMenu size={20} />}
+            onClick={onOpenMobileMenu}
+            className="lg:hidden w-9 h-9 p-0 flex items-center justify-center rounded-xl border border-border text-font hover:bg-background-tertiary shrink-0 cursor-pointer"
+          />
+        )}
+
+        {/* Search Bar */}
+        <div className="relative w-full max-w-44 sm:max-w-72 md:max-w-96">
         <Input
           prefix={<FiSearch className="text-font-secondary mr-1 text-sm" />}
           placeholder="Search dashboard, categories, transactions, profile..."
@@ -250,6 +266,7 @@ export const Header: React.FC<HeaderProps> = ({ onSearch, onNavigate }) => {
             )}
           </div>
         )}
+        </div>
       </div>
 
       {/* Right Action Icons: Theme Toggle + Notification Bell + Avatar */}
