@@ -1,7 +1,7 @@
 import React from 'react';
 import { Select } from 'antd';
 import type { CategoryFilterSelectProps } from '../../../types/transactiontypes';
-import { useCategoryStore } from '../../categories/store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
 
 export const CategoryFilterSelect: React.FC<CategoryFilterSelectProps> = ({
   value,

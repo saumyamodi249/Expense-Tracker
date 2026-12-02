@@ -1,6 +1,7 @@
 import React from 'react';
-import { Form, Input, Select } from 'antd';
-import { useCategoryStore } from '../../../categories/store(Zustand)/useCategoryStore';
+import { DatePicker, Form, Select } from 'antd';
+import dayjs from 'dayjs';
+import { useCategoryStore } from '../../../../store(Zustand)/useCategoryStore';
 import PaymentMethodField from './PaymentMethodField';
 
 export const CategoryDateRow: React.FC = () => {
@@ -34,11 +35,14 @@ export const CategoryDateRow: React.FC = () => {
           <div className="text-xs font-semibold text-font-secondary">Date</div>
         }
         rules={[{ required: true, message: 'Select a date' }]}
+        getValueProps={(value) => ({ value: value ? dayjs(value) : null })}
+        normalize={(value) => (value ? value.format('YYYY-MM-DD') : '')}
         className="mb-3"
       >
-        <Input
-          type="date"
-          className="rounded-xl bg-modal-input border-border text-font"
+        <DatePicker
+          size="large"
+          className="w-full"
+          placeholder="Select date"
         />
       </Form.Item>
     </div>
