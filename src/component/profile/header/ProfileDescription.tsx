@@ -17,7 +17,7 @@ const tabTitles: Record<
   },
 };
 
-export const Profiledescription: React.FC = () => {
+export const ProfileDescription: React.FC = () => {
   const { tab } = useParams<{ tab?: string }>();
 
   const activeTab: ProfileTabKey =
@@ -40,4 +40,4 @@ export const Profiledescription: React.FC = () => {
   );
 };
 
-export default Profiledescription;
+export default ProfileDescription;

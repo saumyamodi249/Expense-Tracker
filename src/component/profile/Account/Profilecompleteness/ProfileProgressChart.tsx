@@ -2,7 +2,7 @@ import React from 'react';
 import { Pie, PieChart } from 'recharts';
 import type { ProfileProgressProps } from '../../../../types/profiletypes';
 
-const ProfileProgress: React.FC<ProfileProgressProps> = ({ percent }) => {
+const ProfileProgressChart: React.FC<ProfileProgressProps> = ({ percent }) => {
   const chartData = [
     { name: 'Completed', value: percent, fill: 'var(--theme-color-primary)' },
     {
@@ -37,4 +37,4 @@ const ProfileProgress: React.FC<ProfileProgressProps> = ({ percent }) => {
   );
 };
 
-export default ProfileProgress;
+export default ProfileProgressChart;

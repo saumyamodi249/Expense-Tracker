@@ -1,4 +1,4 @@
-import useProfileStore from '../store(Zustand)/useProfileStore';
+import useProfileStore from '../../../store(Zustand)/useProfileStore';
 import { calcProfileCompleteness } from '../utils/profileCalculations';
 
 export function useVerification() {

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { App } from 'antd';
-import useProfileStore from '../store(Zustand)/useProfileStore';
+import useProfileStore from '../../../store(Zustand)/useProfileStore';
 import { readOrientedImageDataUrl } from '../utils/profileCalculations';
 
 const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
