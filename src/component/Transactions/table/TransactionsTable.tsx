@@ -4,7 +4,7 @@ import type {
   TransactionListProps,
   TransactionRow,
 } from '../../../types/transactiontypes';
-import { useCategoryStore } from '../../categories/store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
 import { formatDateYYYYMMDD } from '../../categories/utils/categoryCalculations';
 import TransactionsPagination from '../pagination/TransactionsPagination';
 import TransactionEmptyState from './TransactionEmptyState';

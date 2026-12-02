@@ -4,7 +4,7 @@ import type {
   TransactionFormModalProps,
   TransactionFormValues,
 } from '../../../types/transactiontypes';
-import { useCategoryStore } from '../../categories/store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
 import { formatDateYYYYMMDD } from '../../categories/utils/categoryCalculations';
 import AmountStatusRow from './form/AmountStatusRow';
 import CategoryDateRow from './form/CategoryDateRow';

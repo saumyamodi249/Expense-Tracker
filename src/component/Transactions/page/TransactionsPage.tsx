@@ -1,10 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { message } from 'antd';
-import type {
-  FilterValues,
-  TransactionRow,
-} from '../../../types/transactiontypes';
-import { useCategoryStore } from '../../categories/store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
+import { useTransactionStore } from '../../../store(Zustand)/useTransactionStore';
 import TransactionHeader from '../header/TransactionHeader';
 import DeleteTransactionModal from '../modals/DeleteTransactionModal';
 import TransactionFormModal from '../modals/TransactionFormModal';
@@ -12,32 +9,23 @@ import TransactionReceiptModal from '../modals/TransactionReceiptModal';
 import TransactionsTable from '../table/TransactionsTable';
 import TransactionNavbar from '../toolbar/TransactionNavbar';
 
-const INITIAL_FILTERS: FilterValues = {
-  category: 'all',
-  method: 'all',
-  dateRange: null,
-};
-
 export const TransactionsPage: React.FC = () => {
   const deleteTransaction = useCategoryStore((s) => s.deleteTransaction);
-
-  const [search, setSearch] = useState('');
-  const [filters, setFilters] = useState<FilterValues>(INITIAL_FILTERS);
-
-  const [formOpen, setFormOpen] = useState(false);
-  const [editingTx, setEditingTx] = useState<TransactionRow | null>(null);
-  const [receiptTx, setReceiptTx] = useState<TransactionRow | null>(null);
-  const [deletingTx, setDeletingTx] = useState<TransactionRow | null>(null);
-
-  const handleOpenAdd = () => {
-    setEditingTx(null);
-    setFormOpen(true);
-  };
-
-  const handleOpenEdit = (tx: TransactionRow) => {
-    setEditingTx(tx);
-    setFormOpen(true);
-  };
+  const {
+    search,
+    filters,
+    formOpen,
+    editingTx,
+    receiptTx,
+    deletingTx,
+    setSearch,
+    setFilters,
+    openAddModal,
+    openEditModal,
+    closeFormModal,
+    setReceiptTx,
+    setDeletingTx,
+  } = useTransactionStore();
 
   const handleConfirmDelete = () => {
     if (!deletingTx) return;
@@ -56,24 +44,21 @@ export const TransactionsPage: React.FC = () => {
         filters={filters}
         onFiltersChange={setFilters}
         onRefresh={() => useCategoryStore.persist.rehydrate()}
-        onAddClick={handleOpenAdd}
+        onAddClick={openAddModal}
       />
 
       <TransactionsTable
         search={search}
         filters={filters}
         onView={setReceiptTx}
-        onEdit={handleOpenEdit}
+        onEdit={openEditModal}
         onDelete={setDeletingTx}
       />
 
       <TransactionFormModal
         open={formOpen}
         editingTransaction={editingTx}
-        onClose={() => {
-          setFormOpen(false);
-          setEditingTx(null);
-        }}
+        onClose={closeFormModal}
       />
 
       <TransactionReceiptModal
@@ -81,7 +66,7 @@ export const TransactionsPage: React.FC = () => {
         onClose={() => setReceiptTx(null)}
         onEdit={(item) => {
           setReceiptTx(null);
-          handleOpenEdit(item);
+          openEditModal(item);
         }}
       />
 
