@@ -3,7 +3,7 @@ import React, { useSyncExternalStore } from "react";
 import { StyleProvider } from "@ant-design/cssinjs";
 import { ConfigProvider, App as AntdApp, theme as antdTheme } from "antd";
 import { readStoredThemePreference, applyAccentColor, getAntdThemeConfig, DEFAULT_ACCENT } from "../themeprovide/theme";
-import useProfileStore from "../store/profileStore";
+import useProfileStore from "../store(Zustand)/useProfileStore";
 
 type ColorScheme = "light" | "dark";
 
