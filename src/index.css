@@ -1,5 +1,5 @@
 @layer theme, base, antd, components, utilities;
-@import "tailwindcss" source(none);
+@import "tailwindcss";
 @source "../index.html";
 @source "./**/*.{ts,tsx}";
 
