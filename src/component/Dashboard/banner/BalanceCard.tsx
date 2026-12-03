@@ -21,7 +21,7 @@ const BalanceCard: React.FC = () => {
 
   return (
     <>
-      <div className="w-full rounded-2xl bg-gradient-to-br from-primary via-slate-700 to-primary px-6 py-5 sm:px-8 sm:py-6 text-on-brand shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div className="w-full rounded-2xl bg-gradient-to-br from-primary via-slate-700 to-primary px-4 py-3.5 sm:px-6 sm:py-5 lg:px-8 lg:py-6 text-on-brand shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 sm:gap-5 lg:gap-6">
         <BalanceInfo savings={savings} />
         <BalanceExport
           onAddTransaction={openTransactionModal}

@@ -8,25 +8,25 @@ const CurrencyTimezoneSelect: React.FC<AccountProps> = ({
   onChange,
 }) => (
   <div className="grid gap-4 sm:grid-cols-2">
-    <div>
+    <div className="min-w-0">
       <div className="mb-1.5 block text-sm font-semibold text-font/60">
         Currency
       </div>
       <Select
         size="large"
-        className="w-full"
+        className="w-full min-w-0"
         value={values.currency}
         options={CURRENCY_OPTIONS}
         onChange={(v) => onChange('currency', v)}
       />
     </div>
-    <div>
+    <div className="min-w-0">
       <div className="mb-1.5 block text-sm font-semibold text-font/60">
         Timezone
       </div>
       <Select
         size="large"
-        className="w-full"
+        className="w-full min-w-0"
         value={values.timezone}
         options={TIMEZONE_OPTIONS}
         onChange={(v) => onChange('timezone', v)}

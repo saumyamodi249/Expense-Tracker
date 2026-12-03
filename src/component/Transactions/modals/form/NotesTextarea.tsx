@@ -10,10 +10,10 @@ export const NotesTextarea: React.FC = () => {
           Notes (Optional)
         </div>
       }
-      className="mb-4"
+      className="mb-3"
     >
       <Input.TextArea
-        rows={3}
+        rows={2}
         maxLength={120}
         placeholder="Add any extra details..."
         className="rounded-xl bg-modal-input border-border text-font resize-none"

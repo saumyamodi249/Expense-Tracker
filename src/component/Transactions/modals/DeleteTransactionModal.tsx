@@ -15,6 +15,7 @@ export const DeleteTransactionModal: React.FC<DeleteTransactionModalProps> = ({
       onCancel={onCancel}
       footer={null}
       width={440}
+      className="compact-modal max-w-[calc(100vw-1.5rem)]"
       title={
         <div className="text-base font-bold text-font">
           Delete Transaction

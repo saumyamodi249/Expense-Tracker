@@ -1,7 +1,7 @@
 // src/component/layout/Header.tsx
 import React, { useMemo, useState } from 'react';
-import { Avatar, Badge, Button, Input, Space, Tooltip } from 'antd';
-import { FiBell, FiMenu, FiSearch } from 'react-icons/fi';
+import { Avatar, Input, Space, Tooltip } from 'antd';
+import { FiSearch } from 'react-icons/fi';
 import { useUser } from '@clerk/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeSwitcher from '../../themeprovide/ThemeSwitcher';
@@ -14,13 +14,11 @@ import { getInitials } from '../profile/utils/profileCalculations';
 export interface HeaderProps {
   onSearch?: (query: string) => void;
   onNavigate?: (route: RouteOption) => void;
-  onOpenMobileMenu?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onSearch,
   onNavigate,
-  onOpenMobileMenu,
 }) => {
   const [searchValue, setSearchValue] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -142,20 +140,18 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="h-16 px-4 sm:px-6 md:px-8 border-b border-border bg-sidebar flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-40 shrink-0">
-      <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-        {onOpenMobileMenu && (
-          <Button
-            type="text"
-            aria-label="Open menu"
-            icon={<FiMenu size={20} />}
-            onClick={onOpenMobileMenu}
-            className="lg:hidden w-9 h-9 p-0 flex items-center justify-center rounded-xl border border-border text-font hover:bg-background-tertiary shrink-0 cursor-pointer"
-          />
-        )}
+    <header className="h-16 pl-3 pr-4 sm:pl-5 sm:pr-8 lg:px-8 border-b border-border bg-sidebar flex items-center justify-between gap-3 sticky top-0 z-40 shrink-0">
+      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 sm:flex-initial">
+        {/* Mobile & Tablet Logo */}
+        <img
+          src="/money-management.png"
+          alt="Expense Tracker"
+          onClick={() => navigate('/dashboard')}
+          className="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0 lg:hidden cursor-pointer"
+        />
 
         {/* Search Bar */}
-        <div className="relative w-full max-w-44 sm:max-w-72 md:max-w-96">
+        <div className="relative flex-1 min-w-0 sm:flex-none sm:w-72 md:w-80 lg:w-96">
         <Input
           prefix={<FiSearch className="text-font-secondary mr-1 text-sm" />}
           placeholder="Search dashboard, categories, transactions, profile..."
@@ -269,28 +265,9 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Right Action Icons: Theme Toggle + Notification Bell + Avatar */}
-      <Space size={12} align="center">
-        {/* Theme Switcher (Moon/Sun toggle) */}
+      {/* Right Action Icons: Theme Switcher (Light/Dark/System) + Avatar */}
+      <Space size={10} align="center" className="shrink-0">
         <ThemeSwitcher />
-
-        {/* Notifications Bell */}
-        <Tooltip title="Notifications">
-          <Button
-            type="text"
-            shape="circle"
-            aria-label="Notifications"
-            onClick={() => {
-              onNavigate?.('profile');
-              navigate('/profile/account');
-            }}
-            className="w-9 h-9 p-0 flex items-center justify-center text-font-secondary hover:text-font hover:bg-background-tertiary transition-colors cursor-pointer relative border border-border"
-          >
-            <Badge dot className="notification-badge" offset={[-2, 2]}>
-              <FiBell size={18} className="text-font-secondary hover:text-font" />
-            </Badge>
-          </Button>
-        </Tooltip>
 
         {/* Profile Avatar */}
         <Tooltip title="View Profile">

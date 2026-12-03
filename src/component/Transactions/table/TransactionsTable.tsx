@@ -87,14 +87,14 @@ export const TransactionsTable: React.FC<TransactionListProps> = ({
   );
 
   return (
-    <div className="flex flex-col gap-4 w-full">
-      <div className="rounded-2xl border border-border bg-sidebar overflow-hidden shadow-2xs">
+    <div className="flex flex-col gap-4 w-full min-w-0">
+      <div className="w-full min-w-0 rounded-2xl border border-border bg-sidebar overflow-hidden shadow-2xs">
         <Table<TransactionRow>
           rowKey="id"
+          className="transactions-table"
           columns={columns}
           dataSource={paginatedRows}
           pagination={false}
-          scroll={{ x: 680 }}
           onRow={getTransactionRowProps(onView)}
           locale={{
             emptyText: <TransactionEmptyState />,

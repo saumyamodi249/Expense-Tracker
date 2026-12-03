@@ -35,7 +35,7 @@ export const TransactionsPage: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4 w-full pb-12 font-sans">
+    <div className="flex flex-col gap-2.5 sm:gap-3 lg:gap-4 w-full pb-2 font-sans">
       <TransactionHeader />
 
       <TransactionNavbar

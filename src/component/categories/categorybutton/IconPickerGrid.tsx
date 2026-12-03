@@ -13,9 +13,9 @@ export const IconPickerGrid: React.FC<IconPickerGridProps> = ({
   onSelect,
 }) => {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-semibold text-font">Choose Icon</label>
-      <div className="grid grid-cols-8 sm:grid-cols-9 gap-2 max-h-40 overflow-y-auto p-1 hide-scrollbar">
+    <div className="flex flex-col gap-1">
+      <label className="text-[11px] sm:text-xs font-semibold text-font">Choose Icon</label>
+      <div className="grid grid-cols-8 sm:grid-cols-9 gap-1.5 max-h-20 sm:max-h-24 overflow-y-auto p-0.5 hide-scrollbar">
         {SELECTABLE_ICONS.map((item) => {
           const isSelected = selectedIcon === item.key;
           return (
@@ -24,7 +24,7 @@ export const IconPickerGrid: React.FC<IconPickerGridProps> = ({
               type="text"
               onClick={() => onSelect(item.key)}
               title={item.label}
-              className={`w-9 h-9 rounded-xl p-0 flex items-center justify-center shrink-0 cursor-pointer transition-all duration-150 border ${
+              className={`w-8 h-8 min-w-0 rounded-lg p-0 flex items-center justify-center shrink-0 cursor-pointer transition-all duration-150 border ${
                 isSelected
                   ? 'border-primary border-2 text-primary bg-primary/10 shadow-xs scale-105'
                   : 'border-border bg-modal-input text-font-secondary hover:text-font hover:border-font-secondary'

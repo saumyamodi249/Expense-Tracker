@@ -12,7 +12,7 @@ export const TransactionsPagination: React.FC<TransactionsPaginationProps> = ({
   if (total === 0) return null;
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+    <div className="flex items-center justify-between gap-2 px-1">
       <PaginationNumberOfPages
         currentPage={currentPage}
         pageSize={pageSize}

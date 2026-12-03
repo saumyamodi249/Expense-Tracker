@@ -10,11 +10,13 @@ export const PaginationNextOrPrev: React.FC<PaginationNextOrPrevProps> = ({
 }) => {
   return (
     <Pagination
+      size="small"
       current={currentPage}
       pageSize={pageSize}
       total={total}
       onChange={onPageChange}
       showSizeChanger={false}
+      className="shrink-0"
     />
   );
 };

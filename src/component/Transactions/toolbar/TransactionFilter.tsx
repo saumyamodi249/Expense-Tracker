@@ -16,7 +16,7 @@ export const TransactionFilter: React.FC<TransactionFilterProps> = ({
         shape="round"
         icon={<FiSliders size={15} />}
         onClick={onClick}
-        className={`h-10 px-4 text-sm font-medium border-none shadow-none focus-visible:outline-none flex items-center gap-2 cursor-pointer ${active || activeCount > 0
+        className={`h-8 sm:h-9 lg:h-10 px-3 sm:px-3.5 lg:px-4 text-xs lg:text-sm font-medium border-none shadow-none focus-visible:outline-none flex items-center gap-1.5 lg:gap-2 cursor-pointer ${active || activeCount > 0
             ? 'bg-background-secondary text-font'
             : 'bg-sidebar text-font hover:bg-background-secondary'
           }`}
