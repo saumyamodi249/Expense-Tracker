@@ -96,7 +96,7 @@ export function normalizeCategoryColor(color?: string): CategoryColorKey {
 }
 
 // 2. Category Icons Library (Expanded collection)
-export interface IconOption {
+interface IconOption {
   key: string;
   label: string;
   icon: React.ReactNode;

@@ -3,12 +3,12 @@ export type ThemePreference = "light" | "dark" | "system";
 
 export const THEME_STORAGE_KEY = "hexacoder-theme";
 export const THEME_CHANGE_EVENT = "hexacoder-theme-change";
-export const ACCENT_STORAGE_KEY = "hexacoder-accent";
+const ACCENT_STORAGE_KEY = "hexacoder-accent";
 export const SYSTEM_THEME_QUERY = "(prefers-color-scheme: dark)";
 
 export const DEFAULT_ACCENT = "charcoal";
 
-export interface AccentColorOption {
+interface AccentColorOption {
   name: string;
   id: string;
 }

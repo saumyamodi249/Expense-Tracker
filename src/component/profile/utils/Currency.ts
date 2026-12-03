@@ -4,9 +4,7 @@ import type {
   SupportedCurrency,
 } from '../../../types/profiletypes';
 
-export const BASE_CURRENCY: SupportedCurrency = 'INR';
-
-export const SUPPORTED_CURRENCIES: SupportedCurrency[] = [
+const SUPPORTED_CURRENCIES: SupportedCurrency[] = [
   'USD',
   'INR',
   'EUR',
@@ -14,7 +12,7 @@ export const SUPPORTED_CURRENCIES: SupportedCurrency[] = [
 ];
 
 // Latest reference rates (2 December 2026) used as fallback until live API loads.
-export const FALLBACK_RATES_IN_INR: CurrencyRatesMap = {
+const FALLBACK_RATES_IN_INR: CurrencyRatesMap = {
   INR: 1,
   USD: 92.9318,
   EUR: 100.9348,
@@ -66,7 +64,7 @@ function isValidRatesMap(rates: unknown): rates is CurrencyRatesMap {
   );
 }
 
-export function getCurrencyRatesState(): CurrencyRatesState {
+function getCurrencyRatesState(): CurrencyRatesState {
   if (typeof window !== 'undefined') {
     try {
       const raw = localStorage.getItem(CURRENCY_RATES_STORAGE_KEY);
@@ -94,7 +92,7 @@ export function getCurrencyRatesState(): CurrencyRatesState {
   };
 }
 
-export function getRatesInInr(): CurrencyRatesMap {
+function getRatesInInr(): CurrencyRatesMap {
   return getCurrencyRatesState().ratesInInr;
 }
 
@@ -206,13 +204,8 @@ export function convertCurrency(
 }
 
 export const Currency = {
-  BASE_CURRENCY,
-  SUPPORTED_CURRENCIES,
-  FALLBACK_RATES_IN_INR,
   normalizeCurrencyCode,
   getCurrencySymbol,
-  getCurrencyRatesState,
-  getRatesInInr,
   fetchLiveRatesInInr,
   convertCurrency,
 };

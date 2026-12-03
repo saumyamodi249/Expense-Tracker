@@ -75,9 +75,6 @@ export function getInitials(
   return 'U';
 }
 
-export const COMPLETENESS_RADIUS = 45;
-export const COMPLETENESS_CIRCUMFERENCE = 2 * Math.PI * COMPLETENESS_RADIUS;
-
 export async function readOrientedImageDataUrl(
   file: File,
   maxSize = 256
@@ -145,12 +142,11 @@ export function calcProfileCompleteness(
   const statusText = next
     ? `Next: add your ${next.label.toLowerCase()}.`
     : 'Your profile is complete.';
-  const dashOffset = COMPLETENESS_CIRCUMFERENCE * (1 - percent / 100);
 
-  return { items, percent, next, statusText, dashOffset };
+  return { items, percent, next, statusText };
 }
 
-export function parseCurrencyAmount(formatted: string): number {
+function parseCurrencyAmount(formatted: string): number {
   return Number(formatted.replace(/[^0-9.-]+/g, '')) || 0;
 }
 

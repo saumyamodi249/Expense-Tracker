@@ -43,7 +43,6 @@ export const TransactionsPage: React.FC = () => {
         onSearchChange={setSearch}
         filters={filters}
         onFiltersChange={setFilters}
-        onRefresh={() => useCategoryStore.persist.rehydrate()}
         onAddClick={openAddModal}
       />
 

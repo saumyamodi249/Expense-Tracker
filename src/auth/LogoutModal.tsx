@@ -3,7 +3,7 @@ import { Modal, Button, message } from 'antd';
 import { FiLogOut } from 'react-icons/fi';
 import { useClerk, useAuth } from '@clerk/react';
 
-export interface LogoutModalProps {
+interface LogoutModalProps {
   open: boolean;
   onClose: () => void;
   onLogoutSuccess?: () => void;

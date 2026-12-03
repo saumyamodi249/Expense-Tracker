@@ -44,10 +44,6 @@ export interface TransactionFilterProps {
   onClick?: () => void;
 }
 
-export interface TransactionRefreshProps {
-  onRefresh?: () => void;
-}
-
 export interface TransactionButtonProps {
   onClick?: () => void;
 }
@@ -57,7 +53,6 @@ export interface TransactionNavbarProps {
   onSearchChange?: (value: string) => void;
   filters?: FilterValues;
   onFiltersChange?: (filters: FilterValues) => void;
-  onRefresh?: () => void;
   onAddClick?: () => void;
 }
 

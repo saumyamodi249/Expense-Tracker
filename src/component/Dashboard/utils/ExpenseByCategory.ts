@@ -2,7 +2,7 @@ import { normalizeCategoryColor } from '../../categories/constants/categoryConst
 import type { Category } from '../../../types/categorytypes';
 import type { CategoryExpenseSlice } from '../../../types/dashboardtypes';
 
-export const CATEGORY_HEX_COLORS: Record<string, string> = {
+const CATEGORY_HEX_COLORS: Record<string, string> = {
   charcoal: '#475569',
   blue: '#3b82f6',
   indigo: '#6366f1',

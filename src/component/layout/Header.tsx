@@ -6,20 +6,11 @@ import { useUser } from '@clerk/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeSwitcher from '../../themeprovide/ThemeSwitcher';
 import useProfileStore from '../../store(Zustand)/useProfileStore';
-import type { RouteOption } from '../../types/auth';
 import { useCategoryStore } from '../../store(Zustand)/useCategoryStore';
 import { formatCurrency } from '../Dashboard/utils/CurrencyTreading';
 import { getInitials } from '../profile/utils/profileCalculations';
 
-export interface HeaderProps {
-  onSearch?: (query: string) => void;
-  onNavigate?: (route: RouteOption) => void;
-}
-
-export const Header: React.FC<HeaderProps> = ({
-  onSearch,
-  onNavigate,
-}) => {
+export const Header: React.FC = () => {
   const [searchValue, setSearchValue] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const categories = useCategoryStore((state) => state.categories);
@@ -48,42 +39,36 @@ export const Header: React.FC<HeaderProps> = ({
       label: string;
       subtitle: string;
       path: string;
-      routeOption: RouteOption;
       keywords: string;
     }[] = [
       {
         label: 'Dashboard',
         subtitle: 'Overview, budget & charts',
         path: '/dashboard',
-        routeOption: 'dashboard',
         keywords: 'dashboard overview budget savings charts analytics summary home',
       },
       {
         label: 'Categories',
         subtitle: 'Manage spending categories',
         path: '/categories',
-        routeOption: 'categories',
         keywords: 'categories category budget spending limits',
       },
       {
         label: 'Transactions',
         subtitle: 'Expense history & records',
         path: '/transactions',
-        routeOption: 'transactions',
         keywords: 'transactions expenses history payments records',
       },
       {
         label: 'Profile · Account',
         subtitle: 'Personal info, currency & timezone',
         path: '/profile/account',
-        routeOption: 'profile',
         keywords: 'profile account personal name email age dob currency timezone regional',
       },
       {
         label: 'Profile · Appearance',
         subtitle: 'Theme & accent color settings',
         path: '/profile/appearance',
-        routeOption: 'profile',
         keywords: 'profile appearance theme dark light system accent color settings',
       },
     ];
@@ -119,12 +104,10 @@ export const Header: React.FC<HeaderProps> = ({
     setSearchValue(val);
     setSearchQuery(val);
     setDropdownOpen(Boolean(val.trim()));
-    onSearch?.(val);
   };
 
-  const handleSelectPage = (path: string, routeOption: RouteOption) => {
+  const handleSelectPage = (path: string) => {
     setDropdownOpen(false);
-    onNavigate?.(routeOption);
     navigate(path);
   };
 
@@ -162,7 +145,7 @@ export const Header: React.FC<HeaderProps> = ({
           onPressEnter={() => {
             if (!trimmed) return;
             if (matchedPages.length > 0) {
-              handleSelectPage(matchedPages[0].path, matchedPages[0].routeOption);
+              handleSelectPage(matchedPages[0].path);
             } else if (matchedCategories.length > 0) {
               handleSelectCategory(matchedCategories[0].id);
             } else if (matchedTransactions.length > 0) {
@@ -194,9 +177,7 @@ export const Header: React.FC<HeaderProps> = ({
                     {matchedPages.map((page) => (
                       <div
                         key={page.path}
-                        onMouseDown={() =>
-                          handleSelectPage(page.path, page.routeOption)
-                        }
+                        onMouseDown={() => handleSelectPage(page.path)}
                         className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl hover:bg-background-secondary cursor-pointer text-xs"
                       >
                         <div className="font-medium text-font truncate">
@@ -274,10 +255,7 @@ export const Header: React.FC<HeaderProps> = ({
           <Avatar
             size={36}
             src={account.avatarUrl || undefined}
-            onClick={() => {
-              onNavigate?.('profile');
-              navigate('/profile/account');
-            }}
+            onClick={() => navigate('/profile/account')}
             className="theme-avatar shrink-0 select-none cursor-pointer"
           >
             {initial}
