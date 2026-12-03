@@ -8,7 +8,7 @@ const ThemePreview: React.FC<{
   barBg: string;
 }> = ({ id, previewBg, barBg }) =>
   id === 'system' ? (
-    <div className="relative h-16 w-full overflow-hidden rounded-lg border border-border bg-neutral-950 p-2">
+    <div className="relative h-11 sm:h-14 lg:h-16 w-full overflow-hidden rounded-lg border border-border bg-neutral-950 p-1.5 sm:p-2">
       <div className="pointer-events-none absolute inset-y-0 -right-4 w-[58%] -skew-x-18 bg-neutral-100" />
       <div className="relative z-10 flex h-full items-stretch gap-2">
         <div className="w-2.5 shrink-0 rounded-sm bg-neutral-700/80" />
@@ -21,7 +21,7 @@ const ThemePreview: React.FC<{
     </div>
   ) : (
     <div
-      className={`flex h-16 w-full flex-col justify-between overflow-hidden rounded-lg border border-border p-2.5 ${previewBg}`}
+      className={`flex h-11 sm:h-14 lg:h-16 w-full flex-col justify-between overflow-hidden rounded-lg border border-border p-1.5 sm:p-2.5 ${previewBg}`}
     >
       <div className="flex items-center gap-1.5">
         <div className="h-2 w-2 rounded-full bg-primary" />
@@ -40,7 +40,7 @@ const ThemeSelector: React.FC<ThemePreferencesProps> = ({
   value,
   onChange,
 }) => (
-  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+  <div className="grid grid-cols-3 gap-2 sm:gap-3">
     {THEME_OPTIONS.map(({ id, label, previewBg, barBg }) => {
       const isSelected = value === id;
       return (
@@ -48,17 +48,17 @@ const ThemeSelector: React.FC<ThemePreferencesProps> = ({
           key={id}
           type="button"
           onClick={() => onChange(id)}
-          className={`flex w-full cursor-pointer flex-col gap-3 rounded-xl border p-3 text-left transition-all ${
+          className={`flex w-full cursor-pointer flex-col gap-2 sm:gap-3 rounded-xl border p-2 sm:p-3 text-left transition-all ${
             isSelected
               ? 'border-primary bg-modal-input shadow-xs ring-1 ring-primary/30'
               : 'border-border bg-transparent hover:border-font-secondary/50'
           }`}
         >
           <ThemePreview id={id} previewBg={previewBg} barBg={barBg} />
-          <div className="flex w-full items-center justify-between gap-2">
-            <div className="text-sm font-semibold text-font">{label}</div>
+          <div className="flex w-full items-center justify-between gap-1 sm:gap-2">
+            <div className="text-xs sm:text-sm font-semibold text-font truncate">{label}</div>
             {isSelected && (
-              <div className="rounded-md border border-success/20 bg-success/15 px-2 py-0.5 text-[10px] font-semibold text-success">
+              <div className="hidden sm:block rounded-md border border-success/20 bg-success/15 px-2 py-0.5 text-[10px] font-semibold text-success">
                 Selected
               </div>
             )}

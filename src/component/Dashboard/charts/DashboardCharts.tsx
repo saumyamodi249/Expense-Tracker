@@ -28,20 +28,20 @@ export const DashboardCharts: React.FC = () => {
   }, [categories, transactions]);
 
   return (
-    <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <div className="lg:col-span-7">
+    <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-3.5 lg:gap-4">
+      <div className="md:col-span-2 lg:col-span-7">
         <IncomeVSExpenseCard data={monthlyData} />
       </div>
-      <div className="lg:col-span-5">
+      <div className="md:col-span-1 lg:col-span-5">
         <ExpenseByCategoryCard
           data={categoryData}
           totalExpenses={totals.totalExpenses}
         />
       </div>
-      <div className="lg:col-span-5">
+      <div className="md:col-span-1 lg:col-span-5">
         <MonthlyOverviewCard data={weeklyData} />
       </div>
-      <div className="lg:col-span-7">
+      <div className="md:col-span-2 lg:col-span-7">
         <RecentTransactionsCard />
       </div>
     </div>

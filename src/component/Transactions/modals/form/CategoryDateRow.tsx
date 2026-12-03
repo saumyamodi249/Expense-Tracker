@@ -9,7 +9,7 @@ export const CategoryDateRow: React.FC = () => {
 
   return (
     <div className="flex flex-col">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         <Form.Item
           name="categoryId"
           label={
@@ -18,7 +18,7 @@ export const CategoryDateRow: React.FC = () => {
             </div>
           }
           rules={[{ required: true, message: 'Select a category' }]}
-          className="mb-3"
+          className="mb-2.5"
         >
           <Select
             placeholder="Select category"

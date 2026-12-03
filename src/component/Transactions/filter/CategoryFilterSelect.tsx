@@ -10,8 +10,8 @@ export const CategoryFilterSelect: React.FC<CategoryFilterSelectProps> = ({
   const categories = useCategoryStore((s) => s.categories);
 
   return (
-    <div className="flex-1 min-w-[160px]">
-      <div className="text-xs font-medium text-font-secondary mb-1.5">
+    <div className="w-full min-w-0">
+      <div className="text-[11px] sm:text-xs font-medium text-font-secondary mb-1 sm:mb-1.5">
         Category
       </div>
       <Select

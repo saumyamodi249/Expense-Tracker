@@ -8,7 +8,7 @@ const ThemePreferences: React.FC<ThemePreferencesProps> = ({
   value,
   onChange,
 }) => (
-  <Card className="rounded-2xl border border-border bg-modal-bg shadow-xs">
+  <Card className="compact-card rounded-2xl border border-border bg-modal-bg shadow-xs">
     <ThemePreferencesHeader value={value} />
     <ThemeSelector value={value} onChange={onChange} />
   </Card>

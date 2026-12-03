@@ -6,7 +6,7 @@ import AccentColorPalette from './AccentColorPalette';
 import CustomColorPicker from './CustomColorPicker';
 
 const AccentColor: React.FC<AccentColorValueProps> = ({ value, onChange }) => (
-  <Card className="rounded-2xl border border-border bg-modal-bg shadow-xs">
+  <Card className="compact-card rounded-2xl border border-border bg-modal-bg shadow-xs">
     <AccentColorHeader />
     <AccentColorPalette value={value} onChange={onChange} />
     <CustomColorPicker value={value} onChange={onChange} />

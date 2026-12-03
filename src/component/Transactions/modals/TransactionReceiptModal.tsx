@@ -15,6 +15,7 @@ export const TransactionReceiptModal: React.FC<
       onCancel={onClose}
       footer={null}
       width={440}
+      className="compact-modal compact-modal-scroll max-w-[calc(100vw-1.5rem)]"
       title={
         <div className="text-[11px] font-semibold uppercase tracking-wider text-font-tertiary">
           Expense Receipt

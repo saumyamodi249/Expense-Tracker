@@ -80,27 +80,28 @@ export const AddCategoryModal: React.FC = () => {
       footer={null}
       centered
       closable={false}
-      width={500}
-      className="theme-modal"
+      width={380}
+      className="theme-modal compact-modal compact-modal-scroll max-w-[calc(100vw-1.5rem)]"
     >
-      <div className="flex flex-col gap-4 py-1">
+      <div className="flex flex-col gap-2 lg:gap-2.5">
         {/* Header */}
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-font m-0">Add New Category</h2>
+          <h2 className="text-sm sm:text-base font-bold text-font m-0">Add New Category</h2>
           <Button
             type="text"
             shape="circle"
-            icon={<RxCross2 size={18} />}
+            icon={<RxCross2 size={16} />}
             onClick={handleClose}
             className="text-font-tertiary hover:text-font hover:bg-background-secondary border-none"
           />
         </div>
 
-        <Divider className="my-2 border-border" />
+        <Divider className="my-0.5 sm:my-1 border-border" />
 
         {/* Ant Design Tabs centered */}
         <Tabs
           centered
+          size="small"
           activeKey={activeTab}
           onChange={handleTabChange}
           className="category-modal-tabs"
@@ -116,37 +117,37 @@ export const AddCategoryModal: React.FC = () => {
           ]}
         />
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:gap-2.5">
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-font">Category Name</label>
+            <label className="text-[11px] sm:text-xs font-semibold text-font">Category Name</label>
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={activeTab === 'default' ? 'e.g. Food & Drink, Transport...' : 'e.g. Subscriptions, Gaming...'}
-              className="rounded-xl bg-modal-input border-border text-font py-2"
+              className="rounded-xl bg-modal-input border-border text-font py-1 sm:py-1.5 text-xs sm:text-sm"
               required
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3 items-start">
+          <div className="grid grid-cols-2 gap-2 sm:gap-2.5 items-start">
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-semibold text-font">Monthly Limit ($)</label>
+              <label className="text-[11px] sm:text-xs font-semibold text-font">Monthly Limit ($)</label>
               <Input
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
                 placeholder="500.00"
-                className="rounded-xl bg-modal-input border-border text-font py-2"
+                className="rounded-xl bg-modal-input border-border text-font py-1 sm:py-1.5 text-xs sm:text-sm"
                 required
               />
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-semibold text-font">Initial Spent Amount ($)</label>
+              <label className="text-[11px] sm:text-xs font-semibold text-font">Initial Spent ($)</label>
               <Input
                 value={initialSpent}
                 onChange={(e) => setInitialSpent(e.target.value)}
                 placeholder="0.00"
-                className="rounded-xl bg-modal-input border-border text-font py-2"
+                className="rounded-xl bg-modal-input border-border text-font py-1 sm:py-1.5 text-xs sm:text-sm"
               />
             </div>
           </div>
@@ -161,21 +162,20 @@ export const AddCategoryModal: React.FC = () => {
             onSelect={setColor}
           />
 
+          <Divider className="my-1 sm:my-1.5 border-border" />
 
-          <Divider className="my-4 border-border" />
-
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex items-center justify-end gap-2 sm:gap-3">
             <Button
               type="text"
               onClick={handleClose}
-              className="rounded-full text-font-secondary hover:text-font font-medium"
+              className="rounded-full text-font-secondary hover:text-font font-medium text-xs sm:text-sm"
             >
               Cancel
             </Button>
             <Button
               type="primary"
               htmlType="submit"
-              className="rounded-full bg-primary hover:bg-primary-hover text-on-brand border-none font-semibold px-6 py-2.5 h-auto shadow-xs"
+              className="rounded-full bg-primary hover:bg-primary-hover text-on-brand border-none font-semibold px-4 sm:px-5 py-1.5 sm:py-2 h-auto text-xs sm:text-sm shadow-xs"
             >
               Create Category
             </Button>

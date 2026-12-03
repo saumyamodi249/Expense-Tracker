@@ -36,6 +36,7 @@ export const CategorySlider: React.FC = () => {
       closable={false}
       width={420}
       className="theme-drawer"
+      classNames={{ wrapper: 'max-w-full' }}
     >
       <div className="flex flex-col h-full justify-between gap-6">
         {/* Top Content Area */}

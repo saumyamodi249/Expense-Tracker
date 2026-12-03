@@ -9,10 +9,10 @@ const CustomColorPicker: React.FC<AccentColorValueProps> = ({
   const isCustomHex = /^#[0-9a-f]{6}$/i.test(value);
 
   return (
-    <div className="mt-5 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+    <div className="mt-3.5 lg:mt-5 pt-3 lg:pt-4 border-t border-border flex flex-wrap items-center justify-between gap-2 sm:gap-3">
       <div>
-        <div className="text-sm font-semibold text-font">Custom color</div>
-        <div className="text-xs text-font-secondary">
+        <div className="text-xs sm:text-sm font-semibold text-font">Custom color</div>
+        <div className="text-[11px] sm:text-xs text-font-secondary">
           Pick any custom accent hex color.
         </div>
       </div>

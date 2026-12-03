@@ -37,7 +37,7 @@ export const BudgetExpensesSaving: React.FC = () => {
   );
 
   return (
-    <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 lg:gap-4">
       {items.map((item) => {
         const iconConfig = CARD_ICONS[item.id] ?? CARD_ICONS.budget;
         const trend = item.trend;
@@ -51,16 +51,16 @@ export const BudgetExpensesSaving: React.FC = () => {
         return (
           <div
             key={item.id}
-            className="rounded-2xl border border-border bg-modal-bg p-4 flex flex-col justify-between gap-3 shadow-xs h-full"
+            className="rounded-2xl border border-border bg-modal-bg p-3 sm:p-3.5 lg:p-4 flex flex-col justify-between gap-2 lg:gap-3 shadow-xs h-full"
           >
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center gap-2 lg:gap-3 min-w-0">
                 <div
-                  className={`w-9 h-9 rounded-full flex items-center justify-center text-base shrink-0 ${iconConfig.badgeClass}`}
+                  className={`w-7 h-7 lg:w-9 lg:h-9 rounded-full flex items-center justify-center text-sm lg:text-base shrink-0 ${iconConfig.badgeClass}`}
                 >
                   {iconConfig.icon}
                 </div>
-                <div className="text-sm font-medium text-font-secondary truncate">
+                <div className="text-xs lg:text-sm font-medium text-font-secondary truncate">
                   {item.title}
                 </div>
               </div>
@@ -81,12 +81,12 @@ export const BudgetExpensesSaving: React.FC = () => {
               )}
             </div>
 
-            <div className="text-2xl sm:text-3xl font-bold text-font tracking-tight tabular-nums">
+            <div className="text-lg sm:text-xl lg:text-3xl font-bold text-font tracking-tight tabular-nums">
               {formatCurrency(item.value, currency)}
             </div>
 
             {item.subtitle && (
-              <div className="text-xs text-font-tertiary">{item.subtitle}</div>
+              <div className="text-[11px] lg:text-xs text-font-tertiary">{item.subtitle}</div>
             )}
           </div>
         );

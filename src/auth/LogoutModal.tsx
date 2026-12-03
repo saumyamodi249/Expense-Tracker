@@ -44,29 +44,29 @@ export const LogoutModal: React.FC<LogoutModalProps> = ({
       footer={null}
       centered
       closable={false}
-      width={400}
-      className="theme-modal"
+      width={360}
+      className="theme-modal compact-modal max-w-[calc(100vw-2rem)]"
     >
-      <div className="flex flex-col items-center text-center py-2">
-        <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mb-3">
-          <FiLogOut size={22} />
+      <div className="flex flex-col items-center text-center">
+        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mb-2.5 sm:mb-3">
+          <FiLogOut size={20} />
         </div>
 
-        <h3 className="text-base sm:text-lg font-bold text-font m-0">
+        <h3 className="text-sm sm:text-lg font-bold text-font m-0">
           Log out of Expense-Tracker?
         </h3>
-        <p className="text-xs text-font-secondary mt-1.5 mb-5">
+        <p className="text-[11px] sm:text-xs text-font-secondary mt-1 mb-4">
           Are you sure you want to end your current session?
         </p>
 
         {/* Buttons matching screenshot: Red left, Gray right using Ant Design Button */}
-        <div className="flex items-center justify-center gap-3 w-full">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-center gap-2 sm:gap-3 w-full">
           <Button
             type="primary"
             danger
             loading={loading}
             onClick={handleConfirm}
-            className="flex-1 h-auto py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-on-brand bg-error hover:bg-error/90 active:scale-98 transition-all border-none shadow-sm"
+            className="sm:flex-1 h-auto py-2 sm:py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-on-brand bg-error hover:bg-error/90 active:scale-98 transition-all border-none shadow-sm"
           >
             Yes, I want to log out
           </Button>
@@ -75,7 +75,7 @@ export const LogoutModal: React.FC<LogoutModalProps> = ({
             type="default"
             disabled={loading}
             onClick={onClose}
-            className="flex-1 h-auto py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-font bg-background-tertiary hover:bg-border active:scale-98 transition-all border border-border shadow-sm"
+            className="sm:flex-1 h-auto py-2 sm:py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-font bg-background-tertiary hover:bg-border active:scale-98 transition-all border border-border shadow-sm"
           >
             No, I'm staying
           </Button>

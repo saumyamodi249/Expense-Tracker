@@ -16,7 +16,7 @@ const METHOD_ICON: Record<PaymentMethod, React.ReactNode> = {
 
 export const MethodCell: React.FC<MethodCellProps> = ({ method }) => {
   return (
-    <div className="inline-flex items-center gap-1.5 text-sm text-font-secondary">
+    <div className="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs lg:text-sm text-font-secondary whitespace-nowrap">
       <div className="text-font-tertiary flex items-center">
         {METHOD_ICON[method] ?? <FiCreditCard size={13} />}
       </div>

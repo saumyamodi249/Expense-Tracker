@@ -78,15 +78,17 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
       open={open}
       onCancel={onClose}
       footer={null}
+      centered
       destroyOnClose
-      width={500}
+      width={440}
+      className="compact-modal compact-modal-scroll max-w-[calc(100vw-1.5rem)]"
       title={
-        <div className="text-xl font-bold text-font">
+        <div className="text-lg sm:text-xl font-bold text-font">
           {isEditing ? 'Edit Transaction' : 'Add Transaction'}
         </div>
       }
     >
-      <Divider className="mt-3 mb-4 border-border" />
+      <Divider className="mt-2 mb-3 border-border" />
 
       <Form<TransactionFormValues>
         form={form}

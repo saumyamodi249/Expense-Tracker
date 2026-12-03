@@ -24,29 +24,38 @@ export const TransactionFilterBar: React.FC<TransactionFilterBarProps> = ({
   };
 
   return (
-    <Card size="small" className="rounded-2xl bg-sidebar border-border w-full">
-      <div className="flex flex-wrap items-end gap-4">
-        <CategoryFilterSelect
-          value={values.category}
-          onChange={(val) => onChange('category', val)}
-        />
+    <Card
+      size="small"
+      className="compact-filter-bar rounded-2xl bg-sidebar border-border w-full"
+    >
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 items-end gap-1.5 sm:gap-2.5 lg:gap-4">
+        <div className="order-1">
+          <CategoryFilterSelect
+            value={values.category}
+            onChange={(val) => onChange('category', val)}
+          />
+        </div>
 
-        <DateRangeFilter
-          resetKey={resetKey}
-          onChange={(range) => onChange('dateRange', range)}
-        />
-        
-        <MethodFilterSelect
-          value={values.method}
-          onChange={(val) => onChange('method', val)}
-        />
+        <div className="order-2 sm:order-3">
+          <MethodFilterSelect
+            value={values.method}
+            onChange={(val) => onChange('method', val)}
+          />
+        </div>
 
+        <div className="col-span-2 sm:col-span-1 order-3 sm:order-2">
+          <DateRangeFilter
+            resetKey={resetKey}
+            onChange={(range) => onChange('dateRange', range)}
+          />
+        </div>
 
-
-        <ClearFiltersButton
-          disabled={!hasActiveFilters}
-          onClear={handleClear}
-        />
+        <div className="col-span-2 sm:col-span-3 lg:col-span-1 order-4 flex justify-end">
+          <ClearFiltersButton
+            disabled={!hasActiveFilters}
+            onClear={handleClear}
+          />
+        </div>
       </div>
     </Card>
   );

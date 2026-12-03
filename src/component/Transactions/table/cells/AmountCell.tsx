@@ -4,7 +4,7 @@ import { formatCurrency } from '../../../categories/utils/categoryCalculations';
 
 export const AmountCell: React.FC<AmountCellProps> = ({ amount }) => {
   return (
-    <div className="text-base font-bold text-font tabular-nums">
+    <div className="text-[11px] sm:text-xs lg:text-base font-bold text-font tabular-nums whitespace-nowrap">
       -{formatCurrency(amount)}
     </div>
   );

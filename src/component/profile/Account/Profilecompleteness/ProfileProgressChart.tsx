@@ -13,8 +13,8 @@ const ProfileProgressChart: React.FC<ProfileProgressProps> = ({ percent }) => {
   ];
 
   return (
-    <div className="relative my-auto h-52 w-52 shrink-0 self-center">
-      <PieChart width={208} height={208}>
+    <div className="relative my-auto h-44 w-44 shrink-0 self-center">
+      <PieChart width={176} height={176}>
         <Pie
           data={chartData}
           dataKey="value"
@@ -30,8 +30,11 @@ const ProfileProgressChart: React.FC<ProfileProgressProps> = ({ percent }) => {
           isAnimationActive
         />
       </PieChart>
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-3xl font-bold tabular-nums text-font">
-        {percent}%
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+        <div className="font-mono text-3xl font-bold tabular-nums text-font">
+          {percent}%
+        </div>
+        <div className="mt-0.5 text-xs font-medium text-font/50">Complete</div>
       </div>
     </div>
   );

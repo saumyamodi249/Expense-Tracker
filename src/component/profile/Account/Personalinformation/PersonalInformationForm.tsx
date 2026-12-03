@@ -16,9 +16,9 @@ const PersonalInformationForm: React.FC<AccountProps> = ({
   };
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:gap-4">
       <div>
-        <div className="mb-1.5 block text-sm font-semibold text-font/60">
+        <div className="mb-1 lg:mb-1.5 block text-xs lg:text-sm font-semibold text-font/60">
           First name
         </div>
         <Input
@@ -31,7 +31,7 @@ const PersonalInformationForm: React.FC<AccountProps> = ({
         />
       </div>
       <div>
-        <div className="mb-1.5 block text-sm font-semibold text-font/60">
+        <div className="mb-1 lg:mb-1.5 block text-xs lg:text-sm font-semibold text-font/60">
           Last name
         </div>
         <Input
@@ -43,8 +43,8 @@ const PersonalInformationForm: React.FC<AccountProps> = ({
           }
         />
       </div>
-      <div className="sm:col-span-2">
-        <div className="mb-1.5 block text-sm font-semibold text-font/60">
+      <div className="col-span-2">
+        <div className="mb-1 lg:mb-1.5 block text-xs lg:text-sm font-semibold text-font/60">
           Email
         </div>
         <Input
@@ -56,7 +56,7 @@ const PersonalInformationForm: React.FC<AccountProps> = ({
         />
       </div>
       <div>
-        <div className="mb-1.5 block text-sm font-semibold text-font/60">
+        <div className="mb-1 lg:mb-1.5 block text-xs lg:text-sm font-semibold text-font/60">
           Age
         </div>
         <Input
@@ -71,7 +71,7 @@ const PersonalInformationForm: React.FC<AccountProps> = ({
         />
       </div>
       <div>
-        <div className="mb-1.5 block text-sm font-semibold text-font/60">
+        <div className="mb-1 lg:mb-1.5 block text-xs lg:text-sm font-semibold text-font/60">
           Date of birth
         </div>
         <DatePicker

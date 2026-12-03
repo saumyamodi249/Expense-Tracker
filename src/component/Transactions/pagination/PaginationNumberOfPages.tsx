@@ -8,7 +8,7 @@ export const PaginationNumberOfPages: React.FC<
   const end = Math.min(currentPage * pageSize, total);
 
   return (
-    <div className="text-xs text-font-secondary">
+    <div className="text-[11px] sm:text-xs text-font-secondary whitespace-nowrap">
       Showing {start}–{end} of {total}
     </div>
   );

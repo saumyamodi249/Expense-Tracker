@@ -29,24 +29,31 @@ export function getTransactionTableColumns({
       title: 'Category',
       dataIndex: 'categoryId',
       key: 'category',
+      className: 'whitespace-nowrap',
       render: (categoryId: string) => <CategoryCell categoryId={categoryId} />,
     },
     {
       title: 'Method',
       dataIndex: 'method',
       key: 'method',
+      responsive: ['md'],
+      className: 'whitespace-nowrap',
       render: (method: TransactionRow['method']) => <MethodCell method={method} />,
     },
     {
       title: 'Date',
       dataIndex: 'date',
       key: 'date',
+      responsive: ['sm'],
+      className: 'whitespace-nowrap',
       render: (date: string) => <DateCell date={date} />,
     },
     {
       title: 'Time',
       dataIndex: 'time',
       key: 'time',
+      responsive: ['md'],
+      className: 'whitespace-nowrap',
       render: (time?: string) => <TimeCell time={time} />,
     },
     {
@@ -54,12 +61,14 @@ export function getTransactionTableColumns({
       dataIndex: 'amount',
       key: 'amount',
       align: 'right',
+      className: 'whitespace-nowrap',
       render: (amount: number) => <AmountCell amount={amount} />,
     },
     {
       title: 'Actions',
       key: 'actions',
       align: 'right',
+      className: 'whitespace-nowrap',
       render: (_, record) => (
         <RowActionsCell
           record={record}

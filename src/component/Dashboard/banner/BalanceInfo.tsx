@@ -16,16 +16,16 @@ const BalanceInfo: React.FC<HeroBalanceInfoProps> = ({ savings }) => {
     'there';
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="text-xl sm:text-2xl font-semibold text-on-brand tracking-tight">
+    <div className="flex flex-col gap-0.5 lg:gap-1">
+      <div className="text-base sm:text-xl lg:text-2xl font-semibold text-on-brand tracking-tight">
         Welcome back, {username}
       </div>
 
-      <div className="text-[11px] uppercase tracking-widest font-semibold text-on-brand/75 mt-1">
+      <div className="text-[10px] lg:text-[11px] uppercase tracking-widest font-semibold text-on-brand/75 mt-0.5 lg:mt-1">
         Net Worth
       </div>
 
-      <div className="text-3xl sm:text-4xl font-bold tracking-tight text-on-brand tabular-nums">
+      <div className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-on-brand tabular-nums">
         {formatCurrency(savings, account.currency)}
       </div>
     </div>

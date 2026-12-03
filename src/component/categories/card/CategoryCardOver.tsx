@@ -17,18 +17,22 @@ export const CategoryCardOver: React.FC<CategoryCardOverProps> = ({ category }) 
   } = useCategoryStats(category);
 
   return (
-    <div className="flex items-center justify-between text-xs font-medium">
-      <div className={isOver ? 'text-error font-semibold' : 'text-font-secondary'}>
+    <div className="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 text-[10px] sm:text-[11px] lg:text-xs font-medium">
+      <div
+        className={`tabular-nums ${
+          isOver ? 'text-error font-semibold' : 'text-font-secondary'
+        }`}
+      >
         {formattedSpent} of {formattedBudget}
       </div>
       <div
-        className={
+        className={`whitespace-nowrap ${
           isOver
-            ? 'text-[11px] text-error font-bold'
+            ? 'text-[10px] lg:text-[11px] text-error font-bold'
             : isFullyUsed
-              ? 'text-[11px] text-font-secondary font-semibold'
-              : 'text-[11px] text-font-secondary'
-        }
+              ? 'text-[10px] lg:text-[11px] text-font-secondary font-semibold'
+              : 'text-[10px] lg:text-[11px] text-font-secondary'
+        }`}
       >
         {isOver ? (
           <div>{progressPercent}% Over Used</div>

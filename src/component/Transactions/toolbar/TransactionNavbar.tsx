@@ -6,7 +6,6 @@ import type {
 import TransactionFilterBar from '../filter/TransactionFilterBar';
 import TransactionButton from './TransactionButton';
 import TransactionFilter from './TransactionFilter';
-import TransactionRefresh from './TransactionRefresh';
 import TransactionSearch from './TransactionSearch';
 
 const INITIAL_FILTERS: FilterValues = {
@@ -20,7 +19,6 @@ export const TransactionNavbar: React.FC<TransactionNavbarProps> = ({
   onSearchChange,
   filters: controlledFilters,
   onFiltersChange,
-  onRefresh,
   onAddClick,
 }) => {
   const [internalSearch, setInternalSearch] = useState('');
@@ -60,16 +58,15 @@ export const TransactionNavbar: React.FC<TransactionNavbarProps> = ({
 
   return (
     <div className="flex flex-col gap-3 w-full">
-      <div className="flex flex-wrap items-center gap-2.5 w-full">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full">
         <TransactionSearch value={search} onChange={handleSearch} />
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto shrink-0">
           <TransactionFilter
             active={showFilters}
             activeCount={activeFilterCount}
             onClick={() => setShowFilters((prev) => !prev)}
           />
-          <TransactionRefresh onRefresh={onRefresh} />
           <TransactionButton onClick={onAddClick} />
         </div>
       </div>
