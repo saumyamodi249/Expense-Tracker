@@ -6,7 +6,7 @@ import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
 import type { TransactionItem } from '../../../types/categorytypes';
 import { formatCurrency } from '../utils/CurrencyTreading';
 
-export interface RecentTransactionsCardProps {
+interface RecentTransactionsCardProps {
   transactions?: TransactionItem[];
 }
 

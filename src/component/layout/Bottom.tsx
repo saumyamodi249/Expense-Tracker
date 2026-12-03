@@ -4,15 +4,9 @@ import { BiCategoryAlt } from 'react-icons/bi';
 import { CgProfile } from 'react-icons/cg';
 import { LuArrowLeftRight } from 'react-icons/lu';
 import { RxDashboard } from 'react-icons/rx';
-import type { RouteOption } from '../../types/auth';
-
-export interface BottomProps {
-  currentRoute?: RouteOption;
-  onNavigate?: (route: RouteOption) => void;
-}
 
 interface BottomNavItem {
-  route: RouteOption;
+  route: string;
   label: string;
   path: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
@@ -25,7 +19,7 @@ const BOTTOM_NAV_ITEMS: BottomNavItem[] = [
   { route: 'profile', label: 'Profile', path: '/profile', icon: CgProfile },
 ];
 
-export const Bottom: React.FC<BottomProps> = ({ onNavigate }) => {
+export const Bottom: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const currentPath = location.pathname;
@@ -48,10 +42,7 @@ export const Bottom: React.FC<BottomProps> = ({ onNavigate }) => {
           <button
             key={route}
             type="button"
-            onClick={() => {
-              onNavigate?.(route);
-              navigate(path);
-            }}
+            onClick={() => navigate(path)}
             className={`relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 bg-transparent border-none border-t-2 cursor-pointer transition-colors ${
               active
                 ? 'border-t-primary text-primary font-semibold'

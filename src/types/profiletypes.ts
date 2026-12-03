@@ -1,5 +1,3 @@
-export type ProfileTab = "account" | "appearance";
-
 export type ProfileTabKey = "account" | "appearance";
 
 export type SupportedCurrency = "USD" | "INR" | "EUR" | "GBP";
@@ -90,8 +88,4 @@ export interface ThemePreferencesProps {
 export interface AccentColorValueProps {
   value: string;
   onChange: (accent: string) => void;
-}
-
-export interface ProfileCardProps {
-  className?: string;
 }

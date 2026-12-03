@@ -3,13 +3,7 @@ import React from 'react';
 import { Progress } from 'antd';
 import type { GetProp, ProgressProps } from 'antd';
 
-export const progressClassNames: ProgressProps['classNames'] = {
-  root: 'demo-progress-root',
-  rail: 'demo-progress-rail',
-  track: 'demo-progress-track',
-};
-
-export const getProgressStyles = (isOver?: boolean): ProgressProps['styles'] => (info): GetProp<ProgressProps, 'styles', 'Return'> => {
+const getProgressStyles = (isOver?: boolean): ProgressProps['styles'] => (info): GetProp<ProgressProps, 'styles', 'Return'> => {
   if (isOver) {
     return {
       track: {
@@ -45,8 +39,6 @@ export const getProgressStyles = (isOver?: boolean): ProgressProps['styles'] => 
   };
 };
 
-export const progressStylesFn: ProgressProps['styles'] = getProgressStyles(false);
-
 interface CategoryProgressBarProps {
   percent: number;
   isOver?: boolean;
@@ -65,7 +57,6 @@ export const CategoryProgressBar: React.FC<CategoryProgressBarProps> = ({
         percent={visualPercent}
         showInfo={false}
         size="small"
-        classNames={progressClassNames}
         styles={getProgressStyles(over)}
       />
     </div>
