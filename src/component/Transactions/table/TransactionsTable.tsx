@@ -4,11 +4,10 @@ import type {
   TransactionListProps,
   TransactionRow,
 } from '../../../types/transactiontypes';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
-import { formatDateYYYYMMDD } from '../../categories/utils/categoryCalculations';
+import { useCategoryStore } from '../../../store/useCategoryStore';
+import { formatDateYYYYMMDD } from '../../Categories/utils/categoryCalculations';
 import TransactionsPagination from '../pagination/TransactionsPagination';
 import TransactionEmptyState from './TransactionEmptyState';
-import { getTransactionRowProps } from './TransactionRow';
 import { getTransactionTableColumns } from './TransactionsTableHeader';
 
 const PAGE_SIZE = 6;
@@ -95,7 +94,10 @@ export const TransactionsTable: React.FC<TransactionListProps> = ({
           columns={columns}
           dataSource={paginatedRows}
           pagination={false}
-          onRow={getTransactionRowProps(onView)}
+          onRow={(record) => ({
+            className: 'transition-colors cursor-default',
+            onDoubleClick: () => onView?.(record),
+          })}
           locale={{
             emptyText: <TransactionEmptyState />,
           }}
