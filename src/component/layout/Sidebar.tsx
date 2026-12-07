@@ -1,4 +1,4 @@
-// src/component/layout/Sidebar.tsx
+// src/component/Layout/Sidebar.tsx
 import React from 'react';
 import { Layout, Button, Divider } from 'antd';
 import { useLocation, useNavigate } from 'react-router-dom';

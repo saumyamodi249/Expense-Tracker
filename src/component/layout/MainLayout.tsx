@@ -1,4 +1,4 @@
-// src/component/layout/MainLayout.tsx
+// src/component/Layout/MainLayout.tsx
 import React from 'react';
 import { Layout } from 'antd';
 import { Sidebar } from './Sidebar';
