@@ -15,7 +15,7 @@ import type {
   ChartTooltipProps,
   IncomeExpenseChartProps,
 } from '../../../types/dashboardtypes';
-import { formatCurrency } from '../utils/CurrencyTreading';
+import { formatCurrency } from '../utils/CurrencyTrading';
 
 const AXIS_TICK = { fill: 'var(--theme-color-font-secondary)', fontSize: 12 };
 const STICKY_MARGIN = { top: 8, right: 0, left: 0, bottom: 0 };

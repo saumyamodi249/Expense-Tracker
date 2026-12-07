@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, Segmented } from 'antd';
-import { useDashboardStore } from '../../../store(Zustand)/useDashboardStore';
+import { useDashboardStore } from '../../../store/useDashboardStore';
 import type {
   IncomeExpenseCardProps,
   IncomeExpenseView,
