@@ -19,7 +19,7 @@ export const ProfileNav: React.FC = () => {
       </div>
       <div>›</div>
       <div
-        onClick={() => navigate('/profile/account')}
+        onClick={() => navigate('/Profile/account')}
         className="cursor-pointer hover:text-font transition-colors"
       >
         Profile

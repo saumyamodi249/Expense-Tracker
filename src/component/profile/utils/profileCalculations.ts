@@ -37,19 +37,6 @@ export const TIMEZONE_OPTIONS = [
   { value: 'GMT+08:00', label: 'GMT+08:00 (Singapore Time)' },
 ];
 
-export function formatProfileCurrency(
-  amount: number,
-  currencyCode = 'USD'
-): string {
-  const currency = Currency.normalizeCurrencyCode(currencyCode);
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
-
 export function getInitials(
   firstName?: string | null,
   lastName?: string | null
@@ -110,7 +97,7 @@ export function formatNameCase(value: string): string {
     .join(' ');
 }
 
-export const EMAIL_REGEX =
+const EMAIL_REGEX =
   /^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
 
 export function isValidEmail(email: string): boolean {
@@ -153,16 +140,16 @@ export function formatBudgetPreview(
   isFullyUsed: boolean,
   currency: string
 ) {
-  const liveBudget = formatProfileCurrency(
+  const liveBudget = Currency.formatCurrency(
     parseCurrencyAmount(formattedBudget),
     currency
   );
-  const liveSpent = formatProfileCurrency(
+  const liveSpent = Currency.formatCurrency(
     parseCurrencyAmount(formattedSpent),
     currency
   );
-  const liveRemaining = formatProfileCurrency(remaining, currency);
-  const liveOverspent = formatProfileCurrency(overspent, currency);
+  const liveRemaining = Currency.formatCurrency(remaining, currency);
+  const liveOverspent = Currency.formatCurrency(overspent, currency);
 
   let statusText = `${liveRemaining} left`;
   if (isOver) {

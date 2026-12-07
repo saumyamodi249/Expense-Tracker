@@ -1,8 +1,8 @@
 import React from 'react';
 import type { AccountProps } from '../../../types/profiletypes';
-import Personalinformation from './Personalinformation/Personalinformation';
-import ProfileCompleteness from './Profilecompleteness/ProfileCompleteness';
-import RegionalPreferences from './Regionalcurrency/RegionalPreferences';
+import Personalinformation from './PersonalInformation/PersonalInformation';
+import ProfileCompleteness from './ProfileCompleteness/ProfileCompleteness';
+import RegionalPreferences from './RegionalCurrency/RegionalPreferences';
 
 const Account: React.FC<AccountProps> = ({ values, onChange }) => (
   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
