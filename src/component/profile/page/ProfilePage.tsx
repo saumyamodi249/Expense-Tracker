@@ -1,13 +1,12 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
 import useProfileStore from '../../../store(Zustand)/useProfileStore';
-import { applyAccentColor, setThemePreference } from '../../../themeprovide/theme';
+import { setThemePreference } from '../../../themeprovide/theme';
 import type {
   AccountFormValues,
   AccountSettings,
   AppearanceSettings,
-  ProfileTabKey,
 } from '../../../types/profiletypes';
 import Account from '../Account/Account';
 import Appearance from '../Appearance/Appearance';
@@ -26,43 +25,33 @@ const toFormValues = (account: AccountSettings): AccountFormValues => ({
 
 const ProfilePage: React.FC = () => {
   const { tab } = useParams<{ tab?: string }>();
-
-  const account = useProfileStore((s) => s.account);
-  const appearance = useProfileStore((s) => s.appearance);
-  const savedActiveTab = useProfileStore((s) => s.activeTab);
-  const updateAccount = useProfileStore((s) => s.updateAccount);
-  const updateAppearance = useProfileStore((s) => s.updateAppearance);
-  const setActiveTab = useProfileStore((s) => s.setActiveTab);
+  const {
+    account,
+    appearance,
+    activeTab: savedActiveTab,
+    updateAccount,
+    updateAppearance,
+    setActiveTab,
+  } = useProfileStore();
   const convertAllAmounts = useCategoryStore((s) => s.convertAllAmounts);
 
   useEffect(() => {
-    if (tab === 'account' || tab === 'appearance') {
+    if ((tab === 'account' || tab === 'appearance') && tab !== savedActiveTab) {
       setActiveTab(tab);
     }
-  }, [tab, setActiveTab]);
-
-  const formValues = useMemo(() => toFormValues(account), [account]);
+  }, [tab, savedActiveTab, setActiveTab]);
 
   const handleAccountChange = <K extends keyof AccountFormValues>(
     key: K,
     value: AccountFormValues[K]
   ) => {
-    if (key === 'age') {
-      updateAccount({ age: value ? Number(value) : null });
-      return;
-    }
-    if (key === 'dateOfBirth') {
-      updateAccount({ dateOfBirth: value || null });
-      return;
-    }
+    if (key === 'age') return updateAccount({ age: value ? Number(value) : null });
+    if (key === 'dateOfBirth') return updateAccount({ dateOfBirth: value || null });
     if (key === 'currency') {
-      const prevCurrency = account.currency || 'USD';
-      const nextCurrency = String(value);
-      if (prevCurrency !== nextCurrency) {
-        convertAllAmounts(prevCurrency, nextCurrency);
-      }
-      updateAccount({ currency: nextCurrency });
-      return;
+      const prev = account.currency || 'USD';
+      const next = String(value);
+      if (prev !== next) convertAllAmounts(prev, next);
+      return updateAccount({ currency: next });
     }
     updateAccount({ [key]: value });
   };
@@ -72,35 +61,22 @@ const ProfilePage: React.FC = () => {
     value: AppearanceSettings[K]
   ) => {
     updateAppearance({ [key]: value });
-    if (key === 'theme') {
-      setThemePreference(value as AppearanceSettings['theme']);
-    }
-    if (key === 'accent') {
-      applyAccentColor(value as string);
-    }
+    if (key === 'theme') setThemePreference(value as AppearanceSettings['theme']);
   };
 
   if (tab && tab !== 'account' && tab !== 'appearance') {
     return <Navigate to={`/profile/${savedActiveTab}`} replace />;
   }
 
-  const activeTab: ProfileTabKey =
-    tab === 'appearance' ? 'appearance' : tab === 'account' ? 'account' : savedActiveTab;
-
   return (
     <div className="flex flex-col gap-6 w-full pb-12 font-sans">
       <ProfileDescription />
-
       <BannerCard />
-
       <div className="w-full">
-        {activeTab === 'account' ? (
-          <Account values={formValues} onChange={handleAccountChange} />
+        {tab === 'appearance' ? (
+          <Appearance values={appearance} onChange={handleAppearanceChange} />
         ) : (
-          <Appearance
-            values={appearance}
-            onChange={handleAppearanceChange}
-          />
+          <Account values={toFormValues(account)} onChange={handleAccountChange} />
         )}
       </div>
     </div>
