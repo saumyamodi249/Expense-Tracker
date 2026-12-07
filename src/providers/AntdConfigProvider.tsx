@@ -2,8 +2,8 @@
 import React, { useLayoutEffect, useSyncExternalStore } from "react";
 import { StyleProvider } from "@ant-design/cssinjs";
 import { ConfigProvider, App as AntdApp, theme as antdTheme } from "antd";
-import { readStoredThemePreference, applyAccentColor, applyThemePreference, getAntdThemeConfig, DEFAULT_ACCENT } from "../themeprovide/theme";
-import useProfileStore from "../store(Zustand)/useProfileStore";
+import { readStoredThemePreference, applyAccentColor, applyThemePreference, getAntdThemeConfig, DEFAULT_ACCENT } from "../themeProvider/theme";
+import useProfileStore from "../store/useProfileStore";
 
 type ColorScheme = "light" | "dark";
 

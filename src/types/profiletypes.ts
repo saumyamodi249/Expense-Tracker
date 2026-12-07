@@ -46,15 +46,11 @@ export interface ProfileCompletenessProps {
   values: AccountFormValues;
 }
 
-export interface ProfileHeaderProps {
-  statusText: string;
-}
-
 export interface ProfileProgressProps {
   percent: number;
 }
 
-export interface ProfileCompletionItem {
+interface ProfileCompletionItem {
   label: string;
   done: boolean;
 }

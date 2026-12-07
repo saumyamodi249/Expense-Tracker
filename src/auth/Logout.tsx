@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import { Button } from 'antd';
 import { FiLogOut } from 'react-icons/fi';
-import type { LogoutProps } from '../types/auth';
 import LogoutModal from './LogoutModal';
+
+interface LogoutProps {
+  className?: string;
+  onLogoutSuccess?: () => void;
+}
 
 export default function Logout({ className = '', onLogoutSuccess }: LogoutProps) {
   const [open, setOpen] = useState(false);
