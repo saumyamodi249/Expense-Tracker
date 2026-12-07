@@ -1,7 +1,7 @@
 import React from 'react';
 import { Form, InputNumber } from 'antd';
-import useProfileStore from '../../../../store(Zustand)/useProfileStore';
-import { getCurrencySymbol } from '../../../categories/utils/categoryCalculations';
+import useProfileStore from '../../../../store/useProfileStore';
+import { getCurrencySymbol } from '../../../Categories/utils/categoryCalculations';
 
 export const AmountStatusRow: React.FC = () => {
   useProfileStore((s) => s.account.currency);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { DatePicker, Form, Select } from 'antd';
 import dayjs from 'dayjs';
-import { useCategoryStore } from '../../../../store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../../store/useCategoryStore';
 import PaymentMethodField from './PaymentMethodField';
 
 export const CategoryDateRow: React.FC = () => {
