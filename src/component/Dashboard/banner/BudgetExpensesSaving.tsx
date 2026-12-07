@@ -1,13 +1,13 @@
 import React, { useMemo } from 'react';
 import { FiMinus, FiTrendingDown, FiTrendingUp } from 'react-icons/fi';
 import { LuCreditCard, LuPiggyBank, LuWallet } from 'react-icons/lu';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
-import useProfileStore from '../../../store(Zustand)/useProfileStore';
+import { useCategoryStore } from '../../../store/useCategoryStore';
+import useProfileStore from '../../../store/useProfileStore';
 import {
   buildStateCards,
   calculateCategoryDashboardTotals,
 } from '../utils/BudgetExpensesSaving';
-import { formatCurrency, formatTrendPercent } from '../utils/CurrencyTreading';
+import { formatCurrency, formatTrendPercent } from '../utils/CurrencyTrading';
 
 const CARD_ICONS: Record<
   string,

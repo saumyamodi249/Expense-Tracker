@@ -1,12 +1,12 @@
 import React from 'react';
 import { useUser } from '@clerk/react';
-import { useProfileStore } from '../../../store(Zustand)/useProfileStore';
+import { useProfileStore } from '../../../store/useProfileStore';
 import type { HeroBalanceInfoProps } from '../../../types/dashboardtypes';
-import { formatCurrency } from '../utils/CurrencyTreading';
+import { formatCurrency } from '../utils/CurrencyTrading';
 
 const BalanceInfo: React.FC<HeroBalanceInfoProps> = ({ savings }) => {
   const { user } = useUser();
-  const { account } = useProfileStore();
+  const account = useProfileStore((s) => s.account);
 
   const username =
     account.firstName ||
