@@ -95,29 +95,11 @@ export interface MethodCellProps {
   method: PaymentMethod;
 }
 
-export interface DateCellProps {
-  date: string;
-}
-
-export interface TimeCellProps {
-  time?: string;
-}
-
-export interface AmountCellProps {
-  amount: number;
-}
-
 export interface RowActionsCellProps {
   record: TransactionRow;
   onView?: (item: TransactionRow) => void;
   onEdit?: (item: TransactionRow) => void;
   onDelete: (item: TransactionRow) => void;
-}
-
-export interface PaginationNumberOfPagesProps {
-  currentPage: number;
-  pageSize: number;
-  total: number;
 }
 
 export interface PaginationNextOrPrevProps {

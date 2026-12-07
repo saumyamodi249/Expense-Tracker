@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useUser } from '@clerk/react';
-import Path from '../route/Path';
-import { MainLayout } from './layout/MainLayout';
-import { syncProfileUser } from '../store(Zustand)/useProfileStore';
-import { syncCategoryUser, useCategoryStore } from '../store(Zustand)/useCategoryStore';
+import Path from '../Route/Path';
+import { MainLayout } from './Layout/MainLayout';
+import { syncProfileUser } from '../store/useProfileStore';
+import { syncCategoryUser, useCategoryStore } from '../store/useCategoryStore';
 
 const Main: React.FC = () => {
   const { user } = useUser();

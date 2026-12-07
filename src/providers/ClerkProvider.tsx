@@ -4,7 +4,7 @@ import { dark } from '@clerk/themes';
 import {
   readStoredThemePreference,
   SYSTEM_THEME_QUERY,
-} from '../themeprovide/theme';
+} from '../themeProvider/theme';
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
