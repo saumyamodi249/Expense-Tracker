@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button } from 'antd';
 import { FiCheck } from 'react-icons/fi';
-import { ACCENT_PALETTE } from '../../../../themeprovide/theme';
+import { ACCENT_PALETTE } from '../../../../themeProvider/theme';
 import type { AccentColorValueProps } from '../../../../types/profiletypes';
 
 const AccentColorPalette: React.FC<AccentColorValueProps> = ({
