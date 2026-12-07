@@ -1,4 +1,5 @@
 import React from 'react';
+import { Button } from 'antd';
 import type { ThemePreferencesProps } from '../../../../types/profiletypes';
 import { THEME_OPTIONS } from '../../utils/profileCalculations';
 
@@ -44,11 +45,11 @@ const ThemeSelector: React.FC<ThemePreferencesProps> = ({
     {THEME_OPTIONS.map(({ id, label, previewBg, barBg }) => {
       const isSelected = value === id;
       return (
-        <button
+        <Button
           key={id}
-          type="button"
+          type="text"
           onClick={() => onChange(id)}
-          className={`flex w-full cursor-pointer flex-col gap-2 sm:gap-3 rounded-xl border p-2 sm:p-3 text-left transition-all ${
+          className={`flex h-auto w-full cursor-pointer flex-col items-stretch gap-2 sm:gap-3 rounded-xl border p-2 sm:p-3 text-left transition-all ${
             isSelected
               ? 'border-primary bg-modal-input shadow-xs ring-1 ring-primary/30'
               : 'border-border bg-transparent hover:border-font-secondary/50'
@@ -63,7 +64,7 @@ const ThemeSelector: React.FC<ThemePreferencesProps> = ({
               </div>
             )}
           </div>
-        </button>
+        </Button>
       );
     })}
   </div>

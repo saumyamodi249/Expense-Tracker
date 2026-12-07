@@ -16,6 +16,7 @@ import BannerCard from '../banner/BannerCard';
 const toFormValues = (account: AccountSettings): AccountFormValues => ({
   firstName: account.firstName || '',
   lastName: account.lastName || '',
+  username: account.username || '',
   email: account.email || '',
   age: account.age != null ? String(account.age) : '',
   dateOfBirth: account.dateOfBirth || '',

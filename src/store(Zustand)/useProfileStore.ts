@@ -60,6 +60,7 @@ const defaultAccount: AccountSettings = {
   firstName: "",
   lastName: "",
   fullName: "",
+  username: "",
   email: "",
   age: null,
   dateOfBirth: null,
@@ -90,6 +91,9 @@ export const useProfileStore = create<ProfileStore>()(
           if (data.lastName !== undefined) {
             updated.lastName = formatNameCase(updated.lastName);
           }
+          if (data.username !== undefined) {
+            updated.username = formatNameCase(updated.username);
+          }
           if (data.firstName !== undefined || data.lastName !== undefined) {
             updated.fullName = `${updated.firstName || ""} ${updated.lastName || ""}`.trim();
           }
@@ -108,7 +112,7 @@ export const useProfileStore = create<ProfileStore>()(
     }),
     {
       name: "expense-tracker-profile-settings",
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         account: state.account,
@@ -129,6 +133,7 @@ export const useProfileStore = create<ProfileStore>()(
             firstName: String(acc.firstName || ""),
             lastName: String(acc.lastName || ""),
             fullName: String(acc.fullName || ""),
+            username: String(acc.username || ""),
             email: String(acc.email || ""),
             age: typeof acc.age === "number" ? acc.age : null,
             dateOfBirth:
@@ -162,6 +167,7 @@ export const useProfileStore = create<ProfileStore>()(
             state.account.lastName = parts.slice(1).join(" ") || "";
           }
           state.account.currency = normalizeCurrency(state.account.currency);
+          state.account.username = formatNameCase(String(state.account.username || ""));
         }
         if (state?.appearance) {
           state.appearance.accent = normalizeAccent(state.appearance.accent);
@@ -176,6 +182,7 @@ export const syncProfileUser = (clerkUser: {
   firstName?: string | null;
   lastName?: string | null;
   fullName?: string | null;
+  username?: string | null;
   email?: string | null;
 }) => {
   const nextName = `expense-tracker-profile-settings-${clerkUser.id}`;
@@ -197,19 +204,24 @@ export const syncProfileUser = (clerkUser: {
   }
 
   const current = useProfileStore.getState().account;
+  const fullParts = clerkUser.fullName
+    ? clerkUser.fullName.trim().split(/\s+/)
+    : [];
+
   const firstName =
     current.firstName ||
     clerkUser.firstName ||
-    (clerkUser.fullName ? clerkUser.fullName.split(" ")[0] : "") ||
+    fullParts[0] ||
     "";
   const lastName =
     current.lastName ||
     clerkUser.lastName ||
-    (clerkUser.fullName ? clerkUser.fullName.split(" ").slice(1).join(" ") : "") ||
+    fullParts.slice(1).join(" ") ||
     "";
+  const username = current.username || clerkUser.username || "";
   const email = current.email || clerkUser.email || "";
 
-  useProfileStore.getState().updateAccount({ firstName, lastName, email });
+  useProfileStore.getState().updateAccount({ firstName, lastName, username, email });
 };
 
 export default useProfileStore;

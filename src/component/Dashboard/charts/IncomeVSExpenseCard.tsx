@@ -27,13 +27,14 @@ export const IncomeVSExpenseCard: React.FC<IncomeExpenseCardProps> = ({
           </div>
 
           <Segmented
-            size="small"
+            shape="round"
             value={view}
             onChange={(val) => setView(val as IncomeExpenseView)}
             options={[
               { label: 'Bar View', value: 'bar' },
               { label: 'Savings Trend', value: 'trend' },
             ]}
+            className="responsive-segmented border border-border bg-background font-semibold"
           />
         </div>
 
