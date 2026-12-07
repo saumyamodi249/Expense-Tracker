@@ -3,12 +3,13 @@ import type {
   TableHeaderOptions,
   TransactionRow,
 } from '../../../types/transactiontypes';
-import AmountCell from './cells/AmountCell';
+import {
+  formatCurrency,
+  formatDateYYYYMMDD,
+} from '../../Categories/utils/categoryCalculations';
 import CategoryCell from './cells/CategoryCell';
-import DateCell from './cells/DateCell';
 import MethodCell from './cells/MethodCell';
 import RowActionsCell from './cells/RowActionsCell';
-import TimeCell from './cells/TimeCell';
 import TitleCell from './cells/TitleCell';
 
 export function getTransactionTableColumns({
@@ -46,7 +47,11 @@ export function getTransactionTableColumns({
       key: 'date',
       responsive: ['sm'],
       className: 'whitespace-nowrap',
-      render: (date: string) => <DateCell date={date} />,
+      render: (date: string) => (
+        <div className="text-[11px] sm:text-xs lg:text-sm text-font-secondary tabular-nums whitespace-nowrap">
+          {formatDateYYYYMMDD(date)}
+        </div>
+      ),
     },
     {
       title: 'Time',
@@ -54,7 +59,11 @@ export function getTransactionTableColumns({
       key: 'time',
       responsive: ['md'],
       className: 'whitespace-nowrap',
-      render: (time?: string) => <TimeCell time={time} />,
+      render: (time?: string) => (
+        <div className="text-[11px] sm:text-xs lg:text-sm text-font-secondary tabular-nums whitespace-nowrap">
+          {time || '—'}
+        </div>
+      ),
     },
     {
       title: 'Amount',
@@ -62,7 +71,11 @@ export function getTransactionTableColumns({
       key: 'amount',
       align: 'right',
       className: 'whitespace-nowrap',
-      render: (amount: number) => <AmountCell amount={amount} />,
+      render: (amount: number) => (
+        <div className="text-[11px] sm:text-xs lg:text-base font-bold text-font tabular-nums whitespace-nowrap">
+          -{formatCurrency(amount)}
+        </div>
+      ),
     },
     {
       title: 'Actions',
