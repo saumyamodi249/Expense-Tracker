@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
-import useProfileStore from '../../../store(Zustand)/useProfileStore';
-import { setThemePreference } from '../../../themeprovide/theme';
+import { useShallow } from 'zustand/react/shallow';
+import { useCategoryStore } from '../../../store/useCategoryStore';
+import useProfileStore from '../../../store/useProfileStore';
+import { setThemePreference } from '../../../themeProvider/theme';
 import type {
   AccountFormValues,
   AccountSettings,
@@ -33,7 +34,16 @@ const ProfilePage: React.FC = () => {
     updateAccount,
     updateAppearance,
     setActiveTab,
-  } = useProfileStore();
+  } = useProfileStore(
+    useShallow((s) => ({
+      account: s.account,
+      appearance: s.appearance,
+      activeTab: s.activeTab,
+      updateAccount: s.updateAccount,
+      updateAppearance: s.updateAppearance,
+      setActiveTab: s.setActiveTab,
+    }))
+  );
   const convertAllAmounts = useCategoryStore((s) => s.convertAllAmounts);
 
   useEffect(() => {
@@ -66,7 +76,7 @@ const ProfilePage: React.FC = () => {
   };
 
   if (tab && tab !== 'account' && tab !== 'appearance') {
-    return <Navigate to={`/profile/${savedActiveTab}`} replace />;
+    return <Navigate to={`/Profile/${savedActiveTab}`} replace />;
   }
 
   return (

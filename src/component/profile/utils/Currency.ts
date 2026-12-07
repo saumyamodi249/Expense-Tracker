@@ -63,10 +63,24 @@ export function convertCurrency(
   return Math.round(converted * 100) / 100;
 }
 
+export function formatCurrency(
+  amount: number,
+  currencyCode = 'USD'
+): string {
+  const currency = normalizeCurrencyCode(currencyCode);
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
 export const Currency = {
   normalizeCurrencyCode,
   getCurrencySymbol,
   convertCurrency,
+  formatCurrency,
 };
 
 export default Currency;
