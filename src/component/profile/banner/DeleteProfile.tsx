@@ -1,27 +1,32 @@
 import React from 'react';
 import { Button, Modal } from 'antd';
-import { LuTrash2 } from 'react-icons/lu';
+import { LuPencil } from 'react-icons/lu';
+import { RxCross2 } from 'react-icons/rx';
 import { useDeleteProfile } from '../hooks/DeleteProfile';
+import ProfilePicturePreview from './ProfilePicturePreview';
 
 const DeleteProfile: React.FC = () => {
   const {
     avatarUrl,
+    initials,
     removeModalOpen,
-    openRemoveModal,
     closeRemoveModal,
     handleConfirmRemove,
+    handleEditProfile,
+    fileInputRef,
+    handleFileChange,
   } = useDeleteProfile();
 
   if (!avatarUrl) return null;
 
   return (
     <>
-      <Button
-        type="text"
-        aria-label="Remove picture"
-        icon={<LuTrash2 size={18} />}
-        onClick={openRemoveModal}
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-500/25 bg-red-500/10 text-red-500 transition-colors hover:bg-red-500/20"
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        onChange={handleFileChange}
+        className="hidden"
       />
 
       <Modal
@@ -29,38 +34,40 @@ const DeleteProfile: React.FC = () => {
         onCancel={closeRemoveModal}
         footer={null}
         centered
-        closable={false}
+        closable
+        closeIcon={<RxCross2 size={18} className="text-font-tertiary hover:text-font" />}
         width={400}
         className="theme-modal"
       >
         <div className="flex flex-col items-center text-center py-2">
-          <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mb-3">
-            <LuTrash2 size={22} />
+          <div className="mb-4">
+            <ProfilePicturePreview imageUrl={avatarUrl} initials={initials} />
           </div>
 
           <h3 className="text-base sm:text-lg font-bold text-font m-0">
-            Remove profile picture?
+            Manage profile picture
           </h3>
           <p className="text-xs text-font-secondary mt-1.5 mb-5">
-            Are you sure you want to remove your picture and revert to initials?
+           Remove your picture to go back to your initials, or edit your profile to change it.
           </p>
 
-          <div className="flex items-center justify-center gap-3 w-full">
+          <div className="grid grid-cols-2 gap-2.5 w-full">
             <Button
               type="primary"
               danger
               onClick={handleConfirmRemove}
-              className="flex-1 h-auto py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-on-brand bg-error hover:bg-error/90 active:scale-98 transition-all border-none shadow-sm"
+              className="h-auto py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-on-brand bg-error hover:bg-error/90 active:scale-98 transition-all border-none shadow-sm"
             >
               Yes, remove it
             </Button>
 
             <Button
-              type="default"
-              onClick={closeRemoveModal}
-              className="flex-1 h-auto py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-font bg-background-tertiary hover:bg-border active:scale-98 transition-all border border-border shadow-sm"
+              type="primary"
+              icon={<LuPencil size={14} />}
+              onClick={handleEditProfile}
+              className="h-auto py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-on-brand bg-primary hover:bg-primary-hover active:scale-98 transition-all border-none shadow-sm"
             >
-              No, keep it
+              Edit your profile
             </Button>
           </div>
         </div>

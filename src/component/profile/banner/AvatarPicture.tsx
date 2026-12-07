@@ -1,5 +1,7 @@
 import React from 'react';
-import { LuCamera } from 'react-icons/lu';
+import { Avatar } from 'antd';
+import { LuCamera, LuPencil } from 'react-icons/lu';
+import useProfileStore from '../../../store(Zustand)/useProfileStore';
 import { useAvatarPicture } from '../hooks/AvatarPicture';
 
 const AvatarPicture: React.FC = () => {
@@ -11,13 +13,10 @@ const AvatarPicture: React.FC = () => {
     openFilePicker,
     handleFileChange,
   } = useAvatarPicture();
+  const openRemoveModal = useProfileStore((s) => s.openRemoveModal);
 
   return (
-    <button
-      type="button"
-      onClick={openFilePicker}
-      className="relative flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center rounded-full border border-primary/50 bg-primary/15 text-xl font-extrabold text-primary"
-    >
+    <div className="relative h-16 w-16 shrink-0">
       <input
         ref={fileInputRef}
         type="file"
@@ -25,21 +24,21 @@ const AvatarPicture: React.FC = () => {
         onChange={handleFileChange}
         className="hidden"
       />
-      {avatarUrl ? (
-        <img
-          src={avatarUrl}
-          alt={name}
-          className="h-full w-full rounded-full object-cover"
-        />
-      ) : (
-        initials
-      )}
-      {!avatarUrl && (
-        <div className="pointer-events-none absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-border bg-modal-bg text-primary shadow-xs">
-          <LuCamera size={11} />
-        </div>
-      )}
-    </button>
+
+      <Avatar
+        size={64}
+        src={avatarUrl || undefined}
+        alt={name}
+        onClick={avatarUrl ? openRemoveModal : openFilePicker}
+        className="cursor-pointer border border-primary/50 bg-primary/15 text-xl font-extrabold text-primary select-none"
+      >
+        {initials}
+      </Avatar>
+
+      <div className="pointer-events-none absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-border bg-modal-bg text-primary shadow-xs">
+        {avatarUrl ? <LuPencil size={11} /> : <LuCamera size={11} />}
+      </div>
+    </div>
   );
 };
 
