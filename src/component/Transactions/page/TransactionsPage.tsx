@@ -1,7 +1,8 @@
 import React from 'react';
 import { message } from 'antd';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
-import { useTransactionStore } from '../../../store(Zustand)/useTransactionStore';
+import { useShallow } from 'zustand/react/shallow';
+import { useCategoryStore } from '../../../store/useCategoryStore';
+import { useTransactionStore } from '../../../store/useTransactionStore';
 import TransactionHeader from '../header/TransactionHeader';
 import DeleteTransactionModal from '../modals/DeleteTransactionModal';
 import TransactionFormModal from '../modals/TransactionFormModal';
@@ -25,7 +26,23 @@ export const TransactionsPage: React.FC = () => {
     closeFormModal,
     setReceiptTx,
     setDeletingTx,
-  } = useTransactionStore();
+  } = useTransactionStore(
+    useShallow((s) => ({
+      search: s.search,
+      filters: s.filters,
+      formOpen: s.formOpen,
+      editingTx: s.editingTx,
+      receiptTx: s.receiptTx,
+      deletingTx: s.deletingTx,
+      setSearch: s.setSearch,
+      setFilters: s.setFilters,
+      openAddModal: s.openAddModal,
+      openEditModal: s.openEditModal,
+      closeFormModal: s.closeFormModal,
+      setReceiptTx: s.setReceiptTx,
+      setDeletingTx: s.setDeletingTx,
+    }))
+  );
 
   const handleConfirmDelete = () => {
     if (!deletingTx) return;
