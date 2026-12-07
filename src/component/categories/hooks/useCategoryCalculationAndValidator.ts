@@ -1,5 +1,5 @@
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
-import useProfileStore from '../../../store(Zustand)/useProfileStore';
+import { useCategoryStore } from '../../../store/useCategoryStore';
+import useProfileStore from '../../../store/useProfileStore';
 import type { Category } from '../../../types/categorytypes';
 import {
   calcProgressPercent,

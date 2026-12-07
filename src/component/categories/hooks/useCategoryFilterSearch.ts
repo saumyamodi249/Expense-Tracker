@@ -1,4 +1,4 @@
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store/useCategoryStore';
 
 export function useCategoryFilterSearch() {
   const categories = useCategoryStore((state) => state.categories);
