@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import { Modal, Button, Input, Tabs, message, Divider } from 'antd';
 import { RxCross2 } from 'react-icons/rx';
 import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
+import useProfileStore from '../../../store(Zustand)/useProfileStore';
+import { getCurrencySymbol } from '../utils/categoryCalculations';
 import { IconPickerGrid } from './IconPickerGrid';
 import { ColorSwatchPicker } from './ColorSwatchPicker';
 import { DEFAULT_CATEGORY_COLOR } from '../constants/categoryConstants';
@@ -12,6 +14,8 @@ export const AddCategoryModal: React.FC = () => {
   const isAddModalOpen = useCategoryStore((state) => state.isAddModalOpen);
   const closeAddModal = useCategoryStore((state) => state.closeAddModal);
   const addCategory = useCategoryStore((state) => state.addCategory);
+  useProfileStore((state) => state.account.currency);
+  const symbol = getCurrencySymbol();
 
   const [activeTab, setActiveTab] = useState<'default' | 'custom'>('default');
   const [name, setName] = useState('');
@@ -131,7 +135,7 @@ export const AddCategoryModal: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-2 sm:gap-2.5 items-start">
             <div className="flex flex-col gap-1">
-              <label className="text-[11px] sm:text-xs font-semibold text-font">Monthly Limit ($)</label>
+              <label className="text-[11px] sm:text-xs font-semibold text-font">Monthly Limit ({symbol})</label>
               <Input
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
@@ -142,7 +146,7 @@ export const AddCategoryModal: React.FC = () => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-[11px] sm:text-xs font-semibold text-font">Initial Spent ($)</label>
+              <label className="text-[11px] sm:text-xs font-semibold text-font">Initial Spent ({symbol})</label>
               <Input
                 value={initialSpent}
                 onChange={(e) => setInitialSpent(e.target.value)}

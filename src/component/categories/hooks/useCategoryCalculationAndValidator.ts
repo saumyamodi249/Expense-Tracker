@@ -1,4 +1,5 @@
 import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
+import useProfileStore from '../../../store(Zustand)/useProfileStore';
 import type { Category } from '../../../types/categorytypes';
 import {
   calcProgressPercent,
@@ -10,6 +11,8 @@ import {
 } from '../utils/categoryCalculations';
 
 export function useCategoryStats(category?: Category) {
+  useProfileStore((state) => state.account.currency);
+
   if (!category) {
     return {
       progressPercent: 0,

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Input, Button, message } from 'antd';
+import useProfileStore from '../../../store(Zustand)/useProfileStore';
 import type { Category } from '../../../types/categorytypes';
+import { getCurrencySymbol } from '../utils/categoryCalculations';
 import { validateAmount } from '../utils/categoryValidators';
 
 interface AmoutNoteProps {
@@ -20,6 +22,8 @@ export const AmoutNote: React.FC<AmoutNoteProps> = ({
   const [amount, setAmount] = useState('');
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
+  useProfileStore((state) => state.account.currency);
+  const symbol = getCurrencySymbol();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,7 +55,7 @@ export const AmoutNote: React.FC<AmoutNoteProps> = ({
 
       <div className="flex flex-col gap-2">
         <label className="text-[13px] font-semibold text-font">
-          Amount ($)
+          Amount ({symbol})
         </label>
         <Input
           required

@@ -12,6 +12,7 @@ const BalanceInfo: React.FC<HeroBalanceInfoProps> = ({ savings }) => {
     account.firstName ||
     account.fullName?.split(' ')[0] ||
     user?.firstName ||
+    account.username ||
     user?.username ||
     'there';
 

@@ -57,21 +57,8 @@ export function getInitials(
   const f = firstName?.trim();
   const l = lastName?.trim();
 
-  if (f && l) {
-    return (f[0] + l[0]).toUpperCase();
-  }
-  if (f) {
-    if (lastName === undefined) {
-      const parts = f.split(/\s+/).filter(Boolean);
-      if (parts.length > 1) {
-        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-      }
-    }
-    return f[0].toUpperCase();
-  }
-  if (l) {
-    return l[0].toUpperCase();
-  }
+  if (f) return f[0].toUpperCase();
+  if (l) return l[0].toUpperCase();
   return 'U';
 }
 
@@ -123,6 +110,13 @@ export function formatNameCase(value: string): string {
     .join(' ');
 }
 
+export const EMAIL_REGEX =
+  /^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
+
+export function isValidEmail(email: string): boolean {
+  return EMAIL_REGEX.test(email.trim());
+}
+
 export function calcProfileCompleteness(
   values: Pick<
     AccountFormValues,
@@ -132,7 +126,7 @@ export function calcProfileCompleteness(
   const items = [
     { label: 'First name', done: Boolean(values.firstName.trim()) },
     { label: 'Last name', done: Boolean(values.lastName.trim()) },
-    { label: 'Email address', done: /\S+@\S+\.\S+/.test(values.email) },
+    { label: 'Email address', done: isValidEmail(values.email) },
     { label: 'Age', done: Boolean(values.age) },
     { label: 'Date of birth', done: Boolean(values.dateOfBirth) },
   ];
