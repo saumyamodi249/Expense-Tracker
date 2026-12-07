@@ -1,10 +1,13 @@
 import React from 'react';
-import DashboardNav from './DashboardNav';
 
 export const DashboardHeader: React.FC = () => {
   return (
     <div className="flex flex-col gap-0.5 sm:gap-1 w-full">
-      <DashboardNav />
+      <div className="flex items-center gap-1.5 text-xs text-font-tertiary">
+        <div className="cursor-default">Home</div>
+        <div>›</div>
+        <div className="text-font font-medium">Dashboard</div>
+      </div>
 
       <div className="pt-0.5">
         <h1 className="text-lg sm:text-2xl lg:text-3xl font-bold text-font m-0 tracking-tight">
