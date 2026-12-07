@@ -2,7 +2,7 @@ import React from 'react';
 import { Button, Modal } from 'antd';
 import { FiAlertTriangle } from 'react-icons/fi';
 import type { DeleteTransactionModalProps } from '../../../types/transactiontypes';
-import { formatCurrency } from '../../categories/utils/categoryCalculations';
+import { formatCurrency } from '../../Categories/utils/categoryCalculations';
 
 export const DeleteTransactionModal: React.FC<DeleteTransactionModalProps> = ({
   transaction,
