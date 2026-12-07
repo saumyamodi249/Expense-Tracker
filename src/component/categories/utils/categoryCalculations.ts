@@ -1,6 +1,6 @@
-// src/component/categories/utils/categoryCalculations.ts
-import useProfileStore from '../../../store(Zustand)/useProfileStore';
-import Currency from '../../profile/utils/Currency';
+// src/component/Categories/utils/categoryCalculations.ts
+import useProfileStore from '../../../store/useProfileStore';
+import Currency from '../../Profile/utils/Currency';
 
 export function getCurrencySymbol(): string {
   try {
@@ -10,12 +10,11 @@ export function getCurrencySymbol(): string {
   }
 }
 
-export function formatCurrency(val: number, symbol?: string): string {
-  const sym = symbol ?? getCurrencySymbol();
-  return `${sym}${Math.abs(val).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+export function formatCurrency(val: number): string {
+  return Currency.formatCurrency(
+    Math.abs(val),
+    useProfileStore.getState().account?.currency
+  );
 }
 
 export function formatDateYYYYMMDD(raw?: string): string {
