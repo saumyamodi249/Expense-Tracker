@@ -1,8 +1,8 @@
 import React from 'react';
 import { Button, Card } from 'antd';
 import { FiShoppingBag } from 'react-icons/fi';
-import { CategoryProgressBar } from '../../../categories/card/CategoryProgressBar';
-import { getCategoryIconElement } from '../../../categories/constants/categoryConstants';
+import { CategoryProgressBar } from '../../../Categories/card/CategoryProgressBar';
+import { getCategoryIconElement } from '../../../Categories/constants/categoryConstants';
 import { useDashboardPreview } from '../../hooks/DashboardPreview';
 
 const DashboardPreview: React.FC = () => {
