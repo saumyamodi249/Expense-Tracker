@@ -1,8 +1,8 @@
 // src/providers/AntdConfigProvider.tsx
-import React, { useSyncExternalStore } from "react";
+import React, { useLayoutEffect, useSyncExternalStore } from "react";
 import { StyleProvider } from "@ant-design/cssinjs";
 import { ConfigProvider, App as AntdApp, theme as antdTheme } from "antd";
-import { readStoredThemePreference, applyAccentColor, getAntdThemeConfig, DEFAULT_ACCENT } from "../themeprovide/theme";
+import { readStoredThemePreference, applyAccentColor, applyThemePreference, getAntdThemeConfig, DEFAULT_ACCENT } from "../themeprovide/theme";
 import useProfileStore from "../store(Zustand)/useProfileStore";
 
 type ColorScheme = "light" | "dark";
@@ -45,6 +45,10 @@ interface AntdConfigProviderProps {
 export const AntdConfigProvider: React.FC<AntdConfigProviderProps> = ({
   children,
 }) => {
+  useLayoutEffect(() => {
+    applyThemePreference(readStoredThemePreference());
+  }, []);
+
   const colorScheme = useSyncExternalStore(
     subscribeToColorScheme,
     getColorScheme,
