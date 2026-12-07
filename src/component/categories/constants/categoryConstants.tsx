@@ -1,4 +1,4 @@
-// src/component/categories/constants/categoryConstants.tsx
+// src/component/Categories/constants/categoryConstants.tsx
 import React from 'react';
 import {
   FiShoppingBag,

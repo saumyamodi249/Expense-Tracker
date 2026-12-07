@@ -1,10 +1,10 @@
 import React from 'react';
 import { useCategoryFilterSearch } from '../hooks/useCategoryFilterSearch';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store/useCategoryStore';
 import { Categorydescription } from '../header/Categorydescription';
 import { CategorySection } from '../card/CategorySection';
 import { CategoryCard } from '../card/CategoryCard';
-import { AddCategoryModal } from '../categorybutton/AddCategoryModal';
+import { AddCategoryModal } from '../CategoryButton/AddCategoryModal';
 import { CategorySlider } from '../slider/CategorySlider';
 
 export const CategoriesPage: React.FC = () => {
