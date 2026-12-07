@@ -1,4 +1,5 @@
 import React from 'react';
+import { Button } from 'antd';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { BiCategoryAlt } from 'react-icons/bi';
 import { CgProfile } from 'react-icons/cg';
@@ -39,11 +40,11 @@ export const Bottom: React.FC = () => {
       {BOTTOM_NAV_ITEMS.map(({ route, label, path, icon: Icon }) => {
         const active = isActive(route);
         return (
-          <button
+          <Button
             key={route}
-            type="button"
+            type="text"
             onClick={() => navigate(path)}
-            className={`relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 bg-transparent border-none border-t-2 cursor-pointer transition-colors ${
+            className={`relative flex h-auto flex-col items-center justify-center gap-1 rounded-none bg-transparent py-2.5 px-1 border-none border-t-2 cursor-pointer transition-colors ${
               active
                 ? 'border-t-primary text-primary font-semibold'
                 : 'border-t-transparent text-font-secondary hover:text-font font-medium'
@@ -58,7 +59,7 @@ export const Bottom: React.FC = () => {
             <div className="text-[11px] leading-tight truncate max-w-full">
               {label}
             </div>
-          </button>
+          </Button>
         );
       })}
     </nav>

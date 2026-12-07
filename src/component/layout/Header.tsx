@@ -1,14 +1,15 @@
 // src/component/layout/Header.tsx
 import React, { useMemo, useState } from 'react';
-import { Avatar, Input, Space, Tooltip } from 'antd';
-import { FiSearch } from 'react-icons/fi';
+import { Avatar, Button, Dropdown, Input, Tooltip } from 'antd';
+import { FiCheck, FiChevronDown, FiSearch } from 'react-icons/fi';
 import { useUser } from '@clerk/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeSwitcher from '../../themeprovide/ThemeSwitcher';
 import useProfileStore from '../../store(Zustand)/useProfileStore';
 import { useCategoryStore } from '../../store(Zustand)/useCategoryStore';
 import { formatCurrency } from '../Dashboard/utils/CurrencyTreading';
-import { getInitials } from '../profile/utils/profileCalculations';
+import Currency from '../profile/utils/Currency';
+import { CURRENCY_OPTIONS, getInitials } from '../profile/utils/profileCalculations';
 
 export const Header: React.FC = () => {
   const [searchValue, setSearchValue] = useState('');
@@ -17,15 +18,32 @@ export const Header: React.FC = () => {
   const transactions = useCategoryStore((state) => state.transactions);
   const setSearchQuery = useCategoryStore((state) => state.setSearchQuery);
   const openDrawer = useCategoryStore((state) => state.openDrawer);
+  const convertAllAmounts = useCategoryStore((state) => state.convertAllAmounts);
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const { account } = useProfileStore();
+  const { account, updateAccount } = useProfileStore();
   const { user } = useUser();
+
+  const activeCurrency = Currency.normalizeCurrencyCode(account.currency);
+  const currencySymbol = Currency.getCurrencySymbol(activeCurrency);
+
+  const [currencyOpen, setCurrencyOpen] = useState(false);
+
+  const handleCurrencySelect = (key: string) => {
+    const nextCurrency = Currency.normalizeCurrencyCode(key);
+    setCurrencyOpen(false);
+    if (nextCurrency === activeCurrency) return;
+    convertAllAmounts(activeCurrency, nextCurrency);
+    updateAccount({ currency: nextCurrency });
+  };
 
   const userFirst = account.firstName || user?.firstName || (account.fullName ? account.fullName.split(' ')[0] : user?.fullName ? user.fullName.split(' ')[0] : '');
   const userLast = account.lastName || user?.lastName || (account.fullName ? account.fullName.split(' ').slice(1).join(' ') : user?.fullName ? user.fullName.split(' ').slice(1).join(' ') : '');
-  const initial = getInitials(userFirst, userLast);
+  const displayUsername = (account.username || user?.username || '').trim();
+  const initial = displayUsername
+    ? getInitials(displayUsername)
+    : getInitials(userFirst, userLast);
 
   const trimmed = searchValue.trim().toLowerCase();
   const showGlobalResults = dropdownOpen && trimmed.length > 0;
@@ -246,8 +264,47 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Right Action Icons: Theme Switcher (Light/Dark/System) + Avatar */}
-      <Space size={10} align="center" className="shrink-0">
+      {/* Right Action Icons: Currency Switcher + Theme Switcher + Avatar */}
+      <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 shrink-0">
+        <Dropdown
+          trigger={['click']}
+          placement="bottomRight"
+          open={currencyOpen}
+          onOpenChange={setCurrencyOpen}
+          popupRender={() => (
+            <div className="min-w-[112px] sm:min-w-[132px] lg:min-w-[148px] rounded-xl sm:rounded-2xl border border-border bg-modal-bg p-1 sm:p-1.5 shadow-xl flex flex-col gap-0.5 sm:gap-1">
+              {CURRENCY_OPTIONS.map((opt) => {
+                const isSelected = opt.value === activeCurrency;
+                return (
+                  <Button
+                    key={opt.value}
+                    type="text"
+                    onClick={() => handleCurrencySelect(opt.value)}
+                    className={`flex h-7 sm:h-8 lg:h-9 w-full items-center justify-between gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl px-2.5 sm:px-3 text-[11px] sm:text-xs lg:text-sm font-medium border-none shadow-none ${
+                      isSelected
+                        ? 'bg-primary text-on-brand font-semibold hover:bg-primary-hover hover:text-on-brand'
+                        : 'bg-transparent text-font hover:bg-background-secondary hover:text-font'
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    {isSelected && <FiCheck className="shrink-0 text-xs sm:text-sm" />}
+                  </Button>
+                );
+              })}
+            </div>
+          )}
+        >
+          <Button
+            type="default"
+            aria-label="Change currency"
+            className="inline-flex h-8 w-8 sm:h-9 sm:w-auto lg:h-10 min-w-0 items-center justify-center gap-1 rounded-full border border-border bg-transparent px-0 sm:px-2.5 lg:px-3.5 text-xs sm:text-sm font-semibold text-font hover:bg-background-secondary shadow-none"
+          >
+            <span className="leading-none">{currencySymbol}</span>
+            <span className="hidden sm:inline leading-none">{activeCurrency}</span>
+            <FiChevronDown className="hidden lg:inline text-font-secondary text-xs" />
+          </Button>
+        </Dropdown>
+
         <ThemeSwitcher />
 
         {/* Profile Avatar */}
@@ -256,12 +313,12 @@ export const Header: React.FC = () => {
             size={36}
             src={account.avatarUrl || undefined}
             onClick={() => navigate('/profile')}
-            className="theme-avatar shrink-0 select-none cursor-pointer"
+            className="theme-avatar h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 shrink-0 select-none cursor-pointer"
           >
             {initial}
           </Avatar>
         </Tooltip>
-      </Space>
+      </div>
     </header>
   );
 };
