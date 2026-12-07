@@ -1,9 +1,11 @@
 import React from 'react';
 import { Button, Divider, Modal } from 'antd';
 import type { TransactionReceiptModalProps } from '../../../types/transactiontypes';
-import { formatCurrency } from '../../categories/utils/categoryCalculations';
+import {
+  formatCurrency,
+  formatDateYYYYMMDD,
+} from '../../Categories/utils/categoryCalculations';
 import CategoryCell from '../table/cells/CategoryCell';
-import DateCell from '../table/cells/DateCell';
 import MethodCell from '../table/cells/MethodCell';
 
 export const TransactionReceiptModal: React.FC<
@@ -48,7 +50,9 @@ export const TransactionReceiptModal: React.FC<
 
             <div className="flex items-center justify-between gap-4">
               <div className="text-font-secondary">Date</div>
-              <DateCell date={transaction.date} />
+              <div className="text-[11px] sm:text-xs lg:text-sm text-font-secondary tabular-nums whitespace-nowrap">
+                {formatDateYYYYMMDD(transaction.date)}
+              </div>
             </div>
           </div>
 
