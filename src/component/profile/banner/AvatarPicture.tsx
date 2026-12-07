@@ -1,7 +1,7 @@
 import React from 'react';
 import { Avatar } from 'antd';
 import { LuCamera, LuPencil } from 'react-icons/lu';
-import useProfileStore from '../../../store(Zustand)/useProfileStore';
+import useProfileStore from '../../../store/useProfileStore';
 import { useAvatarPicture } from '../hooks/AvatarPicture';
 
 const AvatarPicture: React.FC = () => {

@@ -1,9 +1,18 @@
 import React from 'react';
 import { LuBadgeCheck } from 'react-icons/lu';
-import { useVerification } from '../hooks/Verification';
+import useProfileStore from '../../../store/useProfileStore';
+import { calcProfileCompleteness } from '../utils/profileCalculations';
 
 const Verification: React.FC = () => {
-  const { isVerified } = useVerification();
+  const account = useProfileStore((s) => s.account);
+  const isVerified =
+    calcProfileCompleteness({
+      firstName: account.firstName || '',
+      lastName: account.lastName || '',
+      email: account.email || '',
+      age: account.age != null ? String(account.age) : '',
+      dateOfBirth: account.dateOfBirth || '',
+    }).percent === 100;
 
   if (!isVerified) return null;
 
