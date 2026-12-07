@@ -2,9 +2,9 @@ import React from 'react';
 import { Card, Empty } from 'antd';
 import { FiTrendingDown } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store/useCategoryStore';
 import type { TransactionItem } from '../../../types/categorytypes';
-import { formatCurrency } from '../utils/CurrencyTreading';
+import { formatCurrency } from '../utils/CurrencyTrading';
 
 interface RecentTransactionsCardProps {
   transactions?: TransactionItem[];

@@ -12,7 +12,7 @@ import type {
   ChartTooltipProps,
   MonthlyOverviewChartProps,
 } from '../../../types/dashboardtypes';
-import { formatCurrency } from '../utils/CurrencyTreading';
+import { formatCurrency } from '../utils/CurrencyTrading';
 
 const WeeklyTooltip: React.FC<ChartTooltipProps> = ({
   active,
