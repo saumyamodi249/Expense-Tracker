@@ -117,7 +117,7 @@ export const ThemeSwitcher = () => {
         initial={false}
         whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
-        className="inline-flex w-10 h-10 shrink-0 items-center justify-center rounded-full border border-border bg-transparent cursor-pointer text-inherit p-0 outline-none focus-visible:outline-none"
+        className="inline-flex w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 shrink-0 items-center justify-center rounded-full border border-border bg-transparent cursor-pointer text-inherit p-0 outline-none focus-visible:outline-none"
       >
         <svg
           aria-hidden="true"

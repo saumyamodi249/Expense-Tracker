@@ -120,18 +120,22 @@ input::placeholder, textarea::placeholder, .ant-input::placeholder, .ant-picker-
 .compact-modal .ant-modal-content { padding: 16px; }
 .compact-modal .ant-modal-body { padding: 0; }
 .compact-modal-scroll .ant-modal-content { max-height: 88vh; overflow-y: auto; }
+.responsive-segmented.ant-segmented { padding: 3px; }
+.responsive-segmented .ant-segmented-item-label { min-height: 26px; line-height: 26px; padding: 0 10px; font-size: 11px; }
 
 @media (min-width: 640px) {
   .compact-card .ant-card-body { padding: 16px; }
   .compact-filter-bar .ant-card-body { padding: 12px; }
   .compact-category-card .ant-card-body { padding: 16px; gap: 12px; }
   .compact-modal .ant-modal-content { padding: 20px; }
+  .responsive-segmented .ant-segmented-item-label { min-height: 30px; line-height: 30px; padding: 0 14px; font-size: 12px; }
 }
 
 @media (min-width: 1024px) {
   .compact-card .ant-card-body { padding: 24px; }
   .compact-filter-bar .ant-card-body { padding: 16px; }
   .compact-category-card .ant-card-body { padding: 22px; gap: 16px; }
+  .responsive-segmented .ant-segmented-item-label { min-height: 34px; line-height: 34px; padding: 0 16px; font-size: 13px; }
 }
 
 @media (max-width: 1023px) {
@@ -146,4 +150,27 @@ input::placeholder, textarea::placeholder, .ant-input::placeholder, .ant-picker-
   .transactions-table .ant-table-thead>tr>th, .transactions-table .ant-table-tbody>tr>td { padding: 8px 4px; font-size: 10px; }
   .responsive-range-picker { max-width: calc(100vw - 1rem); }
   .responsive-range-picker .ant-picker-panel:nth-child(2) { display: none; }
+}
+
+.cl-formButtonPrimary,
+.cl-formButtonPrimary:hover,
+.cl-formButtonPrimary:active,
+.cl-formButtonPrimary:focus {
+  background-color: #2d3139 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+:root[data-color-scheme="dark"] .cl-formButtonPrimary,
+:root[data-color-scheme="dark"] .cl-formButtonPrimary:hover,
+:root[data-color-scheme="dark"] .cl-formButtonPrimary:active,
+:root[data-color-scheme="dark"] .cl-formButtonPrimary:focus {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
 }
