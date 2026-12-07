@@ -1,4 +1,4 @@
-// src/features/categories/components/grid/CategoryCardHeader.tsx
+// src/features/Categories/components/grid/CategoryCardHeader.tsx
 import React from 'react';
 import { getCategoryIconElement, normalizeCategoryColor } from '../constants/categoryConstants';
 

@@ -1,4 +1,4 @@
-// src/features/categories/components/grid/CategorySection.tsx
+// src/features/Categories/components/grid/CategorySection.tsx
 import React from 'react';
 
 interface CategorySectionProps {
