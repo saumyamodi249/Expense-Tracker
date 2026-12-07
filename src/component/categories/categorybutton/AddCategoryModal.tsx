@@ -1,9 +1,9 @@
-// src/features/categories/components/modals/AddCategoryModal.tsx
+// src/features/Categories/components/modals/AddCategoryModal.tsx
 import React, { useState } from 'react';
 import { Modal, Button, Input, Tabs, message, Divider } from 'antd';
 import { RxCross2 } from 'react-icons/rx';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
-import useProfileStore from '../../../store(Zustand)/useProfileStore';
+import { useCategoryStore } from '../../../store/useCategoryStore';
+import useProfileStore from '../../../store/useProfileStore';
 import { getCurrencySymbol } from '../utils/categoryCalculations';
 import { IconPickerGrid } from './IconPickerGrid';
 import { ColorSwatchPicker } from './ColorSwatchPicker';
