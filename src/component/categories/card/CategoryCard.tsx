@@ -1,4 +1,4 @@
-// src/component/categories/card/CategoryCard.tsx
+// src/component/Categories/card/CategoryCard.tsx
 import React from 'react';
 import { Card } from 'antd';
 import type { Category } from '../../../types/categorytypes';

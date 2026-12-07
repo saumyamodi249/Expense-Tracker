@@ -1,4 +1,4 @@
-// src/features/categories/components/grid/CategoryProgressBar.tsx
+// src/features/Categories/components/grid/CategoryProgressBar.tsx
 import React from 'react';
 import { Progress } from 'antd';
 import type { GetProp, ProgressProps } from 'antd';

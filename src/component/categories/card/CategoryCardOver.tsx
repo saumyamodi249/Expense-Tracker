@@ -1,4 +1,4 @@
-// src/component/categories/card/CategoryCardOver.tsx
+// src/component/Categories/card/CategoryCardOver.tsx
 import React from 'react';
 import type { Category } from '../../../types/categorytypes';
 import { useCategoryStats } from '../hooks/useCategoryCalculationAndValidator';
