@@ -1,4 +1,4 @@
-import { normalizeCategoryColor } from '../../categories/constants/categoryConstants';
+import { normalizeCategoryColor } from '../../Categories/constants/categoryConstants';
 import type { Category } from '../../../types/categorytypes';
 import type { CategoryExpenseSlice } from '../../../types/dashboardtypes';
 

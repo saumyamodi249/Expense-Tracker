@@ -1,5 +1,5 @@
 import { message } from 'antd';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../store/useCategoryStore';
 import type { Category, TransactionItem } from '../../../types/categorytypes';
 import type { Expense } from '../../../types/dashboardtypes';
 
