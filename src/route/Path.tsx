@@ -5,8 +5,6 @@ import CategoriesPage from '../component/categories/page/CategoriesPage';
 import ProfilePage from '../component/profile/page/ProfilePage';
 import TransactionsPage from '../component/Transactions/page/TransactionsPage';
 import DashboardPage from '../component/Dashboard/page/DashboardPage';
-import SignInPage from '../auth/SignIn';
-import SignUpPage from '../auth/SignUp';
 import useProfileStore from '../store(Zustand)/useProfileStore';
 
 const ProfileRedirect: React.FC = () => {
@@ -23,8 +21,8 @@ export const Path: React.FC = () => {
       <Route path="/profile/:tab" element={<ProfilePage />} />
       <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="/transactions" element={<TransactionsPage />} />
-      <Route path="/signin" element={<SignInPage />} />
-      <Route path="/signup" element={<SignUpPage />} />
+      <Route path="/signin/*" element={<Navigate to="/categories" replace />} />
+      <Route path="/signup/*" element={<Navigate to="/categories" replace />} />
       <Route path="*" element={<Navigate to="/categories" replace />} />
     </Routes>
   );

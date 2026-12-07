@@ -8,6 +8,7 @@ export interface AccountSettings {
   firstName: string;
   lastName: string;
   fullName?: string;
+  username: string;
   email: string;
   age?: number | null;
   dateOfBirth?: string | null;
@@ -24,6 +25,7 @@ export interface AppearanceSettings {
 export interface AccountFormValues {
   firstName: string;
   lastName: string;
+  username: string;
   email: string;
   age: string;
   dateOfBirth: string;
@@ -81,4 +83,9 @@ export interface ThemePreferencesProps {
 export interface AccentColorValueProps {
   value: string;
   onChange: (accent: string) => void;
+}
+
+export interface ProfilePicturePreviewProps {
+  imageUrl?: string | null;
+  initials: string;
 }
