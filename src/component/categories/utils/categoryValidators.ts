@@ -1,4 +1,4 @@
-// src/features/categories/utils/categoryValidators.ts
+// src/features/Categories/utils/categoryValidators.ts
 
 export function validateCategoryName(name: string): { valid: boolean; error?: string } {
   const trimmed = name.trim();
