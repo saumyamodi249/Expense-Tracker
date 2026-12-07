@@ -1,13 +1,14 @@
 import { App } from 'antd';
 import useProfileStore from '../../../store(Zustand)/useProfileStore';
+import { useAvatarPicture } from './AvatarPicture';
 
 export function useDeleteProfile() {
   const { message } = App.useApp();
   const avatarUrl = useProfileStore((s) => s.account.avatarUrl);
   const updateAccount = useProfileStore((s) => s.updateAccount);
   const removeModalOpen = useProfileStore((s) => s.removeModalOpen);
-  const openRemoveModal = useProfileStore((s) => s.openRemoveModal);
   const closeRemoveModal = useProfileStore((s) => s.closeRemoveModal);
+  const { initials, fileInputRef, openFilePicker, handleFileChange } = useAvatarPicture();
 
   const handleConfirmRemove = () => {
     updateAccount({ avatarUrl: null });
@@ -15,11 +16,19 @@ export function useDeleteProfile() {
     message.success('Profile picture removed');
   };
 
+  const handleEditProfile = () => {
+    closeRemoveModal();
+    openFilePicker();
+  };
+
   return {
     avatarUrl,
+    initials,
     removeModalOpen,
-    openRemoveModal,
     closeRemoveModal,
     handleConfirmRemove,
+    handleEditProfile,
+    fileInputRef,
+    handleFileChange,
   };
 }

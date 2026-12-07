@@ -8,13 +8,18 @@ const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
 export function useAvatarPicture() {
   const { message } = App.useApp();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { firstName, lastName, avatarUrl } = useProfileStore((s) => s.account);
+  const { firstName, lastName, username, avatarUrl } = useProfileStore((s) => s.account);
   const updateAccount = useProfileStore((s) => s.updateAccount);
 
   const initials =
-    `${firstName.trim().charAt(0)}${lastName.trim().charAt(0)}`.toUpperCase() ||
+    (username || '').trim().charAt(0).toUpperCase() ||
+    (firstName || '').trim().charAt(0).toUpperCase() ||
+    (lastName || '').trim().charAt(0).toUpperCase() ||
     'U';
-  const name = `${firstName} ${lastName}`.trim() || 'User';
+  const name =
+    (username || '').trim() ||
+    `${firstName || ''} ${lastName || ''}`.trim() ||
+    'User';
 
   const openFilePicker = () => {
     fileInputRef.current?.click();
