@@ -6,7 +6,7 @@ import type {
   CreateCategoryDTO,
   LogTransactionDTO,
 } from '../types/categorytypes';
-import Currency from '../component/profile/utils/Currency';
+import Currency from '../component/Profile/utils/Currency';
 
 interface CategoryState {
   categories: Category[];

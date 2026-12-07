@@ -5,7 +5,9 @@ import type {
   AppearanceSettings,
   ProfileTabKey,
 } from "../types/profiletypes";
-import { formatNameCase } from "../component/profile/utils/profileCalculations";
+import { formatNameCase } from "../component/Profile/utils/profileCalculations";
+import Currency from "../component/Profile/utils/Currency";
+import { ACCENT_PALETTE } from "../themeProvider/theme";
 
 interface ProfileStore {
   account: AccountSettings;
@@ -20,39 +22,13 @@ interface ProfileStore {
   closeRemoveModal: () => void;
 }
 
-const VALID_ACCENTS = [
-  "charcoal",
-  "blue",
-  "indigo",
-  "purple",
-  "rose",
-  "crimson",
-  "orange",
-  "amber",
-  "teal",
-  "green",
-];
-
-const LEGACY_CURRENCY_MAP: Record<string, string> = {
-  "USD ($)": "USD",
-  "INR (₹)": "INR",
-  "EUR (€)": "EUR",
-  "GBP (£)": "GBP",
-};
-
-const normalizeCurrency = (value: unknown): string => {
-  const str = typeof value === "string" ? value.trim() : "";
-  if (LEGACY_CURRENCY_MAP[str]) return LEGACY_CURRENCY_MAP[str];
-  if (str === "USD" || str === "INR" || str === "EUR" || str === "GBP") {
-    return str;
-  }
-  return "USD";
-};
+const normalizeCurrency = (value: unknown): string =>
+  Currency.normalizeCurrencyCode(typeof value === "string" ? value : "");
 
 const normalizeAccent = (value: unknown): string => {
   const raw = typeof value === "string" ? value.trim().toLowerCase() : "";
   if (/^#[0-9a-f]{6}$/i.test(raw)) return raw;
-  if (VALID_ACCENTS.includes(raw)) return raw;
+  if (ACCENT_PALETTE.some((item) => item.id === raw)) return raw;
   return "charcoal";
 };
 
