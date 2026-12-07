@@ -1,4 +1,4 @@
-// src/themeprovide/theme.ts
+// src/themeProvider/theme.ts
 export type ThemePreference = "light" | "dark" | "system";
 
 export const THEME_STORAGE_KEY = "hexacoder-theme";
