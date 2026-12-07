@@ -1,6 +1,6 @@
 import React from 'react';
 import type { CategoryCellProps } from '../../../../types/transactiontypes';
-import { useCategoryStore } from '../../../../store(Zustand)/useCategoryStore';
+import { useCategoryStore } from '../../../../store/useCategoryStore';
 
 export const CategoryCell: React.FC<CategoryCellProps> = ({ categoryId }) => {
   const categories = useCategoryStore((s) => s.categories);
