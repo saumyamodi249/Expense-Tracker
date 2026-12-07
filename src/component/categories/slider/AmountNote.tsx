@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Input, Button, message } from 'antd';
-import useProfileStore from '../../../store(Zustand)/useProfileStore';
+import useProfileStore from '../../../store/useProfileStore';
 import type { Category } from '../../../types/categorytypes';
 import { getCurrencySymbol } from '../utils/categoryCalculations';
 import { validateAmount } from '../utils/categoryValidators';

@@ -5,7 +5,7 @@ import { FiTrash2 } from 'react-icons/fi';
 import { useCategorySlider } from '../hooks/useCategorySlider';
 import { getCategoryIconElement, normalizeCategoryColor } from '../constants/categoryConstants';
 import { CategoriesSliderCard } from './CategoriesSliderCard';
-import { AmoutNote } from './AmoutNote';
+import { AmoutNote } from './AmountNote';
 import { CategoryTransactionList } from './CategoryTransactionList';
 import { EditBudgetLimit } from './EditBudgetLimit';
 
