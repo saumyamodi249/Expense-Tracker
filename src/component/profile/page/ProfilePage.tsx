@@ -2,7 +2,6 @@ import React, { useEffect, useMemo } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
 import useProfileStore from '../../../store(Zustand)/useProfileStore';
-import Currency from '../utils/Currency';
 import { applyAccentColor, setThemePreference } from '../../../themeprovide/theme';
 import type {
   AccountFormValues,
@@ -30,13 +29,17 @@ const ProfilePage: React.FC = () => {
 
   const account = useProfileStore((s) => s.account);
   const appearance = useProfileStore((s) => s.appearance);
+  const savedActiveTab = useProfileStore((s) => s.activeTab);
   const updateAccount = useProfileStore((s) => s.updateAccount);
   const updateAppearance = useProfileStore((s) => s.updateAppearance);
+  const setActiveTab = useProfileStore((s) => s.setActiveTab);
   const convertAllAmounts = useCategoryStore((s) => s.convertAllAmounts);
 
   useEffect(() => {
-    void Currency.fetchLiveRatesInInr();
-  }, []);
+    if (tab === 'account' || tab === 'appearance') {
+      setActiveTab(tab);
+    }
+  }, [tab, setActiveTab]);
 
   const formValues = useMemo(() => toFormValues(account), [account]);
 
@@ -78,11 +81,11 @@ const ProfilePage: React.FC = () => {
   };
 
   if (tab && tab !== 'account' && tab !== 'appearance') {
-    return <Navigate to="/profile/account" replace />;
+    return <Navigate to={`/profile/${savedActiveTab}`} replace />;
   }
 
   const activeTab: ProfileTabKey =
-    tab === 'appearance' ? 'appearance' : 'account';
+    tab === 'appearance' ? 'appearance' : tab === 'account' ? 'account' : savedActiveTab;
 
   return (
     <div className="flex flex-col gap-6 w-full pb-12 font-sans">
