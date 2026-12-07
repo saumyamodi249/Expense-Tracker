@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
-import { useDashboardStore } from '../../../store(Zustand)/useDashboardStore';
+import { useCategoryStore } from '../../../store/useCategoryStore';
+import { useDashboardStore } from '../../../store/useDashboardStore';
 import TransactionFormModal from '../../Transactions/modals/TransactionFormModal';
 import { useDashboardExport } from '../hooks/useDashboardExport';
 import { calculateCategoryDashboardTotals } from '../utils/BudgetExpensesSaving';
