@@ -1,5 +1,5 @@
 import { App } from 'antd';
-import useProfileStore from '../../../store(Zustand)/useProfileStore';
+import useProfileStore from '../../../store/useProfileStore';
 import { useAvatarPicture } from './AvatarPicture';
 
 export function useDeleteProfile() {

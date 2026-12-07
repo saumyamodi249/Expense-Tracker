@@ -1,11 +1,9 @@
 import { useNavigate } from 'react-router-dom';
-import { useTotalCategoryStats } from '../../categories/hooks/useCategoryCalculationAndValidator';
-import { useCategoryStore } from '../../../store(Zustand)/useCategoryStore';
-import useProfileStore from '../../../store(Zustand)/useProfileStore';
-import {
-  formatBudgetPreview,
-  formatProfileCurrency,
-} from '../utils/profileCalculations';
+import { useTotalCategoryStats } from '../../Categories/hooks/useCategoryCalculationAndValidator';
+import { useCategoryStore } from '../../../store/useCategoryStore';
+import useProfileStore from '../../../store/useProfileStore';
+import Currency from '../utils/Currency';
+import { formatBudgetPreview } from '../utils/profileCalculations';
 
 export function useDashboardPreview() {
   const navigate = useNavigate();
@@ -50,7 +48,7 @@ export function useDashboardPreview() {
       note,
       date: tx.date,
       time: tx.time,
-      formattedAmount: `-${formatProfileCurrency(tx.amount, currency)}`,
+      formattedAmount: `-${Currency.formatCurrency(tx.amount, currency)}`,
     };
   });
 
