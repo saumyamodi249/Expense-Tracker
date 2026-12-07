@@ -3,16 +3,19 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import type {
   AccountSettings,
   AppearanceSettings,
+  ProfileTabKey,
 } from "../types/profiletypes";
 import { formatNameCase } from "../component/profile/utils/profileCalculations";
 
 interface ProfileStore {
   account: AccountSettings;
   appearance: AppearanceSettings;
+  activeTab: ProfileTabKey;
   removeModalOpen: boolean;
 
   updateAccount: (data: Partial<AccountSettings>) => void;
   updateAppearance: (data: Partial<AppearanceSettings>) => void;
+  setActiveTab: (tab: ProfileTabKey) => void;
   openRemoveModal: () => void;
   closeRemoveModal: () => void;
 }
@@ -75,6 +78,7 @@ export const useProfileStore = create<ProfileStore>()(
     (set) => ({
       account: defaultAccount,
       appearance: defaultAppearance,
+      activeTab: "account",
       removeModalOpen: false,
 
       updateAccount: (data) =>
@@ -97,6 +101,8 @@ export const useProfileStore = create<ProfileStore>()(
           appearance: { ...state.appearance, ...data },
         })),
 
+      setActiveTab: (activeTab) => set({ activeTab }),
+
       openRemoveModal: () => set({ removeModalOpen: true }),
       closeRemoveModal: () => set({ removeModalOpen: false }),
     }),
@@ -107,11 +113,13 @@ export const useProfileStore = create<ProfileStore>()(
       partialize: (state) => ({
         account: state.account,
         appearance: state.appearance,
+        activeTab: state.activeTab,
       }),
       migrate: (persistedState: unknown) => {
         const state = (persistedState || {}) as {
           account?: Record<string, unknown>;
           appearance?: Record<string, unknown>;
+          activeTab?: unknown;
         };
         const acc = state.account || {};
         const app = state.appearance || {};
@@ -142,6 +150,7 @@ export const useProfileStore = create<ProfileStore>()(
                 : "dark",
             accent: normalizeAccent(app.accent),
           },
+          activeTab: state.activeTab === "appearance" ? "appearance" : "account",
         };
       },
       onRehydrateStorage: () => (state) => {
@@ -180,6 +189,7 @@ export const syncProfileUser = (clerkUser: {
       useProfileStore.setState({
         account: defaultAccount,
         appearance: defaultAppearance,
+        activeTab: "account",
       });
     } else {
       useProfileStore.persist.rehydrate();

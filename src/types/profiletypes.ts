@@ -4,13 +4,6 @@ export type SupportedCurrency = "USD" | "INR" | "EUR" | "GBP";
 
 export type CurrencyRatesMap = Record<SupportedCurrency, number>;
 
-export interface CurrencyRatesState {
-  base: "INR";
-  ratesInInr: CurrencyRatesMap;
-  updatedAt: number;
-  source: "live" | "fallback";
-}
-
 export interface AccountSettings {
   firstName: string;
   lastName: string;

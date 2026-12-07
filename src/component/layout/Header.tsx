@@ -255,7 +255,7 @@ export const Header: React.FC = () => {
           <Avatar
             size={36}
             src={account.avatarUrl || undefined}
-            onClick={() => navigate('/profile/account')}
+            onClick={() => navigate('/profile')}
             className="theme-avatar shrink-0 select-none cursor-pointer"
           >
             {initial}
