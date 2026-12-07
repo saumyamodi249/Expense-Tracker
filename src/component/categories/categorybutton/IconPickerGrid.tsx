@@ -1,4 +1,4 @@
-// src/features/categories/components/modals/IconPickerGrid.tsx
+// src/features/Categories/components/modals/IconPickerGrid.tsx
 import React from 'react';
 import { Button } from 'antd';
 import { SELECTABLE_ICONS } from '../constants/categoryConstants';

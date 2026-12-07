@@ -1,4 +1,4 @@
-// src/features/categories/components/modals/ColorSwatchPicker.tsx
+// src/features/Categories/components/modals/ColorSwatchPicker.tsx
 import React from 'react';
 import { Button } from 'antd';
 import {
