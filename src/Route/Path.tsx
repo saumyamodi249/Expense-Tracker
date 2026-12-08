@@ -17,7 +17,7 @@ const RouteFallback: React.FC = () => (
 
 const ProfileRedirect: React.FC = () => {
   const activeTab = useProfileStore((s) => s.activeTab);
-  return <Navigate to={`/Profile/${activeTab}`} replace />;
+  return <Navigate to={`/profile/${activeTab}`} replace />;
 };
 
 export const Path: React.FC = () => {
@@ -27,7 +27,7 @@ export const Path: React.FC = () => {
         <Route path="/" element={<Navigate to="/categories" replace />} />
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/profile" element={<ProfileRedirect />} />
-        <Route path="/Profile/:tab" element={<ProfilePage />} />
+        <Route path="/profile/:tab" element={<ProfilePage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/transactions" element={<TransactionsPage />} />
         <Route path="/signin/*" element={<Navigate to="/categories" replace />} />

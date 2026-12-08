@@ -14,7 +14,7 @@ export function useProfileTabs() {
     tab === 'appearance' ? 'appearance' : 'account';
 
   const onTabChange = (nextTab: ProfileTabKey) => {
-    navigate(`/Profile/${nextTab}`);
+    navigate(`/profile/${nextTab}`);
   };
 
   return { tabs: TABS, activeTab, onTabChange };

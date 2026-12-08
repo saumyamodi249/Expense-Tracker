@@ -24,13 +24,13 @@ const SEARCH_PAGES = [
   {
     label: 'Profile · Account',
     subtitle: 'Personal info, currency & timezone',
-    path: '/Profile/account',
+    path: '/profile/account',
     keywords: 'profile account personal name email age dob currency timezone regional',
   },
   {
     label: 'Profile · Appearance',
     subtitle: 'Theme & accent color settings',
-    path: '/Profile/appearance',
+    path: '/profile/appearance',
     keywords: 'profile appearance theme dark light system accent color settings',
   },
 ];
