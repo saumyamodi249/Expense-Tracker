@@ -4,6 +4,7 @@ import Path from '../Route/Path';
 import { MainLayout } from './Layout/MainLayout';
 import { syncProfileUser } from '../store/useProfileStore';
 import { syncCategoryUser, useCategoryStore } from '../store/useCategoryStore';
+import { initClerkSync } from '../store/clerkSync';
 
 const Main: React.FC = () => {
   const { user } = useUser();
@@ -11,9 +12,6 @@ const Main: React.FC = () => {
   useEffect(() => {
     if (!user?.id) return;
     syncCategoryUser(user.id);
-    if (useCategoryStore.getState().categories.length === 0) {
-      useCategoryStore.getState().openAddModal();
-    }
     syncProfileUser({
       id: user.id,
       firstName: user.firstName,
@@ -22,7 +20,13 @@ const Main: React.FC = () => {
       username: user.username,
       email: user.primaryEmailAddress?.emailAddress,
     });
-  }, [user?.id, user?.firstName, user?.lastName, user?.fullName, user?.username, user?.primaryEmailAddress?.emailAddress]);
+
+    const stopSync = initClerkSync(user);
+    if (useCategoryStore.getState().categories.length === 0) {
+      useCategoryStore.getState().openAddModal();
+    }
+    return stopSync;
+  }, [user]);
 
   return (
     <MainLayout>
