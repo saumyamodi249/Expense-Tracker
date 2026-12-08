@@ -160,6 +160,7 @@ export const syncProfileUser = (clerkUser: {
   fullName?: string | null;
   username?: string | null;
   email?: string | null;
+  imageUrl?: string | null;
 }) => {
   const nextName = `expense-tracker-profile-settings-${clerkUser.id}`;
   if (useProfileStore.persist.getOptions().name !== nextName) {
@@ -196,8 +197,12 @@ export const syncProfileUser = (clerkUser: {
     "";
   const username = current.username || clerkUser.username || "";
   const email = current.email || clerkUser.email || "";
+  const avatarUrl =
+    clerkUser.imageUrl !== undefined
+      ? (clerkUser.imageUrl ?? (current.avatarUrl?.startsWith("data:") ? current.avatarUrl : null))
+      : current.avatarUrl;
 
-  useProfileStore.getState().updateAccount({ firstName, lastName, username, email });
+  useProfileStore.getState().updateAccount({ firstName, lastName, username, email, avatarUrl });
 };
 
 export default useProfileStore;
