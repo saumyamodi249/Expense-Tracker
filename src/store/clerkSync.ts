@@ -4,7 +4,6 @@ import type {
   AppearanceSettings,
   ProfileTabKey,
 } from '../types/profiletypes';
-import { setThemePreference } from '../themeProvider/theme';
 import { useCategoryStore } from './useCategoryStore';
 import { useProfileStore } from './useProfileStore';
 
@@ -48,7 +47,6 @@ export function initClerkSync(user: ClerkUser): () => void {
           appearance,
           activeTab: snap.profile.activeTab ?? curr.activeTab,
         });
-        if (appearance?.theme) setThemePreference(appearance.theme);
       }
     } finally {
       applying = false;
