@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
+import useProfileStore from "../store/useProfileStore";
 import {
   domAnimation,
   LazyMotion,
@@ -74,9 +75,10 @@ function cycleThemePreference() {
   const currentIndex = themeOptions.findIndex(
     ({ value }) => value === getThemePreference(),
   );
-  setThemePreference(
-    themeOptions[(currentIndex + 1) % themeOptions.length].value,
-  );
+  const nextTheme =
+    themeOptions[(currentIndex + 1) % themeOptions.length].value;
+  setThemePreference(nextTheme);
+  useProfileStore.getState().updateAppearance({ theme: nextTheme });
 }
 
 export const ThemeSwitcher = () => {
