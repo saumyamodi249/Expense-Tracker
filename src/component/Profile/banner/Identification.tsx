@@ -12,12 +12,14 @@ const Identification: React.FC = () => {
     'User';
 
   return (
-    <div className="min-w-0">
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="text-xl font-extrabold text-font">{name}</div>
+    <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-center gap-2 min-w-0">
+        <div className="truncate min-w-0 max-w-full text-base sm:text-xl font-extrabold text-font">
+          {name}
+        </div>
         <Verification />
       </div>
-      <div className="truncate text-sm text-font/60">{email || ''}</div>
+      <div className="truncate text-xs sm:text-sm text-font/60">{email || ''}</div>
     </div>
   );
 };
