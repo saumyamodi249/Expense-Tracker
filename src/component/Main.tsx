@@ -19,6 +19,7 @@ const Main: React.FC = () => {
       fullName: user.fullName,
       username: user.username,
       email: user.primaryEmailAddress?.emailAddress,
+      imageUrl: user.hasImage ? user.imageUrl : null,
     });
 
     const stopSync = initClerkSync(user);
