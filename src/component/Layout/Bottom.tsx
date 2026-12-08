@@ -23,7 +23,7 @@ const BOTTOM_NAV_ITEMS: BottomNavItem[] = [
 export const Bottom: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const currentPath = location.pathname;
+  const currentPath = location.pathname.toLowerCase();
 
   const isActive = (route: string) => {
     if (route === 'categories' && (currentPath === '/categories' || currentPath === '/')) {

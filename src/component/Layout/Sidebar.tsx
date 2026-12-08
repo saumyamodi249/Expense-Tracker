@@ -31,7 +31,7 @@ const NAV_ITEMS: NavItem[] = [
 export const Sidebar: React.FC<SidebarProps> = ({ className = '' }) => {
   const location = useLocation();
   const navigate = useNavigate();
-  const currentPath = location.pathname;
+  const currentPath = location.pathname.toLowerCase();
 
   const isActive = (route: string) => {
     if (route === 'categories' && (currentPath === '/categories' || currentPath === '/')) {
