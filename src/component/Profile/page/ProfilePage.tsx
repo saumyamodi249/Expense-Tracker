@@ -76,7 +76,7 @@ const ProfilePage: React.FC = () => {
   };
 
   if (tab && tab !== 'account' && tab !== 'appearance') {
-    return <Navigate to={`/Profile/${savedActiveTab}`} replace />;
+    return <Navigate to={`/profile/${savedActiveTab}`} replace />;
   }
 
   return (
