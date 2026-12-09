@@ -12,7 +12,7 @@ const ProfileCompletionList: React.FC<ProfileCompletionListProps> = ({
         className={`flex items-center justify-between gap-2.5 rounded-xl border px-2.5 sm:px-3 py-1.5 transition-colors ${
           item.done
             ? 'border-primary/25 bg-primary/10 text-font'
-            : 'border-border/70 bg-bg/40 text-font/60'
+            : 'border-border/70 text-font/60'
         }`}
       >
         <div className="flex items-center gap-2.5">
