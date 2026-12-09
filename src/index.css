@@ -152,25 +152,25 @@ input::placeholder, textarea::placeholder, .ant-input::placeholder, .ant-picker-
   .responsive-range-picker .ant-picker-panel:nth-child(2) { display: none; }
 }
 
-.cl-formButtonPrimary,
-.cl-formButtonPrimary:hover,
-.cl-formButtonPrimary:active,
-.cl-formButtonPrimary:focus {
-  background-color: #2d3139 !important;
-  background-image: none !important;
-  color: #ffffff !important;
-  box-shadow: none !important;
-  filter: none !important;
-  opacity: 1 !important;
+:root .cl-formButtonPrimary,
+:root .cl-formButtonPrimary:hover,
+:root .cl-formButtonPrimary:active,
+:root .cl-formButtonPrimary:focus {
+  background-color: #2d3139;
+  background-image: none;
+  color: #ffffff;
+  box-shadow: none;
+  filter: none;
+  opacity: 1;
 }
 :root[data-color-scheme="dark"] .cl-formButtonPrimary,
 :root[data-color-scheme="dark"] .cl-formButtonPrimary:hover,
 :root[data-color-scheme="dark"] .cl-formButtonPrimary:active,
 :root[data-color-scheme="dark"] .cl-formButtonPrimary:focus {
-  background-color: #ffffff !important;
-  background-image: none !important;
-  color: #111111 !important;
-  box-shadow: none !important;
-  filter: none !important;
-  opacity: 1 !important;
+  background-color: #ffffff;
+  background-image: none;
+  color: #111111;
+  box-shadow: none;
+  filter: none;
+  opacity: 1;
 }

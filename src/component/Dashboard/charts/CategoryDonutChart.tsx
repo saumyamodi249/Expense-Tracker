@@ -52,7 +52,7 @@ export const CategoryDonutChart: React.FC<CategoryDonutChartProps> = ({
               stroke="none"
             >
               {data.map((entry) => (
-                <Cell key={entry.id} fill={entry.color} />
+                <Cell key={entry.id} className={`cat-${entry.color}`} fill="currentColor" />
               ))}
             </Pie>
             <Tooltip content={<DonutTooltip />} />
@@ -74,8 +74,8 @@ export const CategoryDonutChart: React.FC<CategoryDonutChartProps> = ({
             className="flex items-center justify-between gap-3 text-sm"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <svg className="w-2.5 h-2.5 shrink-0" viewBox="0 0 10 10">
-                <circle cx="5" cy="5" r="5" fill={item.color} />
+              <svg className={`w-2.5 h-2.5 shrink-0 cat-${item.color}`} viewBox="0 0 10 10">
+                <circle cx="5" cy="5" r="5" fill="currentColor" />
               </svg>
               <div className="text-font truncate">{item.name}</div>
             </div>
