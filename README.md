@@ -40,39 +40,195 @@ npm run lint     # Run ESLint
 
 ---
 
-## 1. Project Structure (Folder-Wise Tree)
-
-### 1.1 Root & Core App (`src/`)
+## 🗂️ Project Structure
 
 ```text
-Expense-Tracker/
-│
-├── public/
-│   └── money-management.png             # App icon & sidebar logo
-│
-├── src/
-│   ├── auth/                            # Clerk SignIn, SignUp, Logout & LogoutModal
-│   ├── component/                       # Main shell + 4 feature modules
-│   ├── pages/                           # Clerk auth gate (Home.tsx)
-│   ├── providers/                       # Ant Design theme sync provider
-│   ├── route/                           # React Router routes (Path.tsx)
-│   ├── store(Zustand)/                  # Global Zustand state & localStorage sync
-│   ├── themeprovide/                    # Light/Dark/System + accent color system
-│   ├── types/                           # Shared TypeScript interfaces
-│   │
-│   ├── App.tsx                          # Wraps <Home /> inside <BrowserRouter>
-│   ├── index.css                        # Tailwind v4 tokens, dark mode & accent vars
-│   └── main.tsx                         # Mounts <AntdConfigProvider> + <ClerkProvider> + <App />
-│
-├── .env                                 # Local Clerk publishable key
-├── .env.example                         # Env template
-├── eslint.config.js                     # ESLint config
-├── index.html                           # HTML entry loading /src/main.tsx
-├── package.json                         # Dependencies & scripts
-├── tsconfig.json                        # Root TS references
-├── tsconfig.app.json                    # App TS config
-├── tsconfig.node.json                   # Vite/Node TS config
-└── vite.config.ts                       # Vite + React + Tailwind plugins
+└── src/
+    ├── App.tsx                                           # Root app component & routing
+    ├── index.css                                         # Tailwind CSS theme tokens & global styles
+    ├── main.tsx                                          # React entry point
+    ├── auth/
+    │   ├── Logout.tsx                                    # Auth module (Logout)
+    │   ├── LogoutModal.tsx                               # Auth module (Logout Modal)
+    │   ├── SignIn.tsx                                    # Auth module (Sign In)
+    │   └── SignUp.tsx                                    # Auth module (Sign Up)
+    ├── component/
+    │   ├── Main.tsx                                      # React entry point
+    │   ├── Categories/
+    │   │   ├── card/
+    │   │   │   ├── CategoryCard.tsx                      # Category Card component
+    │   │   │   ├── CategoryCardHeader.tsx                # Category Card Header component
+    │   │   │   ├── CategoryCardOver.tsx                  # Category Card Over component
+    │   │   │   ├── CategoryProgressBar.tsx               # Category Progress Bar component
+    │   │   │   └── CategorySection.tsx                   # Category Section component
+    │   │   ├── CategoryButton/
+    │   │   │   ├── AddCategoryModal.tsx                  # Add Category Modal component
+    │   │   │   ├── ColorSwatchPicker.tsx                 # Color Swatch Picker component
+    │   │   │   └── IconPickerGrid.tsx                    # Icon Picker Grid component
+    │   │   ├── constants/
+    │   │   │   └── categoryConstants.tsx                 # category Constants component
+    │   │   ├── header/
+    │   │   │   ├── Categorydescription.tsx               # Categorydescription component
+    │   │   │   └── CategoryNav.tsx                       # Category Nav component
+    │   │   ├── hooks/
+    │   │   │   ├── useCategoryCalculationAndValidator.ts # Custom hook (use Category Calculation And Validator)
+    │   │   │   ├── useCategoryFilterSearch.ts            # Custom hook (use Category Filter Search)
+    │   │   │   └── useCategorySlider.ts                  # Custom hook (use Category Slider)
+    │   │   ├── page/
+    │   │   │   └── CategoriesPage.tsx                    # Categories Page component
+    │   │   ├── slider/
+    │   │   │   ├── AmountNote.tsx                        # Amount Note component
+    │   │   │   ├── CategoriesSliderCard.tsx              # Categories Slider Card component
+    │   │   │   ├── CategorySlider.tsx                    # Category Slider component
+    │   │   │   ├── CategoryTransactionList.tsx           # Category Transaction List component
+    │   │   │   └── EditBudgetLimit.tsx                   # Edit Budget Limit component
+    │   │   └── utils/
+    │   │       ├── categoryCalculations.ts               # Helper utilities (category Calculations)
+    │   │       └── categoryValidators.ts                 # Helper utilities (category Validators)
+    │   ├── Dashboard/
+    │   │   ├── banner/
+    │   │   │   ├── BalanceCard.tsx                       # Balance Card component
+    │   │   │   ├── BalanceExport.tsx                     # Balance Export component
+    │   │   │   ├── BalanceInfo.tsx                       # Balance Info component
+    │   │   │   └── BudgetExpensesSaving.tsx              # Budget Expenses Saving component
+    │   │   ├── charts/
+    │   │   │   ├── CategoryDonutChart.tsx                # Category Donut Chart component
+    │   │   │   ├── DashboardCharts.tsx                   # Dashboard Charts component
+    │   │   │   ├── ExpenseByCategoryCard.tsx             # Expense By Category Card component
+    │   │   │   ├── IncomeVSExpenseCard.tsx               # Income VSExpense Card component
+    │   │   │   ├── IncomeVSExpenseChart.tsx              # Income VSExpense Chart component
+    │   │   │   ├── MonthlyOverviewCard.tsx               # Monthly Overview Card component
+    │   │   │   ├── MonthlyOverviewChart.tsx              # Monthly Overview Chart component
+    │   │   │   └── RecentTransactionsCard.tsx            # Recent Transactions Card component
+    │   │   ├── header/
+    │   │   │   └── DashboardHeader.tsx                   # Dashboard Header component
+    │   │   ├── hooks/
+    │   │   │   └── useDashboardExport.ts                 # Custom hook (use Dashboard Export)
+    │   │   ├── page/
+    │   │   │   └── DashboardPage.tsx                     # Dashboard Page component
+    │   │   └── utils/
+    │   │       ├── BudgetExpensesSaving.ts               # Helper utilities (Budget Expenses Saving)
+    │   │       ├── CurrencyTrading.ts                    # Helper utilities (Currency Trading)
+    │   │       ├── ExpenseByCategory.ts                  # Helper utilities (Expense By Category)
+    │   │       ├── IncomeVSExpense.ts                    # Helper utilities (Income VSExpense)
+    │   │       └── MonthlyOverview.ts                    # Helper utilities (Monthly Overview)
+    │   ├── Layout/
+    │   │   ├── Bottom.tsx                                # Bottom component
+    │   │   ├── Header.tsx                                # Header component
+    │   │   ├── HeaderCurrencyMenu.tsx                    # Header Currency Menu component
+    │   │   ├── HeaderSearch.tsx                          # Header Search component
+    │   │   ├── MainLayout.tsx                            # Main Layout component
+    │   │   ├── Sidebar.tsx                               # Sidebar component
+    │   │   └── useGlobalSearch.ts                        # use Global Search module
+    │   ├── Profile/
+    │   │   ├── Account/
+    │   │   │   ├── Account.tsx                           # Account component
+    │   │   │   ├── PersonalInformation/
+    │   │   │   │   ├── PersonalInformation.tsx           # Personal Information component
+    │   │   │   │   └── PersonalInformationForm.tsx       # Personal Information Form component
+    │   │   │   ├── ProfileCompleteness/
+    │   │   │   │   ├── ProfileCompleteness.tsx           # Profile Completeness component
+    │   │   │   │   ├── ProfileCompletionList.tsx         # Profile Completion List component
+    │   │   │   │   └── ProfileProgressChart.tsx          # Profile Progress Chart component
+    │   │   │   └── RegionalCurrency/
+    │   │   │       ├── CurrencyTimezoneSelect.tsx        # Currency Timezone Select component
+    │   │   │       └── RegionalPreferences.tsx           # Regional Preferences component
+    │   │   ├── Appearance/
+    │   │   │   ├── Appearance.tsx                        # Appearance component
+    │   │   │   ├── AccentColor/
+    │   │   │   │   ├── AccentColor.tsx                   # Accent Color component
+    │   │   │   │   ├── AccentColorPalette.tsx            # Accent Color Palette component
+    │   │   │   │   └── CustomColorPicker.tsx             # Custom Color Picker component
+    │   │   │   ├── DashboardPreview/
+    │   │   │   │   └── DashboardPreview.tsx              # Dashboard Preview component
+    │   │   │   └── ThemePreferences/
+    │   │   │       ├── ThemePreferences.tsx              # Theme Preferences component
+    │   │   │       ├── ThemePreferencesHeader.tsx        # Theme Preferences Header component
+    │   │   │       └── ThemeSelector.tsx                 # Theme Selector component
+    │   │   ├── banner/
+    │   │   │   ├── AvatarPicture.tsx                     # Avatar Picture component
+    │   │   │   ├── BannerCard.tsx                        # Banner Card component
+    │   │   │   ├── DeleteProfile.tsx                     # Delete Profile component
+    │   │   │   ├── Identification.tsx                    # Identification component
+    │   │   │   ├── ProfilePicturePreview.tsx             # Profile Picture Preview component
+    │   │   │   ├── ProfileTabs.tsx                       # Profile Tabs component
+    │   │   │   └── Verification.tsx                      # Verification component
+    │   │   ├── header/
+    │   │   │   ├── ProfileDescription.tsx                # Profile Description component
+    │   │   │   └── ProfileNav.tsx                        # Profile Nav component
+    │   │   ├── hooks/
+    │   │   │   ├── AvatarPicture.ts                      # Custom hook (Avatar Picture)
+    │   │   │   ├── DashboardPreview.ts                   # Custom hook (Dashboard Preview)
+    │   │   │   ├── DeleteProfile.ts                      # Custom hook (Delete Profile)
+    │   │   │   └── ProfileTabs.ts                        # Custom hook (Profile Tabs)
+    │   │   ├── page/
+    │   │   │   └── ProfilePage.tsx                       # Profile Page component
+    │   │   └── utils/
+    │   │       ├── Currency.ts                           # Helper utilities (Currency)
+    │   │       └── profileCalculations.ts                # Helper utilities (profile Calculations)
+    │   └── Transactions/
+    │       ├── filter/
+    │       │   ├── CategoryFilterSelect.tsx              # Category Filter Select component
+    │       │   ├── ClearFiltersButton.tsx                # Clear Filters Button component
+    │       │   ├── DateRangeFilter.tsx                   # Date Range Filter component
+    │       │   ├── MethodFilterSelect.tsx                # Method Filter Select component
+    │       │   └── TransactionFilterBar.tsx              # Transaction Filter Bar component
+    │       ├── header/
+    │       │   ├── TransactionHeader.tsx                 # Transaction Header component
+    │       │   └── TransactionNav.tsx                    # Transaction Nav component
+    │       ├── modals/
+    │       │   ├── DeleteTransactionModal.tsx            # Delete Transaction Modal component
+    │       │   ├── TransactionFormModal.tsx              # Transaction Form Modal component
+    │       │   ├── TransactionReceiptModal.tsx           # Transaction Receipt Modal component
+    │       │   └── form/
+    │       │       ├── AmountStatusRow.tsx               # Amount Status Row component
+    │       │       ├── CategoryDateRow.tsx               # Category Date Row component
+    │       │       ├── NotesTextarea.tsx                 # Notes Textarea component
+    │       │       ├── PaymentMethodField.tsx            # Payment Method Field component
+    │       │       ├── TitleField.tsx                    # Title Field component
+    │       │       └── TransactionFormActions.tsx        # Transaction Form Actions component
+    │       ├── page/
+    │       │   └── TransactionsPage.tsx                  # Transactions Page component
+    │       ├── pagination/
+    │       │   ├── PaginationNextOrPrev.tsx              # Pagination Next Or Prev component
+    │       │   └── TransactionsPagination.tsx            # Transactions Pagination component
+    │       ├── table/
+    │       │   ├── TransactionEmptyState.tsx             # Transaction Empty State component
+    │       │   ├── TransactionsTable.tsx                 # Transactions Table component
+    │       │   ├── TransactionsTableHeader.tsx           # Transactions Table Header component
+    │       │   └── cells/
+    │       │       ├── CategoryCell.tsx                  # Category Cell component
+    │       │       ├── MethodCell.tsx                    # Method Cell component
+    │       │       ├── RowActionsCell.tsx                # Row Actions Cell component
+    │       │       └── TitleCell.tsx                     # Title Cell component
+    │       └── toolbar/
+    │           ├── TransactionButton.tsx                 # Transaction Button component
+    │           ├── TransactionFilter.tsx                 # Transaction Filter component
+    │           ├── TransactionNavbar.tsx                 # Transaction Navbar component
+    │           └── TransactionSearch.tsx                 # Transaction Search component
+    ├── pages/
+    │   └── Home.tsx                                      # Page view (Home)
+    ├── providers/
+    │   ├── AntdConfigProvider.tsx                        # Provider / context (Antd Config Provider)
+    │   └── ClerkProvider.tsx                             # Provider / context (Clerk Provider)
+    ├── Route/
+    │   └── Path.tsx                                      # Protected & public route config
+    ├── store/
+    │   ├── clerkSync.ts                                  # State store (clerk Sync)
+    │   ├── useCategoryStore.ts                           # State store (use Category Store)
+    │   ├── useDashboardStore.ts                          # State store (use Dashboard Store)
+    │   ├── useProfileStore.ts                            # State store (use Profile Store)
+    │   └── useTransactionStore.ts                        # State store (use Transaction Store)
+    ├── themeProvider/
+    │   ├── theme.ts                                      # Provider / context (theme)
+    │   └── ThemeSwitcher.tsx                             # Provider / context (Theme Switcher)
+    └── types/
+        ├── categorytypes.ts                              # TypeScript types (categorytypes)
+        ├── dashboardtypes.ts                             # TypeScript types (dashboardtypes)
+        ├── profiletypes.ts                               # TypeScript types (profiletypes)
+        └── transactiontypes.ts                           # TypeScript types (transactiontypes)
+
+public/                             # Static images, icons & media assets
 ```
 
 ---
@@ -406,3 +562,9 @@ flowchart TD
 - **Expense Sync:** `AmoutNote.tsx`, `BalanceCard.tsx`, and `TransactionFormModal.tsx` all write to `useCategoryStore`, which feeds `CategoriesPage.tsx`, `DashboardPage.tsx`, `TransactionsPage.tsx`, `Header.tsx`, and `DashboardPreview.tsx`.
 - **Currency Switch:** `CurrencyTimezoneSelect.tsx` -> `ProfilePage.tsx` -> `useCategoryStore.convertAllAmounts()` (via `Currency.ts`) -> updates all amounts formatted by `CurrencyTreading.ts`, `categoryCalculations.ts`, and `profileCalculations.ts`.
 - **Theme Switch:** `ThemeSwitcher.tsx` / `Appearance.tsx` -> `theme.ts` (`<html>` attributes) -> `AntdConfigProvider.tsx` (`MutationObserver` + `ConfigProvider`) & `src/index.css`.
+
+---
+
+## License
+
+Expense Tracker is **licensed** under the [MIT License](LICENSE).
